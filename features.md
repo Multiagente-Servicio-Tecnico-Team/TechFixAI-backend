@@ -44,6 +44,7 @@ funcionalidad. Estado al 2026-10-20 (rama `develop`).
 | Chat autenticado por voz `POST /api/chat/audio` | `app/application/audio_chat.py`, `app/adapters/speech/`, `app/adapters/api/chat.py` | Backend implementado; desactivado por defecto | `test_audio_chat_api.py`, `test_audio_chat_patterns.py` |
 | Asientos contables internos (registro, consulta, reversión y trazabilidad; solo ADMIN) | `app/adapters/api/accounting.py`, `app/adapters/persistence/accounting.py`, `sql/esquema-vacio-produccion.sql` | Implementado; tablas incluidas en el esquema de instalación | `test_accounting_api.py`, `test_accounting_contract.py`, `test_accounting_postgres.py` |
 | Catálogo contable y búsqueda de cuentas (solo ADMIN) | `app/adapters/api/accounting_catalog.py`, `app/adapters/persistence/accounting_catalog.py`, migraciones `012`–`013` | Implementado; lista por plan con `q` parcial en código/denominación, filtros ACTIVE/imputable y paginación; PCGE cargado en `multiagentedb` de pruebas | Validación de lectura directa contra el repositorio: plan 1, 1,192 cuentas, 844 activas/imputables; consultas parciales `10`, `efectivo`, `caja` devuelven coincidencias |
+| Exportación de informes contables (Diario, Mayor y Balance) | `app/adapters/api/accounting.py`, `app/adapters/exports/accounting_reports.py` | CSV conserva su salida actual; XLSX presenta título, periodo, filtros aplicados, tabla con encabezados legibles/filtros/filas alternas, importes S/ y resumen de totales | No hay verificación automatizada específica del formato visual del XLSX |
 
 ## Pendientes conocidos
 

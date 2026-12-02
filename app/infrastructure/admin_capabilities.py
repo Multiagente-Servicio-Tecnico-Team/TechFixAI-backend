@@ -32,12 +32,6 @@ class RecordId(BaseModel):
     id: int = Field(gt=0)
 
 
-class CustomerUpdate(BaseModel):
-    model_config = ConfigDict(extra="forbid")
-    customer_id: int = Field(gt=0)
-    values: dict[str, Any]
-
-
 class TicketUpdate(BaseModel):
     model_config = ConfigDict(extra="forbid")
     ticket_id: int = Field(gt=0)
@@ -162,7 +156,7 @@ READ_ACTIONS = {
 }
 
 WRITE_ACTIONS = {
-    "customers.create", "customers.update", "tickets.create", "tickets.update",
+    "customers.create", "tickets.create", "tickets.update",
     "inventory.create", "inventory.update", "inventory.adjust_stock",
     "suppliers.create", "suppliers.update", "purchases.create", "purchases.update",
     "purchases.cancel", "purchases.receive", "purchase_orders.create",
@@ -414,12 +408,10 @@ class AdminCapabilityService:
     def values_schema(action: str) -> Type[BaseModel] | None:
         """Esquema del objeto `values` de las escrituras de actualización."""
         from app.adapters.api.admin_tickets import TicketPatch
-        from app.adapters.api.customers import CustomerPatch
         from app.adapters.api.inventory import InventoryPartWrite
         from app.adapters.api.purchase_orders import PurchaseOrderPatch
         from app.adapters.api.purchases import PurchasePatch, SupplierPatch
         return {
-            "customers.update": CustomerPatch,
             "tickets.update": TicketPatch,
             "inventory.update": InventoryPartWrite,
             "suppliers.update": SupplierPatch,
@@ -431,7 +423,7 @@ class AdminCapabilityService:
     def _schema(action: str) -> Type[BaseModel]:
         from app.adapters.api.accounting import CreateEntryIn
         from app.adapters.api.admin_tickets import TicketCreate, TicketPatch
-        from app.adapters.api.customers import CustomerPatch, CustomerWrite
+        from app.adapters.api.customers import CustomerWrite
         from app.adapters.api.inventory import InventoryPartWrite
         from app.adapters.api.purchase_orders import (
             PurchaseOrderPatch, PurchaseOrderReceiptWrite, PurchaseOrderWrite,
@@ -444,7 +436,6 @@ class AdminCapabilityService:
         )
         schemas = {
             "customers.create": CustomerWrite,
-            "customers.update": CustomerUpdate,
             "tickets.create": TicketCreate,
             "tickets.update": TicketUpdate,
             "inventory.create": InventoryPartWrite,
@@ -562,7 +553,6 @@ class AdminCapabilityService:
                     )
 
         id_references = {
-            "customers.update": ("customers", "get_customer", "customer_id", "el cliente"),
             "tickets.update": ("tickets", "get_ticket", "ticket_id", "el ticket"),
             "suppliers.update": ("suppliers", "get_supplier", "supplier_id", "el proveedor"),
             "purchases.update": ("purchases", "get_purchase", "purchase_id", "la compra"),
@@ -579,7 +569,7 @@ class AdminCapabilityService:
         if reference:
             domain, method, key, label = reference
             existing(domain, method, values[key], key, label,
-                     require_active=action not in {"customers.update", "suppliers.update"})
+                     require_active=action != "suppliers.update")
 
         if action == "accounting.entries.create":
             categories = repo("accounting").list_categories()
@@ -626,10 +616,7 @@ class AdminCapabilityService:
             arguments = _normalize_entry_lines(arguments)
         schema = self._schema(action)
         values = schema.model_validate(arguments).model_dump(mode="python", exclude_unset=True)
-        if action == "customers.update":
-            from app.adapters.api.customers import CustomerPatch
-            values["values"] = CustomerPatch.model_validate(values["values"]).model_dump(exclude_unset=True)
-        elif action == "tickets.update":
+        if action == "tickets.update":
             from app.adapters.api.admin_tickets import TicketPatch
             values["values"] = TicketPatch.model_validate(values["values"]).model_dump(exclude_unset=True)
         elif action == "inventory.update":
@@ -702,7 +689,6 @@ class AdminCapabilityService:
     def execute(self, action: str, values: dict[str, Any], *, actor_id: int, idempotency_key: UUID,
                 precondition: dict[str, Any] | None = None) -> dict[str, Any]:
         from app.adapters.api.admin_tickets import TicketCreate, TicketPatch
-        from app.adapters.api.customers import CustomerPatch
         from app.adapters.api.inventory import InventoryPartWrite, StockCountWrite
         from app.adapters.api.purchase_orders import PurchaseOrderWrite, PurchaseOrderPatch
         from app.adapters.api.purchases import PurchaseWrite, PurchasePatch, SupplierWrite, SupplierPatch, ReceiptWrite
@@ -710,9 +696,6 @@ class AdminCapabilityService:
 
         if action == "customers.create":
             result = self._service("customers").create_manual(values=values, actor_id=actor_id)
-        elif action == "customers.update":
-            patch = CustomerPatch.model_validate(values["values"]).model_dump(exclude_unset=True)
-            result = self._service("customers").update_customer(customer_id=values["customer_id"], values=patch, actor_id=actor_id)
         elif action == "tickets.create":
             body = TicketCreate.model_validate(values)
             ticket_values = body.model_dump()

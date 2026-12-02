@@ -30,9 +30,10 @@ class SalesQuoteRepositoryAdapter:
             row = session.execute(text("""SELECT q.id,q.customer_id,q.quote_type::text AS kind,
                     q.ticket_id,q.status::text AS status,q.total_amount,q.expires_at,q.created_at,
                     q.customer_name_snapshot,q.customer_phone_snapshot,q.customer_email_snapshot,
+                    COALESCE(q.customer_name_snapshot,c.display_name) AS customer_name,
                     q.labor_cost,q.parts_cost,q.observations,
                     p.status::text AS payment_status,r.status AS inventory_reservation_status
-                FROM quotes q LEFT JOIN payments p ON p.quote_id=q.id
+                FROM quotes q JOIN customers c ON c.id=q.customer_id LEFT JOIN payments p ON p.quote_id=q.id
                   AND p.commercial_customer_id=q.customer_id
                 LEFT JOIN inventory_reservations r ON r.quote_id=q.id
                 WHERE q.id=:id AND q.quote_type IN ('DIRECT_SALE','PC_BUILD') AND q.ticket_id IS NULL
@@ -53,15 +54,24 @@ class SalesQuoteRepositoryAdapter:
                 FROM quote_audit_events WHERE quote_id=:id ORDER BY created_at,id"""), {"id": quote_id}).mappings()]
             return result
 
-    def list_sales_quotes(self, *, customer_id: int | None = None, status: str | None = None,
+    def list_sales_quotes(self, *, customer_id: int | None = None, search: str | None = None,
+                          from_date=None, to_date=None, status: str | None = None,
                           limit: int = 50, offset: int = 0):
         with self._session_factory() as session:
             rows = session.execute(text("""SELECT q.id FROM quotes q
+                JOIN customers c ON c.id=q.customer_id
                 WHERE q.quote_type IN ('DIRECT_SALE','PC_BUILD') AND q.ticket_id IS NULL
                 AND (CAST(:customer AS bigint) IS NULL OR q.customer_id=CAST(:customer AS bigint))
+                AND (CAST(:search AS text) IS NULL OR c.display_name ILIKE '%' || CAST(:search AS text) || '%'
+                    OR COALESCE(q.customer_name_snapshot,'') ILIKE '%' || CAST(:search AS text) || '%'
+                    OR CAST(q.id AS text)=CAST(:search AS text))
+                AND (CAST(:from_date AS date) IS NULL OR q.created_at::date>=CAST(:from_date AS date))
+                AND (CAST(:to_date AS date) IS NULL OR q.created_at::date<=CAST(:to_date AS date))
                 AND (CAST(:status AS text) IS NULL OR q.status::text=CAST(:status AS text))
                 ORDER BY q.created_at DESC,q.id DESC LIMIT :limit OFFSET :offset"""),
-                {"customer": customer_id, "status": status, "limit": limit, "offset": offset}).scalars().all()
+                {"customer": customer_id, "search": search.strip() or None if search else None,
+                 "from_date": from_date, "to_date": to_date, "status": status,
+                 "limit": limit, "offset": offset}).scalars().all()
             return [self.get_sales_quote(int(row), customer_id=customer_id) for row in rows]
 
     def list_customer_quotes(self, *, customer_id: int, status: str | None = None,
@@ -444,8 +454,61 @@ class SalesQuoteRepositoryAdapter:
                 if payment == idempotency_key:
                     return dict(order)
                 raise ValueError("La venta de esta cotización ya fue confirmada con otra clave.")
-            if quote["kind"] not in {"DIRECT_SALE", "PC_BUILD"} or quote["ticket_id"] is not None or quote["quote_status"] != "ACCEPTED":
-                raise ValueError("Solo una cotización de venta independiente aceptada puede pagarse.")
+            if quote["kind"] not in {"DIRECT_SALE", "PC_BUILD"} or quote["ticket_id"] is not None or quote["quote_status"] not in {"PENDING", "ACCEPTED"}:
+                raise ValueError("Solo se puede registrar el pago de una cotización independiente pendiente o aceptada.")
+            if quote["quote_status"] == "PENDING":
+                if quote["expires_at"] is None or quote["expires_at"].tzinfo is None or quote["expires_at"] <= now:
+                    session.execute(text("UPDATE quotes SET status='EXPIRED',updated_at=:now WHERE id=:id"),
+                        {"now": now, "id": quote_id})
+                    session.execute(text("""INSERT INTO quote_audit_events(quote_id,actor_user_id,event_type,changed_fields)
+                        VALUES (:quote,:actor,'EXPIRED','{"status":"EXPIRED","reason":"OFFER_EXPIRED"}'::jsonb)"""),
+                        {"quote": quote_id, "actor": actor_user_id})
+                    return {"quote_id": quote_id, "status": "EXPIRED", "error": "La cotización venció y no puede cobrarse."}
+                details = session.execute(text("""SELECT qd.id AS quote_detail_id,qd.spare_part_id,qd.quantity,
+                        qd.unit_price,qd.subtotal,sp.code,COALESCE(qd.custom_item_name,sp.name,'Concepto') AS name
+                    FROM quote_details qd LEFT JOIN spare_parts sp ON sp.id=qd.spare_part_id
+                    WHERE qd.quote_id=:quote ORDER BY qd.id"""), {"quote": quote_id}).mappings().all()
+                if not details:
+                    raise ValueError("La cotización no contiene líneas.")
+                inventory_details = [line for line in details if line["spare_part_id"] is not None]
+                locked_parts = {}
+                for part_id in sorted({int(line["spare_part_id"]) for line in inventory_details}):
+                    locked_parts[part_id] = session.execute(text("SELECT id,code,name,current_stock,active FROM spare_parts WHERE id=:id FOR UPDATE"),
+                        {"id": part_id}).mappings().one()
+                for line in inventory_details:
+                    part = locked_parts[int(line["spare_part_id"])]
+                    reserved = int(session.execute(text("""SELECT COALESCE(SUM(ri.quantity),0)
+                        FROM inventory_reservation_items ri JOIN inventory_reservations r ON r.id=ri.reservation_id
+                        WHERE ri.spare_part_id=:part AND r.status='RESERVED' AND r.expires_at>:now"""),
+                        {"part": line["spare_part_id"], "now": now}).scalar_one())
+                    if not part["active"] or available_stock(int(part["current_stock"]), reserved) < int(line["quantity"]):
+                        raise ValueError(f"Stock insuficiente para {part['name']}; no se registró el pago.")
+                reservation_id = int(session.execute(text("""INSERT INTO inventory_reservations
+                    (quote_id,customer_id,idempotency_key,status,expires_at,accepted_by_user_id,accepted_at)
+                    VALUES (:quote,:customer,:key,'RESERVED',:expires,:actor,:now) RETURNING id"""), {
+                    "quote": quote_id, "customer": quote["customer_id"], "key": idempotency_key,
+                    "expires": quote["expires_at"], "actor": actor_user_id, "now": now,
+                }).scalar_one())
+                for line in inventory_details:
+                    part = locked_parts[int(line["spare_part_id"])]
+                    session.execute(text("""INSERT INTO inventory_reservation_items
+                        (reservation_id,quote_detail_id,spare_part_id,code_snapshot,name_snapshot,quantity,unit_price,subtotal)
+                        VALUES (:reservation,:detail,:part,:code,:name,:quantity,:price,:subtotal)"""), {
+                        "reservation": reservation_id, "detail": line["quote_detail_id"],
+                        "part": line["spare_part_id"], "code": part["code"], "name": part["name"],
+                        "quantity": line["quantity"], "price": line["unit_price"], "subtotal": line["subtotal"],
+                    })
+                session.execute(text("UPDATE quotes SET status='ACCEPTED',accepted_by_user_id=:actor,accepted_at=:now,updated_at=:now WHERE id=:id"),
+                    {"actor": actor_user_id, "now": now, "id": quote_id})
+                session.execute(text("""INSERT INTO payments
+                    (ticket_id,quote_id,customer_id,commercial_customer_id,payment_code,amount,status)
+                    VALUES (NULL,:quote,NULL,:customer,:code,:amount,'PENDING')"""), {
+                    "quote": quote_id, "customer": quote["customer_id"],
+                    "code": f"PAY-{uuid4().hex[:16].upper()}", "amount": quote["total_amount"],
+                })
+                session.execute(text("""INSERT INTO quote_audit_events(quote_id,actor_user_id,event_type,changed_fields)
+                    VALUES (:quote,:actor,'ACCEPTED','{"status":"ACCEPTED","origin":"ADMIN_PAYMENT"}'::jsonb)"""),
+                    {"quote": quote_id, "actor": actor_user_id})
             reservation = session.execute(text("SELECT * FROM inventory_reservations WHERE quote_id=:id FOR UPDATE"), {"id": quote_id}).mappings().first()
             if reservation is None or reservation["status"] != "RESERVED" or reservation["expires_at"] <= now:
                 if reservation is not None and reservation["status"] == "RESERVED":

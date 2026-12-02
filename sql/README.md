@@ -4,10 +4,10 @@ La base se instala con dos scripts, en este orden, sobre una base PostgreSQL **n
 
 | Paso | Archivo | Qué hace |
 | --- | --- | --- |
-| 1 | `esquema-vacio-produccion.sql` | Crea el esquema completo: 41 tablas, tipos, índices, triggers y restricciones. No carga filas. |
+| 1 | `esquema-vacio-produccion.sql` | Crea el esquema completo: 42 tablas, tipos, índices, triggers y restricciones. No carga filas. |
 | 2 | `seeds/datos-iniciales.sql` | Crea la cuenta ADMIN por defecto, carga 433 repuestos con su saldo inicial, las 6 categorías de asientos contables y el plan contable PCGE Perú Modificado 2019 (1192 cuentas). |
 
-Los dos corren en una transacción: si algo falla, la base queda como estaba. Ya no hay migraciones incrementales; el esquema vigente es el del paso 1.
+Los dos corren en una transacción: si algo falla, la base queda como estaba. El esquema vigente para bases nuevas es el paso 1. Los cambios aditivos para instalaciones existentes se entregan en sql/migrations/ y se registran en schema_migrations tras aplicarlos y verificarlos.
 
 ## 1. Crear la base y el esquema
 
@@ -56,4 +56,4 @@ SELECT (SELECT count(*) FROM users WHERE role = 'ADMIN') AS admins,
 - `account_group`, `normal_balance` e `is_postable` del PCGE son una clasificación inicial inferida, no una certificación del MEF; un contador debe validarlas antes de registrar operaciones reales. Fuente: https://www.mef.gob.pe/contenidos/conta_publ/documentac/PCGE_2019.pdf
 - Los precios y existencias del inventario son datos de referencia para pruebas y demostración.
 - Los códigos SKU usan solo mayúsculas, números y guiones, la misma regla que aplica el backend al crear o editar un repuesto.
-- Un cambio de esquema se hace actualizando `esquema-vacio-produccion.sql` desde un `pg_dump --schema-only` y avisando al equipo.
+- Un cambio de esquema actualiza `esquema-vacio-produccion.sql`; para conservar los datos de una base existente, se acompaña con SQL aditivo en `sql/migrations/` y se registra tras aplicarlo y verificarlo.

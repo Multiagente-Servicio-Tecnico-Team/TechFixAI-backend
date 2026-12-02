@@ -1,6 +1,6 @@
 """ADMIN and owner-scoped endpoints for direct product quotations and sales."""
 from collections.abc import Callable
-from datetime import datetime
+from datetime import date, datetime
 from decimal import Decimal
 from typing import Any, Literal
 
@@ -61,13 +61,21 @@ def create_sales_quote_router(*, require_admin: Callable[..., SessionCustomer],
 
     @router.get("/api/admin/sales-quotes")
     def admin_list_quotes(customer_id: int | None = Query(default=None, gt=0),
+                          search: str | None = Query(default=None, max_length=200),
+                          from_date: date | None = None,
+                          to_date: date | None = None,
                           status: str | None = None,
                           limit: int = Query(default=50, ge=1, le=200),
                           offset: int = Query(default=0, ge=0),
                           _admin: SessionCustomer = Depends(require_admin)):
         try:
-            rows = make_repository().list_sales_quotes(customer_id=customer_id, status=status, limit=limit, offset=offset)
+            if from_date and to_date and from_date > to_date:
+                raise HTTPException(422, "La fecha inicial no puede ser posterior a la fecha final.")
+            rows = make_repository().list_sales_quotes(customer_id=customer_id, search=search,
+                from_date=from_date, to_date=to_date, status=status, limit=limit, offset=offset)
             return {"items": rows, "limit": limit, "offset": offset}
+        except HTTPException:
+            raise
         except SQLAlchemyError as exc:
             raise HTTPException(503, "No se pudieron consultar las cotizaciones.") from exc
 

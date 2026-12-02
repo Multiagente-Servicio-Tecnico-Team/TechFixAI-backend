@@ -123,3 +123,5 @@ Propuesta experimental no aplicada: rag_eval/retrieval_candidate.py y compare_re
 
 Línea base actual priorizada: evaluar sin mejorar el RAG; transporte nativo del modelo 20B configurado, juez 120B, sin cambios en app/. Recuperación actual 25/28 con contexto, CP 0,960 y CR 0,952 (25 casos); fidelidad 0,990 sobre nueve respuestas técnicas, parcial por cuota diaria de 20B. No comparar como mejora con el perfil 120B. Detalle y reanudación: docs/36-linea-base-rag-existente.md.
 | specs/012-cotizaciones-conceptos-libres-compras.md y docs/37-conceptos-libres-y-cotizacion-manual.md | Cambios en cotizaciones y entrada de Compras |
+
+- Perfil de empresa usado por PLE: API /api/admin/accounting/company-profile, persistencia única company_profile, pantalla /taller/empresa; documentación en docs/38-perfil-empresa-ple.md.

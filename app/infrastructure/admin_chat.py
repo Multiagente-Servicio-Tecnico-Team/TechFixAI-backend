@@ -105,7 +105,7 @@ _RESOURCE_TITLES = {
 }
 
 _ACTION_LABELS = {
-    "customers.create": "crear cliente", "customers.update": "actualizar cliente",
+    "customers.create": "crear cliente",
     "tickets.create": "crear ticket", "tickets.update": "actualizar ticket",
     "inventory.create": "crear artículo de inventario", "inventory.update": "actualizar artículo de inventario",
     "inventory.adjust_stock": "ajustar existencias", "suppliers.create": "crear proveedor",

@@ -37,23 +37,6 @@ class CustomerWrite(BaseModel):
         return normalize_peru_mobile(value) if value is not None else value
 
 
-class CustomerPatch(BaseModel):
-    model_config = ConfigDict(extra="forbid")
-    display_name: str | None = Field(default=None, min_length=2, max_length=200)
-    phone: str | None = Field(default=None, min_length=7, max_length=30)
-    email: str | None = Field(default=None, max_length=255)
-
-    @field_validator("email", mode="before")
-    @classmethod
-    def validate_email(cls, value: str | None) -> str | None:
-        return normalize_email(value)
-
-    @field_validator("phone", mode="before")
-    @classmethod
-    def validate_phone(cls, value: str | None) -> str | None:
-        return normalize_peru_mobile(value) if value is not None else value
-
-
 class LinkAccount(BaseModel):
     model_config = ConfigDict(extra="forbid")
     user_id: int = Field(gt=0)
@@ -114,21 +97,6 @@ def create_customer_router(
             raise HTTPException(status_code=503, detail="No se pudo consultar el cliente.") from exc
         if result is None:
             raise HTTPException(status_code=404, detail="Cliente no encontrado.")
-        return result
-
-    @router.patch("/customers/{customer_id}")
-    def update_customer(customer_id: int, body: CustomerPatch, admin: SessionCustomer = Depends(require_admin)):
-        values = body.model_dump(exclude_unset=True)
-        if not values:
-            raise HTTPException(status_code=422, detail="Envía al menos un campo para actualizar.")
-        try:
-            result = service().update_customer(customer_id=customer_id, values=values, actor_id=admin.id)
-        except CustomerNotFound as exc:
-            raise HTTPException(status_code=404, detail="Cliente no encontrado.") from exc
-        except ValueError as exc:
-            raise HTTPException(status_code=422, detail=str(exc)) from exc
-        except SQLAlchemyError as exc:
-            raise HTTPException(status_code=503, detail="No se pudo actualizar el cliente.") from exc
         return result
 
     @router.post("/customers/{customer_id}/link-account")

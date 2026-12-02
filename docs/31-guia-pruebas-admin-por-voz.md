@@ -95,7 +95,7 @@ en el mismo navegador donde iniciaste sesión como ADMIN; la cookie autoriza la 
 | `inventory.update` | «Cambia el precio del repuesto CPU-INT-I3-12100F a 389.90.» |
 | `suppliers.create` | «Crea un proveedor llamado Distribuidora Andina con RUC 20123456789 y 5 días de entrega.» |
 | `suppliers.update` | «Cambia el teléfono del proveedor 3 a 987654321.» |
-| `customers.create` / `customers.update` | «Registra el cliente Carla Ríos con teléfono 912345678.» / «Cambia el correo del cliente 2 a test2@gmail.com.» |
+| `customers.create` | "Registra el cliente Carla Rios con telefono 912345678." (Los datos de un cliente ya registrado no se editan desde ADMIN.) |
 | `tickets.create` / `tickets.update` | «Crea un ticket para Carla Ríos, teléfono 912345678, título Laptop no enciende, falla No enciende desde ayer, tipo reparación.» / «Pasa el ticket 13 a estado IN_DIAGNOSIS.» |
 | `purchase_orders.create` | «Crea una orden de compra al proveedor 3 por 10 unidades del repuesto 1 a 300 soles cada una.» |
 | `purchase_orders.issue` / `.cancel` | «Emite la orden de compra 2.» / «Cancela la orden de compra 2 porque el proveedor no tiene stock.» |

@@ -62,6 +62,12 @@ class ReverseEntryIn(BaseModel):
     reason: str = Field(min_length=1, max_length=2000)
 
 
+class CompanyProfileIn(BaseModel):
+    model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)
+    legal_name: str = Field(min_length=2, max_length=200)
+    ruc: str = Field(pattern=r"^\d{11}$")
+
+
 def create_accounting_router(repository_factory, require_admin):
     router = APIRouter(prefix="/api/admin/accounting", tags=["accounting"])
 
@@ -100,6 +106,20 @@ def create_accounting_router(repository_factory, require_admin):
         from app.adapters.exports.ple_service import validate_and_export_libro_diario
         return validate_and_export_libro_diario(repository_factory(), year, month)
 
+    @router.get("/company-profile")
+    def get_company_profile(_actor=Depends(require_admin)):
+        try:
+            return repository_factory().get_company_profile() or {"legal_name": "", "ruc": "", "updated_at": None}
+        except (AccountingError, SQLAlchemyError) as exc:
+            return error_response(exc)
+
+    @router.put("/company-profile")
+    def save_company_profile(body: CompanyProfileIn, _actor=Depends(require_admin)):
+        try:
+            return repository_factory().save_company_profile(body.legal_name.strip(), body.ruc)
+        except (AccountingError, SQLAlchemyError) as exc:
+            return error_response(exc)
+
     @router.get("/ple/libro-diario/validate")
     def validate_ple_libro_diario(year: int = Query(ge=2000, le=9999),
                                   month: int = Query(ge=1, le=12),
@@ -107,7 +127,7 @@ def create_accounting_router(repository_factory, require_admin):
         try:
             result = ple_result(year, month)
             return {key: result[key] for key in ("valid", "filename", "entries_count", "lines_count",
-                                                  "total_debit", "total_credit", "errors")}
+                                                  "total_debit", "total_credit", "errors", "company_ruc")}
         except (SQLAlchemyError, AccountingError) as exc:
             return error_response(exc)
 

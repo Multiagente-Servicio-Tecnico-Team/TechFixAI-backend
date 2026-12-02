@@ -86,3 +86,5 @@ libre en ambas carpetas y regístrala en esta tabla.
 
 - Línea base del RAG existente, sin aplicar propuestas: spec/36-linea-base-rag-existente.md y docs/36-linea-base-rag-existente.md.
 | docs/37-conceptos-libres-y-cotizacion-manual.md | Reglas y decisiones de conceptos libres, mano de obra editable y alcance Compras |
+
+- docs/38-perfil-empresa-ple.md: configuración de razón social y RUC para el PLE.

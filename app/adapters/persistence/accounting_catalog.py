@@ -255,6 +255,11 @@ class AccountingCatalogRepository:
                     reopened_at, reopened_by, reopen_reason, created_at, updated_at,
                     CASE WHEN status='OPEN' THEN reopened_at ELSE closed_at END AS last_transition_at,
                     CASE WHEN status='OPEN' THEN reopened_by ELSE closed_by END AS last_transition_by,
+                    CASE WHEN status='OPEN' THEN
+                        (SELECT trim(u.name || ' ' || coalesce(u.last_name,'')) FROM users u WHERE u.id=reopened_by)
+                    ELSE
+                        (SELECT trim(u.name || ' ' || coalesce(u.last_name,'')) FROM users u WHERE u.id=closed_by)
+                    END AS last_transition_name,
                     CASE WHEN status='OPEN' THEN reopen_reason ELSE NULL END AS last_reason
                     FROM accounting_periods""" +
                     where + " ORDER BY year DESC, month DESC LIMIT :limit OFFSET :offset"), params).mappings().all()

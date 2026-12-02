@@ -53,11 +53,15 @@ def test_reingestion_removes_stale_ids_without_touching_old_collection(monkeypat
 
     monkeypatch.setattr(ingest, "cargar_documentos", lambda: [Document(page_content="source")])
     monkeypatch.setattr(ingest, "dividir_documentos", lambda _: [current])
-    monkeypatch.setattr(ingest, "_load_vectorstore_class", lambda: FakeVectorStore)
-    monkeypatch.setattr(ingest, "crear_embeddings", lambda: None)
+    store = FakeVectorStore()
+    options = {}
+    def fake_create_vectorstore(*, create_collection):
+        options["create_collection"] = create_collection
+        return store
+    monkeypatch.setattr(ingest, "create_vectorstore", fake_create_vectorstore)
 
     store, _, _ = ingest.crear_base_vectorial()
 
     assert store.deleted == ["stale"]
     assert store.added == ["current"]
-    assert store.kwargs["collection_name"] == ingest.COLLECTION_NAME
+    assert options["create_collection"] is True

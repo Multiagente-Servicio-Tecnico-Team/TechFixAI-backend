@@ -11,10 +11,10 @@ from langchain_text_splitters import MarkdownHeaderTextSplitter, RecursiveCharac
 
 from app.rag.constants import COLLECTION_NAME, CORPUS_VERSION, EMBEDDING_MODEL
 from app.rag.sources import KnowledgeSource, knowledge_sources
+from app.rag.vectorstore import create_vectorstore
 
 BASE_DIR = Path(__file__).resolve().parents[2]
 KNOWLEDGE_DIR = BASE_DIR / "data" / "knowledge"
-CHROMA_DIR = BASE_DIR / "data" / "chroma"
 
 
 def _digest(value: str) -> str:
@@ -91,21 +91,6 @@ def dividir_documentos(documentos: Iterable[Document]) -> list[Document]:
     return list(unique.values())
 
 
-def crear_embeddings():
-    # La dependencia de FastEmbed se carga solo cuando se construye el índice
-    # vectorial explícitamente; la API léxica no necesita importar el modelo.
-    from app.rag.embeddings import create_embeddings
-
-    return create_embeddings()
-
-
-def _load_vectorstore_class():
-    """Importa Chroma solo cuando se solicita construir el índice híbrido."""
-    from langchain_chroma import Chroma
-
-    return Chroma
-
-
 def crear_base_vectorial():
     # La ruta de ingesta vectorial se conserva para habilitar el modo híbrido
     # en el futuro. No se ejecuta al iniciar ni al consultar el RAG léxico.
@@ -114,12 +99,7 @@ def crear_base_vectorial():
         raise RuntimeError("No se encontraron documentos Markdown en las fuentes registradas.")
     chunks = dividir_documentos(documents)
     ids = [chunk.metadata["chunk_id"] for chunk in chunks]
-    vectorstore = _load_vectorstore_class()(
-        collection_name=COLLECTION_NAME,
-        embedding_function=crear_embeddings(),
-        persist_directory=str(CHROMA_DIR),
-        collection_metadata={"corpus_version": CORPUS_VERSION, "embedding_model": EMBEDDING_MODEL},
-    )
+    vectorstore = create_vectorstore(create_collection=True)
     # Reconcile only the new versioned collection. Older collections remain intact
     # for rollback until an explicit cleanup is approved.
     existing = vectorstore.get(include=[]).get("ids", [])

@@ -759,7 +759,7 @@ class ServiceRepository:
         with self._session_factory() as session:
             return [dict(row) for row in session.execute(query, {"id": ticket_id}).mappings()]
 
-    def create_admin_ticket_quote(self, *, ticket_id: int, actor_id: int, quote_type: str, labor_cost: Any, labor_task_type: str, parts: list[dict[str, int]], observations: str | None = None) -> dict[str, Any] | None:
+    def create_admin_ticket_quote(self, *, ticket_id: int, actor_id: int, quote_type: str, labor_cost: Any, labor_task_type: str, parts: list[dict[str, Any]], observations: str | None = None) -> dict[str, Any] | None:
         from decimal import Decimal
         with self._session_factory() as session, session.begin():
             ticket = session.execute(text("""SELECT t.request_type::text,t.status::text,t.commercial_customer_id,
@@ -780,13 +780,25 @@ class ServiceRepository:
             parts_total = Decimal("0.00")
             lines = []
             for part in parts:
-                row = session.execute(text("SELECT id,name,unit_price,current_stock,active FROM spare_parts WHERE id=:id FOR SHARE"), {"id": part["spare_part_id"]}).mappings().first()
-                if row is None or not row["active"] or int(row["current_stock"]) < part["quantity"]:
-                    raise ValueError("El repuesto no está disponible en la cantidad indicada.")
-                price = Decimal(str(row["unit_price"]))
+                part_id = part.get("spare_part_id")
+                if part_id is None:
+                    name = str(part.get("description") or "").strip()
+                    if not name:
+                        raise ValueError("Cada concepto libre requiere una descripción.")
+                    price = Decimal(str(part.get("unit_price"))).quantize(Decimal("0.01"))
+                    if price < 0:
+                        raise ValueError("El precio del concepto no puede ser negativo.")
+                    row = None
+                else:
+                    row = session.execute(text("SELECT id,name,unit_price,current_stock,active FROM spare_parts WHERE id=:id FOR SHARE"), {"id": part_id}).mappings().first()
+                    if row is None or not row["active"] or int(row["current_stock"]) < part["quantity"]:
+                        raise ValueError("El repuesto no está disponible en la cantidad indicada.")
+                    price = Decimal(str(row["unit_price"]))
                 subtotal = (price * part["quantity"]).quantize(Decimal("0.01"))
                 parts_total += subtotal
-                lines.append({"row": row, "quantity": part["quantity"], "price": price, "subtotal": subtotal})
+                lines.append({"row": row, "name": row["name"] if row else name,
+                              "part_id": row["id"] if row else None,
+                              "quantity": part["quantity"], "price": price, "subtotal": subtotal})
             total = labor + parts_total
             quote_id = session.execute(text("""INSERT INTO quotes
                 (ticket_id,customer_id,quote_type,labor_cost,parts_cost,total_amount,status,observations,
@@ -800,7 +812,7 @@ class ServiceRepository:
             }).scalar_one()
             created_at = session.execute(text("SELECT created_at FROM quotes WHERE id=:id"), {"id": quote_id}).scalar_one()
             for line in lines:
-                session.execute(text("INSERT INTO quote_details(quote_id,spare_part_id,custom_item_name,quantity,unit_price,subtotal) VALUES (:quote,:part,:name,:qty,:price,:subtotal)"), {"quote": quote_id, "part": line["row"]["id"], "name": line["row"]["name"], "qty": line["quantity"], "price": line["price"], "subtotal": line["subtotal"]})
+                session.execute(text("INSERT INTO quote_details(quote_id,spare_part_id,custom_item_name,quantity,unit_price,subtotal) VALUES (:quote,:part,:name,:qty,:price,:subtotal)"), {"quote": quote_id, "part": line["part_id"], "name": line["name"], "qty": line["quantity"], "price": line["price"], "subtotal": line["subtotal"]})
             session.execute(text("INSERT INTO ticket_audit_events(ticket_id,actor_user_id,event_type,changed_fields) VALUES (:id,:actor,'QUOTE_CREATED',CAST(:fields AS jsonb))"), {"id": ticket_id, "actor": actor_id, "fields": '{"quote_id":' + str(quote_id) + ',"status":"PENDING"}'})
             session.execute(text("""INSERT INTO quote_audit_events(quote_id,actor_user_id,event_type,changed_fields)
                 VALUES (:quote,:actor,'CREATED',CAST(:fields AS jsonb))"""), {

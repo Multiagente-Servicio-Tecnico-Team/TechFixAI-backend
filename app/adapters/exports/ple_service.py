@@ -1,5 +1,4 @@
 """Exportación determinista del Libro Diario electrónico SUNAT (PLE 5.1)."""
-import os
 import re
 from datetime import date
 from decimal import Decimal
@@ -15,12 +14,11 @@ def _safe(value) -> str:
 
 
 def build_libro_diario(rows, year: int, month: int, ruc: str | None = None) -> dict:
-    ruc = ruc if ruc is not None else os.getenv("COMPANY_RUC", "20601234567")
     errors = []
     if month < 1 or month > 12 or year < 2000 or year > 9999:
         errors.append("El periodo debe tener un año entre 2000 y 9999 y un mes entre 01 y 12.")
     if not re.fullmatch(r"\d{11}", ruc or ""):
-        errors.append("COMPANY_RUC debe contener exactamente 11 dígitos.")
+        errors.append("Configura el RUC de la empresa (11 dígitos) desde el menú de usuario antes de exportar el PLE.")
     entries = {}
     entry_sequences = {}
     total_debit = Decimal("0.00")
@@ -61,5 +59,9 @@ def build_libro_diario(rows, year: int, month: int, ruc: str | None = None) -> d
 
 
 def validate_and_export_libro_diario(repository, year: int, month: int) -> dict:
-    result = build_libro_diario(repository.ple_libro_diario(year, month), year, month)
+    get_profile = getattr(repository, "get_company_profile", None)
+    profile = get_profile() if callable(get_profile) else None
+    result = build_libro_diario(repository.ple_libro_diario(year, month), year, month,
+                                ruc=profile["ruc"] if profile else None)
+    result["company_ruc"] = profile["ruc"] if profile else None
     return result

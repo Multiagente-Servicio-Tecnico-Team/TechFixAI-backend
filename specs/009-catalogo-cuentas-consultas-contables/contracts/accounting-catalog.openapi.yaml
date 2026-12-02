@@ -3,14 +3,47 @@ info:
   title: TechFix.AI Accounting Catalog and Reports API
   version: 1.0.0
   description: >-
-    ADMIN-only internal accounting catalog, monthly periods, and reports. The
-    default seed is PCGE Modificado 2019 from MEF. This API does not generate or
-    file SUNAT PLE books.
+    ADMIN-only accounting catalog, monthly periods, reports, and company profile.
+    The default seed is PCGE Modificado 2019 from MEF. The PLE export uses the
+    configured RUC but does not certify or submit tax books to SUNAT.
 servers:
   - url: /
 security:
   - sessionCookie: []
 paths:
+  /api/admin/accounting/company-profile:
+    get:
+      operationId: getAccountingCompanyProfile
+      summary: Read the single company profile used by the PLE filename
+      responses:
+        '200':
+          description: Company legal name and RUC, or empty values when not configured
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [legal_name, ruc, updated_at]
+                properties:
+                  legal_name: { type: string, maxLength: 200 }
+                  ruc: { type: string, pattern: '^[0-9]{11}$' }
+                  updated_at: { type: [string, 'null'], format: date-time }
+    put:
+      operationId: saveAccountingCompanyProfile
+      summary: Save the company name and RUC used by the PLE
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [legal_name, ruc]
+              properties:
+                legal_name: { type: string, minLength: 2, maxLength: 200 }
+                ruc: { type: string, pattern: '^[0-9]{11}$' }
+      responses:
+        '200': { description: Company profile saved }
+        '422': { $ref: '#/components/responses/ValidationError' }
   /api/admin/accounting/entries:
     post:
       operationId: createCatalogAccountingEntry

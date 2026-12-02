@@ -6,7 +6,7 @@ from typing import Any, Literal
 from uuid import uuid4
 
 from fastapi import APIRouter, Depends, HTTPException, Query, Response
-from pydantic import BaseModel, ConfigDict, Field, field_validator
+from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 from sqlalchemy.exc import IntegrityError, SQLAlchemyError
 
 from app.accounts.session import SessionCustomer
@@ -87,14 +87,32 @@ class TicketPatch(BaseModel):
 
 class QuotePart(BaseModel):
     model_config = ConfigDict(extra="forbid")
-    spare_part_id: int = Field(gt=0)
+    spare_part_id: int | None = Field(default=None, gt=0)
+    description: str | None = Field(default=None, min_length=1, max_length=150)
+    unit_price: Decimal | None = Field(default=None, ge=0, max_digits=10, decimal_places=2)
     quantity: int = Field(ge=1, le=1000)
+
+    @field_validator("description", mode="before")
+    @classmethod
+    def normalize_description(cls, value):
+        return value.strip() if isinstance(value, str) else value
+
+    @model_validator(mode="after")
+    def require_item_kind(self):
+        if self.spare_part_id is None and not self.description:
+            raise ValueError("Una línea libre requiere descripción.")
+        if self.spare_part_id is None and self.unit_price is None:
+            raise ValueError("Una línea libre requiere precio unitario.")
+        if self.spare_part_id is not None and (self.description or self.unit_price is not None):
+            raise ValueError("Una línea debe ser de inventario o libre, no ambas.")
+        return self
 
 
 class TicketQuoteCreate(BaseModel):
     model_config = ConfigDict(extra="forbid")
-    quote_type: Literal["REPAIR", "DIRECT_SALE", "PC_BUILD"]
-    labor_task_type: Literal["maintenance", "diagnosis", "sale", "pc_build"]
+    quote_type: Literal["REPAIR"]
+    labor_task_type: Literal["maintenance", "diagnosis"]
+    labor_cost: Decimal = Field(ge=0, max_digits=10, decimal_places=2)
     parts: list[QuotePart] = Field(max_length=50)
     observations: str | None = Field(default=None, max_length=2000)
 
@@ -102,7 +120,7 @@ class TicketQuoteCreate(BaseModel):
     @classmethod
     def match_quote_type(cls, value, info):
         quote_type = info.data.get("quote_type")
-        compatible = {"REPAIR": {"maintenance", "diagnosis"}, "DIRECT_SALE": {"sale"}, "PC_BUILD": {"pc_build"}}
+        compatible = {"REPAIR": {"maintenance", "diagnosis"}}
         if quote_type and value not in compatible[quote_type]:
             raise ValueError("El tipo de mano de obra no corresponde a la cotización.")
         return value
@@ -255,14 +273,11 @@ def create_admin_ticket_router(
 
     @router.post("/tickets/{ticket_id}/quotes", status_code=201)
     def create_quote(ticket_id: int, body: TicketQuoteCreate, _admin: SessionCustomer = Depends(require_admin)):
-        from app.settings import load_settings
-        task_types = {"maintenance": "maintenance", "diagnosis": "diagnosis", "sale": "sale", "pc_build": "pc_build"}
         try:
-            settings = load_settings()
             result = make_service().create_quote(
                 ticket_id=ticket_id, actor_id=_admin.id, quote_type=body.quote_type,
                 labor_task_type=body.labor_task_type,
-                labor_cost=settings.labor_price_for(task_types[body.labor_task_type]),
+                labor_cost=body.labor_cost,
                 parts=[part.model_dump() for part in body.parts], observations=body.observations,
             )
         except ValueError as exc:

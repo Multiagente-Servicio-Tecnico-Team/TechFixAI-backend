@@ -1,5 +1,5 @@
 -- Esquema completo de TechFix.AI para una base PostgreSQL nueva (sin datos).
--- Fuente: pg_dump --schema-only de multiagentedb, 2026-11-10 (PostgreSQL 17.4).
+-- Fuente inicial: pg_dump --schema-only de multiagentedb, 2026-11-10 (PostgreSQL 17.4); actualizado con company_profile (2026-12-02).
 -- Ajustes respecto del volcado: se omite `SET transaction_timeout` (solo existe en PostgreSQL 17)
 -- y `CREATE SCHEMA public` pasa a `IF NOT EXISTS`, para que funcione en PostgreSQL 16 y 17.
 -- Todo se ejecuta en una transacción: si algo falla, la base queda como estaba.
@@ -4190,5 +4190,17 @@ ALTER TABLE ONLY public.warranty_claims
 --
 -- PostgreSQL database dump complete
 --
+
+-- Perfil único de empresa utilizado para datos de identificación PLE.
+CREATE TABLE public.company_profile (
+    id smallint NOT NULL DEFAULT 1,
+    legal_name character varying(200) NOT NULL,
+    ruc character varying(11) NOT NULL,
+    updated_at timestamp with time zone DEFAULT CURRENT_TIMESTAMP NOT NULL,
+    CONSTRAINT company_profile_singleton_check CHECK (id = 1),
+    CONSTRAINT company_profile_legal_name_check CHECK (char_length(btrim(legal_name)) >= 2),
+    CONSTRAINT company_profile_ruc_check CHECK (ruc ~ '^[0-9]{11}$'),
+    CONSTRAINT company_profile_pkey PRIMARY KEY (id)
+);
 
 COMMIT;

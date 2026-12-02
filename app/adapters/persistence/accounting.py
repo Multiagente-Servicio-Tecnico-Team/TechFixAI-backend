@@ -33,6 +33,36 @@ class AccountingRepositoryAdapter:
     def __init__(self, session_factory=None):
         self._session_factory = session_factory or _default_session_factory()
 
+    def get_company_profile(self):
+        session = self._session_factory()
+        try:
+            row = session.execute(text("SELECT legal_name, ruc, updated_at FROM company_profile WHERE id = 1")).mappings().first()
+            if not row:
+                return None
+            return {"legal_name": row["legal_name"], "ruc": row["ruc"], "updated_at": row["updated_at"].isoformat()}
+        except SQLAlchemyError as exc:
+            raise self._storage_error(exc) from exc
+        finally:
+            session.close()
+
+    def save_company_profile(self, legal_name: str, ruc: str):
+        session = self._session_factory()
+        try:
+            row = session.execute(text("""
+                INSERT INTO company_profile (id, legal_name, ruc, updated_at)
+                VALUES (1, :legal_name, :ruc, CURRENT_TIMESTAMP)
+                ON CONFLICT (id) DO UPDATE SET legal_name = EXCLUDED.legal_name,
+                    ruc = EXCLUDED.ruc, updated_at = CURRENT_TIMESTAMP
+                RETURNING legal_name, ruc, updated_at
+            """), {"legal_name": legal_name, "ruc": ruc}).mappings().one()
+            session.commit()
+            return {"legal_name": row["legal_name"], "ruc": row["ruc"], "updated_at": row["updated_at"].isoformat()}
+        except SQLAlchemyError as exc:
+            session.rollback()
+            raise self._storage_error(exc) from exc
+        finally:
+            session.close()
+
     @staticmethod
     def _storage_error(exc: Exception):
         logger.error("Accounting persistence failed: %s", type(exc).__name__)

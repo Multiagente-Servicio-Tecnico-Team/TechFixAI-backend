@@ -447,19 +447,11 @@ Para A09–A16:
    > Cancelo la propuesta. No hagas ningún cambio.
 5. Verifica el resultado en la sección administrativa correspondiente. Si hay un dato equivocado, cancela; no preguntes algo distinto mientras la propuesta deba permanecer pendiente.
 
-## A09 — Crear y editar cliente comercial manual
+## A09 -- Crear cliente comercial manual
 
-Crear:
-1. Envía valores de prueba únicos:
-   > Registra un cliente manual llamado <NOMBRE>, teléfono <TELÉFONO DE PRUEBA> y correo <CORREO DE PRUEBA>. No le crees una cuenta de acceso.
-2. Revisa y confirma; anota ID. Comprueba en Clientes.
-
-Editar:
-3. Envía:
-   > Actualiza el teléfono del cliente ID <ID CREADO> a <NUEVO TELÉFONO DE PRUEBA>.
-4. Revisa, confirma y vuelve a consultar.
-
-**Comprobar:** el cliente manual no tiene user ni credenciales. ADMIN autor y cliente atendido son identidades diferentes.
+1. Registra un cliente de prueba sin crearle una cuenta de acceso.
+2. Confirma y comprueba su ficha en Clientes.
+3. Verifica que la ficha es de solo lectura para ADMIN; no hay accion para editar los datos comerciales.
 
 ## A10 — Crear y actualizar ticket de servicio
 

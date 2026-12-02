@@ -166,7 +166,10 @@ Copiar `.env.example` a `.env` y completar:
 | `GROQ_API_KEY` | Modelo de los agentes de los patrones |
 | `LANGSMITH_API_KEY`, `LANGSMITH_TRACING`, `LANGSMITH_PROJECT` | Trazabilidad en LangSmith |
 | `LANGSMITH_HIDE_INPUTS`, `LANGSMITH_HIDE_OUTPUTS` | Ocultamiento de contenido en las trazas |
-| `RAG_RETRIEVAL_MODE` | `lexical` por defecto para los tres patrones; `hybrid` activa el índice vectorial local |
+| `RAG_RETRIEVAL_MODE` | `lexical` por defecto; `hybrid` combina búsqueda léxica y vectorial |
+| `RAG_VECTOR_BACKEND` | `local` usa `data/chroma`; `cloud` conecta con Chroma Cloud |
+| `CHROMA_PERSIST_DIRECTORY` | Ruta local alternativa, útil para montar un disco persistente de Render |
+| `CHROMA_API_KEY`, `CHROMA_TENANT`, `CHROMA_DATABASE` | Credenciales de Chroma Cloud; se configuran como secretos en Render |
 
 El archivo único `requirements.txt` reúne las dependencias de API, agentes, RAG,
 Streamlit y pruebas. Instálalas desde la raíz del backend con:
@@ -175,19 +178,21 @@ Streamlit y pruebas. Instálalas desde la raíz del backend con:
 .venv/Scripts/python.exe -m pip install -r requirements.txt
 ```
 
-El chat usa búsqueda léxica compartida por defecto y no necesita crear un índice
-vectorial. Para probar el modo híbrido opcional, establece
-`RAG_RETRIEVAL_MODE=hybrid` y crea o actualiza el índice local:
+El chat usa búsqueda léxica compartida por defecto. Para probar el modo híbrido
+local, establece `RAG_RETRIEVAL_MODE=hybrid` y `RAG_VECTOR_BACKEND=local`, y crea
+o actualiza el índice:
 
 ```powershell
 .\.venv\Scripts\python.exe -m app.rag.ingest
 ```
 
 La ingesta descarga el modelo FastEmbed la primera vez y guarda el índice en
-`data/chroma/`, que está excluido de Git. Este modo no se recomienda para el
-servicio gratuito de Render: su disco es efímero y la instancia tiene recursos
-limitados. Si cambian los documentos, vuelve a generar el índice antes de usar
-el modo híbrido.
+`CHROMA_PERSIST_DIRECTORY` (por defecto `data/chroma/`, excluido de Git). Para usar Chroma Cloud, configura
+`RAG_VECTOR_BACKEND=cloud`, `CHROMA_API_KEY`, `CHROMA_TENANT` y `CHROMA_DATABASE`,
+ejecuta el mismo comando de ingesta para cargar la colección y luego activa
+`RAG_RETRIEVAL_MODE=hybrid`. Mantén la API key únicamente en secretos del entorno.
+La función de embeddings sigue ejecutándose en el backend con FastEmbed. Si
+cambian los documentos, vuelve a ejecutar la ingesta para sincronizar la colección.
 
 El frontend ([TechFixAI-frontend](https://github.com/SebasBazauri/TechFixAI-frontend)) usa un `.env` propio: `VITE_API_URL` apunta a
 `/auth` y `VITE_CHAT_URL` al mismo origen del chat. Los valores locales por defecto

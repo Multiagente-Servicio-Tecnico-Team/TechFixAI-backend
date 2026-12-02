@@ -1,16 +1,18 @@
 """Retrieval compartido con abstención y metadatos de procedencia."""
 from __future__ import annotations
 
+import logging
 import re
 import unicodedata
 from dataclasses import dataclass
 from functools import lru_cache
-from pathlib import Path
 from typing import Iterable
 
 from langchain_core.documents import Document
 
 from app.settings import load_settings
+
+logger = logging.getLogger(__name__)
 
 _QUERY_STOP_WORDS = {
     "ademas", "algo", "alguna", "algunas", "algunos", "como", "con", "cuando",
@@ -170,9 +172,13 @@ def _search_index(query: str, limit: int) -> list[Document]:
     try:
         vectorstore = obtener_vectorstore()
         matches = vectorstore.similarity_search_with_relevance_scores(query, k=max(limit * 3, 6))
-    except Exception:
+    except Exception as exc:
         # The local lexical corpus remains useful while the versioned vector index
         # is not built or the optional embedding model is unavailable.
+        logger.warning(
+            "RAG vector search unavailable (%s); continuing with lexical retrieval",
+            type(exc).__name__,
+        )
         matches = []
     results = []
     for doc, score in matches:
@@ -187,14 +193,6 @@ def _search_index(query: str, limit: int) -> list[Document]:
 def obtener_vectorstore():
     # Las dependencias locales de embeddings se importan únicamente si se activa
     # RAG_RETRIEVAL_MODE=hybrid.
-    from langchain_chroma import Chroma
+    from app.rag.vectorstore import create_vectorstore
 
-    from app.rag.constants import COLLECTION_NAME
-    from app.rag.embeddings import create_embeddings
-
-    base_dir = Path(__file__).resolve().parents[2]
-    return Chroma(
-        collection_name=COLLECTION_NAME,
-        embedding_function=create_embeddings(),
-        persist_directory=str(base_dir / "data" / "chroma"),
-    )
+    return create_vectorstore(create_collection=False)

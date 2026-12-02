@@ -85,3 +85,4 @@ libre en ambas carpetas y regístrala en esta tabla.
 - Propuesta local de recuperación, no aplicada a app/rag: spec/35-propuesta-local-recuperacion-rag.md y docs/35-propuesta-local-recuperacion-rag.md.
 
 - Línea base del RAG existente, sin aplicar propuestas: spec/36-linea-base-rag-existente.md y docs/36-linea-base-rag-existente.md.
+| docs/37-conceptos-libres-y-cotizacion-manual.md | Reglas y decisiones de conceptos libres, mano de obra editable y alcance Compras |

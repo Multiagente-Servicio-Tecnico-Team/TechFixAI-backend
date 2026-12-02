@@ -241,19 +241,22 @@ components:
     CreateTicketQuote:
       type: object
       additionalProperties: false
-      required: [quote_type, labor_task_type, parts]
+      required: [quote_type, labor_task_type, labor_cost, parts]
       properties:
-        quote_type: { type: string, enum: [REPAIR, DIRECT_SALE, PC_BUILD] }
-        labor_task_type: { type: string, enum: [maintenance, diagnosis, sale, pc_build] }
+        quote_type: { type: string, enum: [REPAIR] }
+        labor_task_type: { type: string, enum: [maintenance, diagnosis] }
+        labor_cost: { type: string, pattern: '^[0-9]+(\.[0-9]{1,2})?$' }
         parts:
           type: array
           maxItems: 50
           items:
             type: object
             additionalProperties: false
-            required: [spare_part_id, quantity]
+            required: [quantity]
             properties:
-              spare_part_id: { type: integer, minimum: 1 }
+              spare_part_id: { type: [integer, 'null'], minimum: 1 }
+              description: { type: [string, 'null'], minLength: 1, maxLength: 150 }
+              unit_price: { type: [string, 'null'], pattern: '^[0-9]+(\.[0-9]{1,2})?$' }
               quantity: { type: integer, minimum: 1, maximum: 1000 }
         observations: { type: [string, 'null'], maxLength: 2000 }
     TicketQuote:

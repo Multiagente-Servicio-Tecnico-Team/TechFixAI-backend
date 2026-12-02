@@ -346,8 +346,10 @@ class PurchaseOrderRepositoryAdapter:
 
     def _receipt_detail(self, receipt_id):
         with self._session_factory() as session:
-            row = session.execute(text("""SELECT id,purchase_order_id,actor_user_id,received_at,notes
-                FROM purchase_order_receipts WHERE id=:id"""), {"id": receipt_id}).mappings().first()
+            row = session.execute(text("""SELECT r.id,r.purchase_order_id,r.actor_user_id,r.received_at,r.notes,
+                trim(u.name || ' ' || coalesce(u.last_name,'')) AS actor_name
+                FROM purchase_order_receipts r JOIN users u ON u.id=r.actor_user_id WHERE r.id=:id"""),
+                {"id": receipt_id}).mappings().first()
             if row is None:
                 return None
             items = session.execute(text("""SELECT ri.purchase_order_item_id,ri.quantity_received,
@@ -357,7 +359,8 @@ class PurchaseOrderRepositoryAdapter:
                 WHERE ri.receipt_id=:id ORDER BY ri.id"""), {"id": receipt_id}).mappings().all()
             return {
                 "id": int(row["id"]), "purchase_order_id": int(row["purchase_order_id"]),
-                "received_by": int(row["actor_user_id"]), "received_at": _iso(row["received_at"]),
+                "received_by": int(row["actor_user_id"]), "actor_name": row["actor_name"],
+                "received_at": _iso(row["received_at"]),
                 "notes": row["notes"], "items": [{
                     "purchase_order_item_id": int(item["purchase_order_item_id"]),
                     "quantity_received": _quantity(item["quantity_received"]),
@@ -389,8 +392,14 @@ class PurchaseOrderRepositoryAdapter:
                     po.status,po.total_amount,po.currency,po.estimated_arrival,
                     po.created_by_user_id,po.issued_by_user_id,po.issued_at,
                     po.cancelled_by_user_id,po.cancelled_at,po.cancellation_reason,
-                    po.created_at,po.updated_at,po.notes
+                    po.created_at,po.updated_at,po.notes,
+                    trim(creator.name || ' ' || coalesce(creator.last_name,'')) AS created_by_name,
+                    trim(issuer.name || ' ' || coalesce(issuer.last_name,'')) AS issued_by_name,
+                    trim(canceller.name || ' ' || coalesce(canceller.last_name,'')) AS cancelled_by_name
                     FROM purchase_orders po JOIN suppliers s ON s.id=po.supplier_id
+                    JOIN users creator ON creator.id=po.created_by_user_id
+                    LEFT JOIN users issuer ON issuer.id=po.issued_by_user_id
+                    LEFT JOIN users canceller ON canceller.id=po.cancelled_by_user_id
                     WHERE po.id=:id"""), {"id": order_id}).mappings().first()
                 if row is None:
                     return None
@@ -414,7 +423,8 @@ class PurchaseOrderRepositoryAdapter:
                     "order": order_id,
                 }).mappings().all()
                 receipts = session.execute(text("""SELECT r.id,r.purchase_order_id,r.actor_user_id,
-                    r.received_at,r.notes FROM purchase_order_receipts r
+                    r.received_at,r.notes,trim(u.name || ' ' || coalesce(u.last_name,'')) AS actor_name
+                    FROM purchase_order_receipts r JOIN users u ON u.id=r.actor_user_id
                     WHERE r.purchase_order_id=:order ORDER BY r.received_at,r.id"""), {
                     "order": order_id,
                 }).mappings().all()
@@ -440,9 +450,11 @@ class PurchaseOrderRepositoryAdapter:
                 linked = session.execute(text("""SELECT id,document_type,document_number,issue_date,
                     total_amount,status,payment_status FROM supplier_purchases
                     WHERE purchase_order_id=:order ORDER BY issue_date,id"""), {"order": order_id}).mappings().all()
-                events = session.execute(text("""SELECT id,actor_user_id,event_type,changed_fields,created_at
-                    FROM purchase_order_audit_events WHERE purchase_order_id=:order
-                    ORDER BY created_at,id"""), {"order": order_id}).mappings().all()
+                events = session.execute(text("""SELECT e.id,e.actor_user_id,e.event_type,e.changed_fields,e.created_at,
+                    trim(u.name || ' ' || coalesce(u.last_name,'')) AS actor_name
+                    FROM purchase_order_audit_events e JOIN users u ON u.id=e.actor_user_id
+                    WHERE e.purchase_order_id=:order
+                    ORDER BY e.created_at,e.id"""), {"order": order_id}).mappings().all()
 
             items = []
             received_by_line = {}
@@ -475,9 +487,12 @@ class PurchaseOrderRepositoryAdapter:
                 "currency": str(row["currency"]).strip(),
                 "estimated_arrival": _iso(row["estimated_arrival"]),
                 "created_by": int(row["created_by_user_id"]),
+                "created_by_name": row["created_by_name"],
                 "issued_by": int(row["issued_by_user_id"]) if row["issued_by_user_id"] is not None else None,
+                "issued_by_name": row["issued_by_name"],
                 "issued_at": _iso(row["issued_at"]),
                 "cancelled_by": int(row["cancelled_by_user_id"]) if row["cancelled_by_user_id"] is not None else None,
+                "cancelled_by_name": row["cancelled_by_name"],
                 "cancelled_at": _iso(row["cancelled_at"]),
                 "cancellation_reason": row["cancellation_reason"],
                 "created_at": _iso(row["created_at"]),
@@ -488,6 +503,7 @@ class PurchaseOrderRepositoryAdapter:
                     "id": int(receipt["id"]),
                     "purchase_order_id": int(receipt["purchase_order_id"]),
                     "received_by": int(receipt["actor_user_id"]),
+                    "actor_name": receipt["actor_name"],
                     "received_at": _iso(receipt["received_at"]),
                     "notes": receipt["notes"],
                     "items": receipt_items[int(receipt["id"])],
@@ -500,6 +516,7 @@ class PurchaseOrderRepositoryAdapter:
                 } for purchase in linked],
                 "audit_events": [{
                     "id": int(event["id"]), "actor_user_id": int(event["actor_user_id"]),
+                    "actor_name": event["actor_name"],
                     "event_type": event["event_type"], "changed_fields": event["changed_fields"],
                     "created_at": _iso(event["created_at"]),
                 } for event in events],

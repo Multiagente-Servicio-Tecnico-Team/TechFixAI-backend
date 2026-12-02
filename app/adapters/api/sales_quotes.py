@@ -1,10 +1,11 @@
 """ADMIN and owner-scoped endpoints for direct product quotations and sales."""
 from collections.abc import Callable
 from datetime import datetime
+from decimal import Decimal
 from typing import Any, Literal
 
 from fastapi import APIRouter, Depends, Header, HTTPException, Query
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, model_validator
 from sqlalchemy.exc import IntegrityError, SQLAlchemyError
 
 from app.accounts.session import SessionCustomer
@@ -13,8 +14,18 @@ from app.adapters.persistence.sales_quotes import SalesQuoteRepositoryAdapter
 
 class QuoteLineWrite(BaseModel):
     model_config = ConfigDict(extra="forbid")
-    spare_part_id: int = Field(gt=0)
+    spare_part_id: int | None = Field(default=None, gt=0)
+    description: str | None = Field(default=None, min_length=1, max_length=150)
+    unit_price: Decimal | None = Field(default=None, gt=0, max_digits=10, decimal_places=2)
     quantity: int = Field(gt=0, le=1000)
+
+    @model_validator(mode="after")
+    def validate_item_kind(self):
+        if self.spare_part_id is None and (not self.description or self.unit_price is None):
+            raise ValueError("Un concepto libre requiere descripción y precio unitario.")
+        if self.spare_part_id is not None and (self.description is not None or self.unit_price is not None):
+            raise ValueError("Una línea debe ser de inventario o libre, no ambas.")
+        return self
 
 
 class SalesQuoteWrite(BaseModel):

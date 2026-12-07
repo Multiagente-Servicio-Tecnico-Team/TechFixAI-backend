@@ -82,3 +82,5 @@ El CLI `python -m rag_eval.baseline` amplía este evaluador sin cambiar los comp
 
 Guía de instalación, comandos PowerShell, procedencia y resultados: [docs/37-evaluacion-automatica-rag.md](../docs/37-evaluacion-automatica-rag.md). Dataset y evaluadores históricos conservados; las respuestas 120B no se mezclan con la línea base del generador 20B.
 
+Auditoría offline de una corrida congelada (sin nuevas llamadas al juez): `python -m rag_eval.verify_baseline`. Guía de reproducción y archivos que se deben adjuntar: [docs/38-reproduccion-determinista-rag.md](../docs/38-reproduccion-determinista-rag.md).
+

@@ -87,4 +87,6 @@ libre en ambas carpetas y regístrala en esta tabla.
 
 - Evaluación automática con Ragas, BLEU y ROUGE; generación y puntuación separadas, reanudación, auditoría por ID y comandos: spec/37-evaluacion-automatica-rag.md y docs/37-evaluacion-automatica-rag.md.
 
+- Reproducción offline determinista de la línea base RAG y paquete de evidencia para revisión: spec/38-reproduccion-determinista-rag.md y docs/38-reproduccion-determinista-rag.md.
+
 - Anexo 38 del informe técnico: [auditoría offline de 30 casos RAG](docs/38-reproduccion-determinista-rag.md), con [notebook Colab y evidencia incorporada](docs/38-auditoria-rag/TechFixAI_RAG_Auditoria.ipynb); no requiere subir otro ZIP ni volver a ejecutar modelos.

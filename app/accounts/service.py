@@ -30,6 +30,7 @@ def register_user(db: Session, data: RegisterIn, rounds: int) -> User:
     user = User(
         email=data.email,
         phone=data.phone,
+        phone_prefix=data.phone_prefix,
         password_hash=hash_password(data.password, rounds),
         name=data.first_name,
         last_name=data.last_name,

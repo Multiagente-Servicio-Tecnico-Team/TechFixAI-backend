@@ -77,7 +77,7 @@ def create_app(
     )
     application.mount("/auth", accounts_app)
     application.include_router(
-        create_customer_router(require_admin=shared_guard.require_admin)
+        create_customer_router(require_admin=shared_guard.require_admin, settings_factory=settings_factory)
     )
     return application
 

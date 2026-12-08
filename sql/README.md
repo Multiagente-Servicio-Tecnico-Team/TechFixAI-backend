@@ -53,6 +53,7 @@ SELECT (SELECT count(*) FROM users WHERE role = 'ADMIN') AS admins,
 ## Notas
 
 - Cada repuesto recibe un saldo inicial `SYSTEM` igual a su stock de carga, para que su historial de movimientos cuadre con `current_stock`.
+- El seed crea al ADMIN con telefono local de 9 digitos y prefijo `+51`, acorde a los campos del esquema.
 - `account_group`, `normal_balance` e `is_postable` del PCGE son una clasificación inicial inferida, no una certificación del MEF; un contador debe validarlas antes de registrar operaciones reales. Fuente: https://www.mef.gob.pe/contenidos/conta_publ/documentac/PCGE_2019.pdf
 - Los precios y existencias del inventario son datos de referencia para pruebas y demostración.
 - Los códigos SKU usan solo mayúsculas, números y guiones, la misma regla que aplica el backend al crear o editar un repuesto.

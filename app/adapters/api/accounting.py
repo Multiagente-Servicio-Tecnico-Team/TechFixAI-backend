@@ -16,7 +16,7 @@ from app.application.errors import AccountingError
 from app.domain.accounting import AccountingValidationError, EntryDraft, EntryLine
 
 logger = logging.getLogger(__name__)
-MONEY_PATTERN = re.compile(r"^(0|[1-9][0-9]{0,11})\.[0-9]{2}$")
+MONEY_PATTERN = re.compile(r"^(0|[1-9][0-9]{0,4})\.[0-9]{2}$")
 
 
 class EntryLineIn(BaseModel):

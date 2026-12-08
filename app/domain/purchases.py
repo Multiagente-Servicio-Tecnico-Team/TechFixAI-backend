@@ -1,4 +1,5 @@
 """Reglas puras para compras a proveedores y recepción de inventario."""
+import re
 from dataclasses import dataclass
 from datetime import date
 from decimal import Decimal, InvalidOperation, ROUND_HALF_UP
@@ -61,7 +62,7 @@ def validate_invoice_order_line_mapping(*, purchase_order_id: int | None,
         )
 
 
-def _money(value: object, field: str) -> Decimal:
+def _money(value: object, field: str, *, maximum: Decimal = Decimal("999999999999.99")) -> Decimal:
     try:
         amount = Decimal(str(value))
     except (InvalidOperation, ValueError, TypeError) as exc:
@@ -70,7 +71,7 @@ def _money(value: object, field: str) -> Decimal:
         rounded = amount.quantize(CENT)
     except InvalidOperation as exc:
         raise PurchaseValidationFailure("El importe excede el máximo permitido.", field=field) from exc
-    if not amount.is_finite() or amount < 0 or rounded != amount or amount > Decimal("999999999999.99"):
+    if not amount.is_finite() or amount < 0 or rounded != amount or amount > maximum:
         raise PurchaseValidationFailure("El importe debe ser positivo o cero y tener hasta dos decimales.", field=field)
     return rounded
 
@@ -118,7 +119,7 @@ class ValidatedPurchase:
 
 def validate_supplier(values: Mapping[str, object], *, partial: bool = False) -> dict[str, object]:
     result: dict[str, object] = {}
-    limits = {"name": 200, "tax_id": 20, "contact_name": 200, "contact_email": 255, "phone": 30}
+    limits = {"name": 100, "tax_id": 20, "contact_name": 70, "contact_email": 50, "phone": 10}
     for field, max_length in limits.items():
         if field not in values and partial:
             continue
@@ -133,14 +134,23 @@ def validate_supplier(values: Mapping[str, object], *, partial: bool = False) ->
                 raise PurchaseValidationFailure("El valor excede la longitud permitida.", field=field)
             if field == "contact_email" and ("@" not in clean or "." not in clean.rsplit("@", 1)[-1]):
                 raise PurchaseValidationFailure("El correo no tiene un formato válido.", field=field)
+            if field == "phone" and (not clean.isdigit() or not 7 <= len(clean) <= 10):
+                raise PurchaseValidationFailure("El teléfono debe tener entre 7 y 10 dígitos locales.", field=field)
+            if field == "phone" and re.fullmatch(r"(\d)\1+", clean):
+                raise PurchaseValidationFailure("No uses el mismo dígito repetido en el teléfono.", field=field)
             result[field] = clean
+    if "phone_prefix" in values or not partial:
+        prefix = values.get("phone_prefix") or "+51"
+        if prefix not in {"+51", "+56", "+57", "+52"}:
+            raise PurchaseValidationFailure("El prefijo del teléfono no es válido.", field="phone")
+        result["phone_prefix"] = prefix
     if "address" in values or not partial:
         address = values.get("address")
         result["address"] = address.strip() if isinstance(address, str) and address.strip() else None
     if "delivery_lead_days" in values or not partial:
         days = values.get("delivery_lead_days")
-        if days is not None and (isinstance(days, bool) or not isinstance(days, int) or days < 0):
-            raise PurchaseValidationFailure("El plazo debe ser un entero igual o mayor que cero.", field="delivery_lead_days")
+        if days is not None and (isinstance(days, bool) or not isinstance(days, int) or not 1 <= days <= 999):
+            raise PurchaseValidationFailure("El plazo debe ser un entero entre 1 y 999 días.", field="delivery_lead_days")
         result["delivery_lead_days"] = days
     if "active" in values:
         if not isinstance(values["active"], bool):
@@ -197,9 +207,9 @@ def validate_purchase(values: Mapping[str, object]) -> ValidatedPurchase:
             raise PurchaseValidationFailure("La cantidad no es válida.", field=f"{field_prefix}.quantity") from exc
         if not quantity.is_finite() or quantity <= 0 or quantity.as_tuple().exponent < -3:
             raise PurchaseValidationFailure("La cantidad debe ser mayor que cero y admitir hasta tres decimales.", field=f"{field_prefix}.quantity")
-        unit_cost = _money(raw.get("unit_cost"), f"{field_prefix}.unit_cost")
-        discount = _money(raw.get("discount_amount", "0.00"), f"{field_prefix}.discount_amount")
-        tax = _money(raw.get("tax_amount", "0.00"), f"{field_prefix}.tax_amount")
+        unit_cost = _money(raw.get("unit_cost"), f"{field_prefix}.unit_cost", maximum=Decimal("9999.99"))
+        discount = _money(raw.get("discount_amount", "0.00"), f"{field_prefix}.discount_amount", maximum=Decimal("9999.99"))
+        tax = _money(raw.get("tax_amount", "0.00"), f"{field_prefix}.tax_amount", maximum=Decimal("9999.99"))
         gross = (quantity * unit_cost).quantize(CENT, rounding=ROUND_HALF_UP)
         gross = _money(gross, f"{field_prefix}.line_total")
         if discount > gross:
@@ -209,7 +219,7 @@ def validate_purchase(values: Mapping[str, object]) -> ValidatedPurchase:
     subtotal = _money(sum(((line.quantity * line.unit_cost).quantize(CENT, rounding=ROUND_HALF_UP) for line in lines), Decimal("0.00")), "subtotal")
     discounts = _money(sum((line.discount_amount for line in lines), Decimal("0.00")), "discount_total")
     taxes = _money(sum((line.tax_amount for line in lines), Decimal("0.00")), "tax_total")
-    charges = _money(values.get("other_charges", "0.00"), "other_charges")
+    charges = _money(values.get("other_charges", "0.00"), "other_charges", maximum=Decimal("9999.99"))
     total = _money(subtotal - discounts + taxes + charges, "total_amount")
     return ValidatedPurchase(
         supplier_id, order_id, document_type, series, document_number, issue_date, due_date,

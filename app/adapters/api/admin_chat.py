@@ -106,6 +106,45 @@ def create_admin_chat_router(*, chat_service: AdminChatService,
         except Exception as exc:
             return map_error(exc)
 
+    @router.post("/api/admin/chat/document")
+    def attach_document(
+        file: UploadFile = File(...),
+        pattern: Literal["hierarchical", "orchestrator", "decentralized"] = Form(...),
+        conversation_id: UUID | None = Form(default=None),
+        admin: SessionCustomer = Depends(require_admin),
+    ):
+        filename = file.filename or ""
+        if (file.content_type or "").lower() != "application/pdf" or not filename.lower().endswith(".pdf"):
+            return JSONResponse(status_code=415, content={"detail": "Adjunta un archivo PDF.", "code": "unsupported_document"})
+        content = file.file.read(10_000_001)
+        file.file.close()
+        if len(content) > 10_000_000:
+            return JSONResponse(status_code=413, content={"detail": "El PDF supera el límite de 10 MB.", "code": "document_too_large"})
+        try:
+            from io import BytesIO
+            from pypdf import PdfReader
+            reader = PdfReader(BytesIO(content), strict=True)
+            if len(reader.pages) > 100:
+                return JSONResponse(status_code=413, content={"detail": "El PDF supera el límite de 100 páginas.", "code": "document_too_long"})
+            text = "\n".join(f"[Página {i + 1}]\n{page.extract_text() or ''}" for i, page in enumerate(reader.pages))
+            text = text[:80000].strip()
+            if not text:
+                return JSONResponse(status_code=422, content={"detail": "No se encontró texto seleccionable. Los PDF escaneados requieren OCR.", "code": "empty_document"})
+            principal = Principal.from_session(admin)
+            conversation = chat_service.conversations.open(
+                str(conversation_id) if conversation_id else None, actor_id=principal.actor_id,
+                role="ADMIN", pattern=pattern,
+            )
+            with conversation.lock:
+                conversation.document_name = (file.filename or "documento.pdf")[:200]
+                conversation.document_text = text
+            return {"conversation_id": conversation.id, "filename": conversation.document_name,
+                    "pages": len(reader.pages), "characters": len(text)}
+        except CapabilityError as exc:
+            return map_error(exc)
+        except Exception:
+            return JSONResponse(status_code=422, content={"detail": "No se pudo leer el PDF.", "code": "invalid_document"})
+
     @router.post("/api/admin/chat/audio", response_model=AdminAudioChatOut)
     def audio_chat(
         audio: UploadFile = File(...),

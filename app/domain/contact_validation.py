@@ -49,17 +49,20 @@ def normalize_peru_mobile(value: str) -> str:
 
 
 def normalize_supplier_phone(value: str | None) -> str | None:
-    """Keep supplier contacts international-friendly while rejecting letters and malformed text."""
+    """Return the local supplier number; the country prefix is stored separately."""
     if value is None:
         return None
     if not isinstance(value, str):
-        raise ValueError("El teléfono del proveedor debe ser texto con entre 7 y 15 dígitos.")
+        raise ValueError("Ingresa un tel\u00e9fono de proveedor v\u00e1lido.")
     normalized = value.strip()
     if not normalized:
         return None
     if not _LOCAL_PHONE_CHARS.fullmatch(normalized):
-        raise ValueError("El teléfono del proveedor solo puede contener dígitos, espacios y + ( ) -.")
+        raise ValueError("El tel\u00e9fono del proveedor solo puede contener d\u00edgitos, espacios y + ( ) -.")
     digits = re.sub(r"\D", "", normalized)
-    if not 7 <= len(digits) <= 15:
-        raise ValueError("El teléfono del proveedor debe contener entre 7 y 15 dígitos.")
-    return f"+{digits}" if normalized.startswith("+") else digits
+    # Supplier phone_prefix defaults to +51 in the database; phone is VARCHAR(10).
+    if digits.startswith("51") and len(digits) == 11:
+        digits = digits[2:]
+    if not 7 <= len(digits) <= 10:
+        raise ValueError("Ingresa el n\u00famero local del proveedor (m\u00e1ximo 10 d\u00edgitos); el prefijo se guarda por separado.")
+    return digits

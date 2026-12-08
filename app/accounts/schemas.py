@@ -5,6 +5,7 @@ Los atributos de Python están en inglés; las claves JSON del contrato siguen e
 """
 import re
 
+from app.domain.contact_validation import normalize_peru_mobile
 from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 from pydantic_core import PydanticCustomError
 
@@ -53,10 +54,10 @@ class RegisterIn(BaseModel):
     @field_validator("phone")
     @classmethod
     def validate_phone(cls, value: str) -> str:
-        phone = re.sub(r"[\s-]", "", value)
-        if not PHONE_RE.match(phone):
-            raise ValueError("Ingresa el teléfono con código de país, por ejemplo +51987654321.")
-        return phone
+        try:
+            return normalize_peru_mobile(value)
+        except ValueError as exc:
+            raise ValueError("Ingresa el tel\u00e9fono con c\u00f3digo de pa\u00eds, por ejemplo +51987654321.") from exc
 
     @field_validator("password")
     @classmethod

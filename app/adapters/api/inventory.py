@@ -17,7 +17,7 @@ from app.application.errors import InventoryError
 from app.application.inventory import InventoryService
 from app.domain.inventory import InventoryPart, part_to_dict
 
-PRICE_PATTERN = re.compile(r"^(0|[1-9][0-9]{0,7})\.[0-9]{2}$")
+PRICE_PATTERN = re.compile(r"^(0|[1-9][0-9]{0,3})\.[0-9]{2}$")
 
 
 class InventoryPartWrite(BaseModel):

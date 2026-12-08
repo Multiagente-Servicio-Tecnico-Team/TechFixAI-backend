@@ -13,6 +13,6 @@ def money(value: object | None) -> Decimal | None:
         result = Decimal(str(value)).quantize(Decimal("0.01"), rounding=ROUND_HALF_UP)
     except (InvalidOperation, ValueError) as exc:
         raise ValueError("El importe debe ser un decimal válido.") from exc
-    if not result.is_finite() or result <= 0 or result > Decimal("99999999.99"):
+    if not result.is_finite() or result <= 0 or result > Decimal("9999.99"):
         raise ValueError("El importe debe ser mayor que cero y tener hasta 10 dígitos.")
     return result

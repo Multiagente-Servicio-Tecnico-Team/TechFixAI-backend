@@ -29,8 +29,8 @@ BEGIN
   IF v_hash !~ '^\$2[aby]\$[0-9]{2}\$[./A-Za-z0-9]{53}$' THEN
     RAISE EXCEPTION 'Falta el hash bcrypt de la contraseña del ADMIN. Ejecuta antes: SET techfix.admin_password_hash = ''<hash bcrypt>''; (ver cabecera del archivo)';
   END IF;
-  INSERT INTO public.users (email, phone, password_hash, name, last_name, role, active)
-  VALUES (v_email, '+51900000000', v_hash, 'Administrador', 'TechFix', 'ADMIN', TRUE);
+  INSERT INTO public.users (email, phone, phone_prefix, password_hash, name, last_name, role, active)
+  VALUES (v_email, '900000000', '+51', v_hash, 'Administrador', 'TechFix', 'ADMIN', TRUE);
   RAISE NOTICE 'Cuenta ADMIN % creada.', v_email;
 END $$;
 

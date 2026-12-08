@@ -33,7 +33,11 @@ class CustomerProfileService:
         current = self.repository.get_customer(customer_id)
         if current is None:
             raise CustomerNotFound()
-        merged = {"display_name": current["display_name"], "phone": current["phone"], "email": current.get("email")}
+        merged = {
+            "display_name": current["display_name"], "phone": current["phone"], "phone_prefix": current.get("phone_prefix", "+51"),
+            "email": current.get("email"), "document_type": current.get("document_type"),
+            "document_number": current.get("document_number"), "address": current.get("address"),
+        }
         merged.update(values)
         draft = validate_customer_profile(merged, origin=current["origin"], user_id=current.get("user_id"))
         result = self.repository.update_customer(customer_id=customer_id, draft=draft, actor_id=actor_id)

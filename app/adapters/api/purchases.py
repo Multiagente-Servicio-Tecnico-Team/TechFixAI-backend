@@ -9,29 +9,38 @@ from uuid import UUID
 
 from fastapi import APIRouter, Depends, Header, Query, Response
 from fastapi.responses import JSONResponse
-from pydantic import BaseModel, ConfigDict, Field, field_validator
+from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 from sqlalchemy.exc import SQLAlchemyError
 
 from app.accounts.session import SessionCustomer
 from app.adapters.persistence.purchases import SupplierPurchaseRepositoryAdapter
 from app.application.errors import PurchaseError
 from app.application.purchases import SupplierPurchaseService
-from app.domain.contact_validation import normalize_email, normalize_supplier_phone
+from app.domain.contact_validation import normalize_email, split_phone_number
 from app.domain.purchases import PurchaseValidationFailure
 
 logger = logging.getLogger(__name__)
-MONEY_PATTERN = re.compile(r"^(0|[1-9][0-9]{0,11})\.[0-9]{2}$")
+MONEY_PATTERN = re.compile(r"^(0|[1-9][0-9]{0,3})\.[0-9]{2}$")
 
 
 class SupplierWrite(BaseModel):
     model_config = ConfigDict(extra="forbid")
-    name: str = Field(min_length=1, max_length=200)
+    name: str = Field(min_length=1, max_length=100)
     tax_id: str | None = Field(default=None, max_length=20)
-    contact_name: str | None = Field(default=None, max_length=200)
-    contact_email: str | None = Field(default=None, max_length=255)
-    phone: str | None = Field(default=None, max_length=30)
+    contact_name: str | None = Field(default=None, max_length=70)
+    contact_email: str | None = Field(default=None, max_length=50)
+    phone: str | None = Field(default=None, max_length=10)
+    phone_prefix: str | None = Field(default="+51", max_length=4)
     address: str | None = None
-    delivery_lead_days: int | None = Field(default=None, ge=0)
+    delivery_lead_days: int | None = Field(default=None, ge=1, le=999)
+
+    @model_validator(mode="before")
+    @classmethod
+    def split_phone(cls, values):
+        if isinstance(values, dict) and values.get("phone"):
+            prefix, local = split_phone_number(values["phone"], minimum=7)
+            values = {**values, "phone": local, "phone_prefix": prefix}
+        return values
 
     @field_validator("contact_email", mode="before")
     @classmethod
@@ -41,18 +50,27 @@ class SupplierWrite(BaseModel):
     @field_validator("phone", mode="before")
     @classmethod
     def validate_phone(cls, value):
-        return normalize_supplier_phone(value)
+        return value.strip() if isinstance(value, str) and value.strip() else None
 
 
 class SupplierPatch(BaseModel):
     model_config = ConfigDict(extra="forbid")
-    name: str | None = Field(default=None, min_length=1, max_length=200)
+    name: str | None = Field(default=None, min_length=1, max_length=100)
     tax_id: str | None = Field(default=None, max_length=20)
-    contact_name: str | None = Field(default=None, max_length=200)
-    contact_email: str | None = Field(default=None, max_length=255)
-    phone: str | None = Field(default=None, max_length=30)
+    contact_name: str | None = Field(default=None, max_length=70)
+    contact_email: str | None = Field(default=None, max_length=50)
+    phone: str | None = Field(default=None, max_length=10)
+    phone_prefix: str | None = Field(default=None, max_length=4)
     address: str | None = None
-    delivery_lead_days: int | None = Field(default=None, ge=0)
+    delivery_lead_days: int | None = Field(default=None, ge=1, le=999)
+
+    @model_validator(mode="before")
+    @classmethod
+    def split_phone(cls, values):
+        if isinstance(values, dict) and values.get("phone"):
+            prefix, local = split_phone_number(values["phone"], minimum=7)
+            values = {**values, "phone": local, "phone_prefix": prefix}
+        return values
     active: bool | None = None
 
     @field_validator("contact_email", mode="before")
@@ -63,7 +81,7 @@ class SupplierPatch(BaseModel):
     @field_validator("phone", mode="before")
     @classmethod
     def validate_phone(cls, value):
-        return normalize_supplier_phone(value)
+        return value.strip() if isinstance(value, str) and value.strip() else None
 
 
 class PurchaseLineWrite(BaseModel):

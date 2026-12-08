@@ -51,6 +51,43 @@ def test_customer_admin_routes_require_admin_role():
     assert response.status_code == 403
 
 
+def test_admin_identity_lookup_returns_normalized_customer_data():
+    result = {
+        "document_type": "DNI", "document_number": "46027897",
+        "display_name": "DELGADO HUAMANI ROXANA KARINA", "address": None,
+        "status": None, "condition": None,
+    }
+    client = make_client(FakeCustomers())
+    # Inject the provider boundary through the router factory in an isolated test app.
+    app = FastAPI()
+    app.include_router(create_customer_router(
+        require_admin=lambda: SessionCustomer(9, "Admin", None, "admin@example.com", "ADMIN"),
+        identity_lookup=lambda kind, number: result if (kind, number) == ("DNI", "46027897") else {},
+    ))
+    response = TestClient(app).get("/api/admin/identity-lookup?document_type=DNI&document_number=46027897")
+    assert response.status_code == 200
+    assert response.json()["display_name"] == result["display_name"]
+    assert response.headers["cache-control"] == "no-store"
+
+
+def test_identity_lookup_rejects_wrong_document_length_before_provider_call():
+    called = False
+
+    def lookup(_kind, _number):
+        nonlocal called
+        called = True
+        return {}
+
+    app = FastAPI()
+    app.include_router(create_customer_router(
+        require_admin=lambda: SessionCustomer(9, "Admin", None, "admin@example.com", "ADMIN"),
+        identity_lookup=lookup,
+    ))
+    response = TestClient(app).get("/api/admin/identity-lookup?document_type=DNI&document_number=1234567")
+    assert response.status_code == 422
+    assert not called
+
+
 def test_customer_create_rejects_extra_identity_fields():
     response = make_client(FakeCustomers()).post("/api/admin/customers", json={
         "display_name": "Cliente", "phone": "987654321", "user_id": 99

@@ -283,7 +283,7 @@ components:
         id: {type: integer}
         name: {type: string, maxLength: 200}
         tax_id: {type: [string, 'null'], maxLength: 20}
-        contact_name: {type: [string, 'null'], maxLength: 200}
+        contact_name: {type: [string, 'null'], maxLength: 70}
         contact_email: {type: [string, 'null'], format: email}
         phone: {type: [string, 'null'], maxLength: 30}
         address: {type: [string, 'null']}
@@ -296,7 +296,7 @@ components:
       properties:
         name: {type: string, minLength: 1, maxLength: 200}
         tax_id: {type: [string, 'null'], maxLength: 20}
-        contact_name: {type: [string, 'null'], maxLength: 200}
+        contact_name: {type: [string, 'null'], maxLength: 70}
         contact_email: {type: [string, 'null'], format: email}
         phone: {type: [string, 'null'], maxLength: 30}
         address: {type: [string, 'null']}
@@ -308,7 +308,7 @@ components:
       properties:
         name: {type: string, minLength: 1, maxLength: 200}
         tax_id: {type: [string, 'null'], maxLength: 20}
-        contact_name: {type: [string, 'null'], maxLength: 200}
+        contact_name: {type: [string, 'null'], maxLength: 70}
         contact_email: {type: [string, 'null'], format: email}
         phone: {type: [string, 'null'], maxLength: 30}
         address: {type: [string, 'null']}

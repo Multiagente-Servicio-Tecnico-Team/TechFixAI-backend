@@ -88,5 +88,6 @@ libre en ambas carpetas y regístrala en esta tabla.
 | docs/37-conceptos-libres-y-cotizacion-manual.md | Reglas y decisiones de conceptos libres, mano de obra editable y alcance Compras |
 
 - docs/38-perfil-empresa-ple.md: configuración de razón social y RUC para el PLE.
+- docs/39-consulta-reniec-sunat.md: consulta autenticada Decolecta, autocompletado DNI/RUC y migración de identidad de clientes.
 
-- docs/39-chroma-hibrido.md: configuración local/Cloud e ingesta de Chroma para modo híbrido.
+- docs/40-chroma-hibrido.md: configuración local/Cloud e ingesta de Chroma para modo híbrido.

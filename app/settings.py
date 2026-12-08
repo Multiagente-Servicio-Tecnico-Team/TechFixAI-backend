@@ -24,6 +24,7 @@ class Settings:
     audio_max_duration_ms: int = 120_000
     audio_requests_per_minute: int = 5
     rag_retrieval_mode: str = "lexical"
+    decolecta_api_token: str | None = field(default=None, repr=False)
     rag_vector_backend: str = "local"
     chroma_persist_directory: str | None = None
     chroma_cloud_api_key: str | None = field(default=None, repr=False)
@@ -177,6 +178,7 @@ def load_settings() -> Settings:
         audio_max_duration_ms=_positive_integer("AUDIO_MAX_DURATION_MS", 120_000),
         audio_requests_per_minute=_positive_integer("AUDIO_REQUESTS_PER_MINUTE", 5),
         rag_retrieval_mode=_rag_retrieval_mode(),
+        decolecta_api_token=os.getenv("DECOLECTA_API_TOKEN", "").strip() or None,
         rag_vector_backend=_rag_vector_backend(),
         chroma_persist_directory=os.getenv("CHROMA_PERSIST_DIRECTORY", "").strip() or None,
         chroma_cloud_api_key=os.getenv("CHROMA_API_KEY", "").strip() or None,

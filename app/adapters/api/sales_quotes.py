@@ -16,7 +16,7 @@ class QuoteLineWrite(BaseModel):
     model_config = ConfigDict(extra="forbid")
     spare_part_id: int | None = Field(default=None, gt=0)
     description: str | None = Field(default=None, min_length=1, max_length=150)
-    unit_price: Decimal | None = Field(default=None, gt=0, max_digits=10, decimal_places=2)
+    unit_price: Decimal | None = Field(default=None, gt=0, max_digits=6, decimal_places=2)
     quantity: int = Field(gt=0, le=1000)
 
     @model_validator(mode="after")

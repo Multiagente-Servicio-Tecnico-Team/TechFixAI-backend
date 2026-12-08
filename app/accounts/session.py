@@ -49,7 +49,8 @@ class SessionCustomer:
 
 def _to_customer(user: User) -> SessionCustomer:
     role = user.role.value if hasattr(user.role, "value") else str(user.role)
-    return SessionCustomer(id=user.id, first_name=user.name, last_name=user.last_name, email=user.email, role=role, phone=user.phone)
+    phone = user.phone if str(user.phone).startswith(user.phone_prefix) else f"{user.phone_prefix}{user.phone}"
+    return SessionCustomer(id=user.id, first_name=user.name, last_name=user.last_name, email=user.email, role=role, phone=phone)
 
 
 class SessionGuard:

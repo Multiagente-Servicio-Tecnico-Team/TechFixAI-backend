@@ -9,7 +9,7 @@ Los montos se expresan en PEN y usan `NUMERIC(14,2)`/`Decimal`. Todas las fechas
 | `id` | BIGINT PK | Ya existe |
 | `name` | VARCHAR(200), requerido | Conservar campo vigente; razón social visible |
 | `tax_id` | VARCHAR(20), opcional, único cuando existe | RUC u otro identificador tributario, sin imponer validación tributaria PLE |
-| `contact_name` | VARCHAR(200), nullable | Contacto |
+| `contact_name` | VARCHAR(70), nullable | Contacto |
 | `contact_email` | VARCHAR(255), nullable | Campo actual |
 | `phone` | VARCHAR(30), nullable | Campo actual |
 | `address` | TEXT, nullable | Nueva |

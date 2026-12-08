@@ -29,13 +29,13 @@ class TicketCreate(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
     customer_id: int | None = Field(default=None, gt=0)
-    contact_name: str = Field(min_length=3, max_length=200)
-    contact_phone: str = Field(min_length=9, max_length=20)
-    contact_email: str | None = Field(default=None, min_length=5, max_length=255)
+    contact_name: str = Field(min_length=3, max_length=100)
+    contact_phone: str = Field(min_length=7, max_length=10)
+    contact_email: str | None = Field(default=None, min_length=5, max_length=50)
     title: str = Field(min_length=2, max_length=200)
     failure_description: str = Field(min_length=5, max_length=10000)
     request_type: ServiceRequestType = "REPAIR"
-    advance_amount: Decimal | None = Field(default=None, gt=0, max_digits=10, decimal_places=2)
+    advance_amount: Decimal | None = Field(default=None, gt=0, max_digits=6, decimal_places=2)
     advance_payment_method: AdvancePaymentMethod | None = None
     technician_id: int | None = Field(default=None, gt=0)
     diagnosis_type: DiagnosisType = "NONE"
@@ -68,10 +68,10 @@ class TicketPatch(BaseModel):
     software_diagnosis: str | None = Field(default=None, max_length=10000)
     estimated_labor_hours: Decimal | None = Field(default=None, ge=0, le=999.9)
     is_remote_service: bool | None = None
-    contact_name: str | None = Field(default=None, min_length=3, max_length=200)
-    contact_phone: str | None = Field(default=None, min_length=9, max_length=20)
-    contact_email: str | None = Field(default=None, max_length=255)
-    advance_amount: Decimal | None = Field(default=None, gt=0, max_digits=10, decimal_places=2)
+    contact_name: str | None = Field(default=None, min_length=3, max_length=100)
+    contact_phone: str | None = Field(default=None, min_length=7, max_length=10)
+    contact_email: str | None = Field(default=None, max_length=50)
+    advance_amount: Decimal | None = Field(default=None, gt=0, max_digits=6, decimal_places=2)
     advance_payment_method: AdvancePaymentMethod | None = None
 
     @field_validator("contact_phone", mode="before")
@@ -89,7 +89,7 @@ class QuotePart(BaseModel):
     model_config = ConfigDict(extra="forbid")
     spare_part_id: int | None = Field(default=None, gt=0)
     description: str | None = Field(default=None, min_length=1, max_length=150)
-    unit_price: Decimal | None = Field(default=None, ge=0, max_digits=10, decimal_places=2)
+    unit_price: Decimal | None = Field(default=None, ge=0, max_digits=6, decimal_places=2)
     quantity: int = Field(ge=1, le=1000)
 
     @field_validator("description", mode="before")
@@ -112,7 +112,7 @@ class TicketQuoteCreate(BaseModel):
     model_config = ConfigDict(extra="forbid")
     quote_type: Literal["REPAIR"]
     labor_task_type: Literal["maintenance", "diagnosis"]
-    labor_cost: Decimal = Field(ge=0, max_digits=10, decimal_places=2)
+    labor_cost: Decimal = Field(ge=0, max_digits=6, decimal_places=2)
     parts: list[QuotePart] = Field(max_length=50)
     observations: str | None = Field(default=None, max_length=2000)
 

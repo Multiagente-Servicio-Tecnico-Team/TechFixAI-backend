@@ -17,7 +17,7 @@ from app.application.errors import PurchaseOrderError
 from app.application.purchase_orders import PurchaseOrderService
 
 logger = logging.getLogger(__name__)
-MONEY_PATTERN = re.compile(r"^(0|[1-9][0-9]{0,11})\.[0-9]{2}$")
+MONEY_PATTERN = re.compile(r"^(0|[1-9][0-9]{0,3})\.[0-9]{2}$")
 
 
 class PurchaseOrderLineWrite(BaseModel):

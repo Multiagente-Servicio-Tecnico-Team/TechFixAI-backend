@@ -138,6 +138,8 @@ def _amount(value: Decimal, field: str) -> Decimal:
         raise AccountingValidationError(f"{field} debe tener hasta dos decimales y no ser negativo.")
     if value.adjusted() > 11:
         raise AccountingValidationError(f"{field} excede la precisión NUMERIC(14,2).")
+    if value > Decimal("99999.99"):
+        raise AccountingValidationError(f"{field} no puede superar S/ 99,999.99 por línea.")
     return value.quantize(Decimal("0.01"))
 
 

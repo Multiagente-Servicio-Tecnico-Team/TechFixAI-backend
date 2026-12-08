@@ -125,4 +125,7 @@ Línea base actual priorizada: evaluar sin mejorar el RAG; transporte nativo del
 | specs/012-cotizaciones-conceptos-libres-compras.md y docs/37-conceptos-libres-y-cotizacion-manual.md | Cambios en cotizaciones y entrada de Compras |
 
 - Perfil de empresa usado por PLE: API /api/admin/accounting/company-profile, persistencia única company_profile, pantalla /taller/empresa; documentación en docs/38-perfil-empresa-ple.md.
+
+| RAG híbrido | pp/rag/vectorstore.py, pp/rag/ingest.py, pp/rag/retriever.py | Backend local o Chroma Cloud; léxico por defecto; variables y proceso en docs/39-chroma-hibrido.md | tests/unit/rag/test_vectorstore_config.py
+
 - Consulta RENIEC/SUNAT (2026-12-07): endpoint ADMIN `/api/admin/identity-lookup` consulta Decolecta desde backend; clientes guardan tipo/número de documento opcionales y dirección, proveedores reutilizan `tax_id`/`address`. Migración aditiva `019_customer_identity.sql`; no se eliminan perfiles históricos. Token por `DECOLECTA_API_TOKEN`; ver docs/39-consulta-reniec-sunat.md.

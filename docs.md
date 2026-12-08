@@ -89,3 +89,5 @@ libre en ambas carpetas y regístrala en esta tabla.
 
 - docs/38-perfil-empresa-ple.md: configuración de razón social y RUC para el PLE.
 - docs/39-consulta-reniec-sunat.md: consulta autenticada Decolecta, autocompletado DNI/RUC y migración de identidad de clientes.
+
+- docs/40-chroma-hibrido.md: configuración local/Cloud e ingesta de Chroma para modo híbrido.

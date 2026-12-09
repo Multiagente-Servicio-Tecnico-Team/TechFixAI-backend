@@ -91,3 +91,14 @@ libre en ambas carpetas y regístrala en esta tabla.
 - docs/39-consulta-reniec-sunat.md: consulta autenticada Decolecta, autocompletado DNI/RUC y migración de identidad de clientes.
 
 - docs/40-chroma-hibrido.md: configuración local/Cloud e ingesta de Chroma para modo híbrido.
+
+## Evaluación RAG integrada desde `eval/rag-baseline`
+
+La numeración se adapta a las tareas existentes de `develop`: las tareas RAG 37 y 38 de la rama original pasan a 41 y 42. Los documentos previos del equipo conservan sus nombres y números.
+
+| N.º | Tema | Especificación | Evidencia |
+| --- | --- | --- | --- |
+| 41 | Evaluación automática RAG con generación y puntuación separadas | [Especificación 41](spec/41-evaluacion-automatica-rag.md) | [Guía y etapas históricas](docs/41-evaluacion-automatica-rag.md) |
+| 42 | Anexo: auditoría offline de 30 casos congelados | [Especificación 42](spec/42-reproduccion-determinista-rag.md) | [Anexo final](docs/42-reproduccion-determinista-rag.md), [notebook con salidas](docs/42-auditoria-rag/TechFixAI_RAG_Auditoria.ipynb) |
+
+Escenario, datos técnicos, código, salidas y resultados consolidados: [README de pruebas RAG](rag_eval/README.md).

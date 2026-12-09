@@ -129,3 +129,9 @@ Línea base actual priorizada: evaluar sin mejorar el RAG; transporte nativo del
 | RAG híbrido | pp/rag/vectorstore.py, pp/rag/ingest.py, pp/rag/retriever.py | Backend local o Chroma Cloud; léxico por defecto; variables y proceso en docs/39-chroma-hibrido.md | tests/unit/rag/test_vectorstore_config.py
 
 - Consulta RENIEC/SUNAT (2026-12-07): endpoint ADMIN `/api/admin/identity-lookup` consulta Decolecta desde backend; clientes guardan tipo/número de documento opcionales y dirección, proveedores reutilizan `tax_id`/`address`. Migración aditiva `019_customer_identity.sql`; no se eliminan perfiles históricos. Token por `DECOLECTA_API_TOKEN`; ver docs/39-consulta-reniec-sunat.md.
+
+### Evaluación final y auditoría offline RAG
+
+`rag_eval/baseline.py` incorpora generación/reanudación y puntuación separadas, métricas textuales y métricas Ragas adicionales. La corrida congelada tiene 30 casos: 25 contestables con respuesta, tres sin contexto y dos controles. El notebook ejecutado contiene la evidencia y `rag_eval/verify_baseline.py` comprueba su consistencia offline, sin generar respuestas ni volver a inferir el juez. Cobertura 25/28; CP 0,9600, CR 0,9520 y Faithfulness 0,9044 sobre 25 casos. Más métricas, denominadores y límites en [README](rag_eval/README.md) y [anexo 42](docs/42-reproduccion-determinista-rag.md).
+
+La integración conserva el código de `develop` en `app/`, incluido el recuperador y su umbral. El experimento de umbrales permanece en `eval/rag-baseline`; no forma parte de esta integración. Documentación RAG original 37/38 renumerada a 41/42 sin cambiar las tareas del equipo.

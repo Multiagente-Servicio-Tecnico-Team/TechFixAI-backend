@@ -37,6 +37,7 @@ data/chroma/
 
 #contexto
 contexto/
+test-data/
 
 #specify
 .agents/

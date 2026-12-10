@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import re
 from dataclasses import asdict, is_dataclass
 from datetime import date, datetime
 from decimal import Decimal
@@ -56,6 +57,11 @@ class SupplierUpdate(BaseModel):
     model_config = ConfigDict(extra="forbid")
     supplier_id: int = Field(gt=0)
     values: dict[str, Any]
+
+
+class SupplierBatchCreate(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    suppliers: list[dict[str, Any]] = Field(min_length=1, max_length=50)
 
 
 class PurchaseUpdate(BaseModel):
@@ -140,6 +146,12 @@ class AdminFieldValidationError(ValueError):
         self.detail = detail
 
 
+class SupplierBatchNothingToCreate(ValueError):
+    def __init__(self, existing: list[dict[str, Any]]):
+        super().__init__("Todos los proveedores del documento ya están registrados.")
+        self.existing = existing
+
+
 REPORT_PATHS = {
     "journal": "/api/admin/accounting/reports/journal",
     "ledger": "/api/admin/accounting/reports/ledger",
@@ -156,7 +168,7 @@ READ_ACTIONS = {
 }
 
 WRITE_ACTIONS = {
-    "customers.create", "tickets.create", "tickets.update",
+    "customers.create", "tickets.create", "tickets.update", "suppliers.create_many",
     "inventory.create", "inventory.update", "inventory.adjust_stock",
     "suppliers.create", "suppliers.update", "purchases.create", "purchases.update",
     "purchases.cancel", "purchases.receive", "purchase_orders.create",
@@ -442,6 +454,7 @@ class AdminCapabilityService:
             "inventory.update": InventoryUpdate,
             "inventory.adjust_stock": StockAdjust,
             "suppliers.create": SupplierWrite,
+            "suppliers.create_many": SupplierBatchCreate,
             "suppliers.update": SupplierUpdate,
             "purchases.create": PurchaseWrite,
             "purchases.update": PurchaseUpdate,
@@ -648,6 +661,29 @@ class AdminCapabilityService:
             body = ReceiptWrite.model_validate({"notes": values.get("notes"), "items": values["items"]})
             values["notes"] = body.notes
             values["items"] = [line.model_dump() for line in body.items]
+        elif action == "suppliers.create_many":
+            from app.adapters.api.purchases import SupplierWrite
+            cleaned = [SupplierWrite.model_validate(item).model_dump() for item in values["suppliers"]]
+            tax_ids = [str(item.get("tax_id") or "").strip() for item in cleaned]
+            if any(not re.fullmatch(r"\d{11}", value) for value in tax_ids):
+                raise ValueError("Cada proveedor debe incluir un RUC válido de 11 dígitos.")
+            if len(set(tax_ids)) != len(tax_ids):
+                raise ValueError("El PDF contiene RUC repetidos; corrige la lista antes de continuar.")
+            existing = []
+            service = self._service("suppliers")
+            for tax_id in tax_ids:
+                page = service.list_suppliers(active=None, search=tax_id, limit=50, offset=0)
+                rows = page.get("items", []) if isinstance(page, dict) else getattr(page, "items", [])
+                existing.extend(row for row in rows if str(row.get("tax_id", "")) == tax_id)
+            existing_by_tax_id = {str(row["tax_id"]): row for row in existing}
+            new_suppliers = [row for row in cleaned if row["tax_id"] not in existing_by_tax_id]
+            already_registered = [
+                {"name": existing_by_tax_id[row["tax_id"]]["name"], "tax_id": row["tax_id"], "status": "Ya registrado"}
+                for row in cleaned if row["tax_id"] in existing_by_tax_id
+            ]
+            if not new_suppliers:
+                raise SupplierBatchNothingToCreate(already_registered)
+            values["suppliers"] = new_suppliers
         elif action == "purchase_orders.receive":
             from app.adapters.api.purchase_orders import PurchaseOrderReceiptWrite
             body = PurchaseOrderReceiptWrite.model_validate({"notes": values.get("notes"), "items": values["items"]})
@@ -680,6 +716,11 @@ class AdminCapabilityService:
             preview = {"quote_id": values["quote_id"], "estado_actual": quote.get("status"),
                        "total": quote.get("total_amount"), "payment_status": quote.get("payment_status"),
                        "metodo": values["method"], "accion": "confirmar pago recibido"}
+        elif action == "suppliers.create_many":
+            preview = {"accion": "Registrar proveedores nuevos", "values": {
+                "items": values["suppliers"], "already_registered": already_registered,
+                "to_create": len(values["suppliers"]), "already_count": len(already_registered),
+            }}
         else:
             preview = {"accion": action, "datos": values}
             if "actor_id" in preview["datos"] or "user_id" in preview["datos"]:
@@ -726,6 +767,9 @@ class AdminCapabilityService:
             result = self._service("suppliers").create_supplier(
                 SupplierWrite.model_validate(values).model_dump(), actor_id=actor_id
             )
+        elif action == "suppliers.create_many":
+            created = self._service("suppliers").create_suppliers(values["suppliers"], actor_id=actor_id)
+            result = {"items": created, "total": len(created)}
         elif action == "suppliers.update":
             patch = SupplierPatch.model_validate(values["values"]).model_dump(exclude_unset=True)
             result = self._service("suppliers").update_supplier(

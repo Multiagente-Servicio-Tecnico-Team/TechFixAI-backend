@@ -50,7 +50,8 @@ class GraphPattern:
         self._lock = RLock()
 
     # Lo que cambia entre patrones -------------------------------------------------
-    def build_graph(self) -> Any:
+    def build_graph(self, **dependencies: Any) -> Any:
+        """Construye el grafo; `dependencies` (p. ej. `repository`) llega tal cual al constructor del patrón."""
         raise NotImplementedError
 
     def initial_state(self, customer_id: int, message: HumanMessage) -> dict[str, Any]:
@@ -90,27 +91,40 @@ class GraphPattern:
             },
         }
 
+    def prepare_invocation(
+        self, graph: Any, conversation_id: str, customer_id: int, message: str,
+        *, actor_user_id: int | None = None,
+    ) -> tuple[dict[str, Any], dict[str, Any], dict[str, Any] | None]:
+        """Estado inicial, configuración y contexto de una invocación (común a `reply` y a la comparación)."""
+        state = self.initial_state(customer_id, HumanMessage(content=message))
+        if actor_user_id is not None:
+            state["actor_user_id"] = actor_user_id
+        policy = SystemMessage(
+            id=f"techfix-role-policy-{self.id}",
+            content=build_system_prompt(role="CUSTOMER", pattern_id=self.id),
+        )
+        state_messages = state.get("messages")
+        if not isinstance(state_messages, list):
+            raise ValueError("El estado del patrón no contiene una lista de mensajes.")
+        state["messages"] = [policy, *state_messages]
+        config = self.config(conversation_id)
+        self.prepare(graph, state, config)
+        context = self.invocation_context(conversation_id=conversation_id, customer_id=customer_id)
+        return state, config, context
+
+    def trace_context(self) -> AbstractContextManager[None]:
+        return self._trace_context_factory()
+
     def reply(
         self, conversation_id: str, customer_id: int, message: str,
         *, actor_user_id: int | None = None,
     ) -> PatternReply:
         try:
             graph = self.graph()
-            state = self.initial_state(customer_id, HumanMessage(content=message))
-            if actor_user_id is not None:
-                state["actor_user_id"] = actor_user_id
-            policy = SystemMessage(
-                id=f"techfix-role-policy-{self.id}",
-                content=build_system_prompt(role="CUSTOMER", pattern_id=self.id),
+            state, config, context = self.prepare_invocation(
+                graph, conversation_id, customer_id, message, actor_user_id=actor_user_id,
             )
-            state_messages = state.get("messages")
-            if not isinstance(state_messages, list):
-                raise ValueError("El estado del patrón no contiene una lista de mensajes.")
-            state["messages"] = [policy, *state_messages]
-            config = self.config(conversation_id)
-            self.prepare(graph, state, config)
             with self._trace_context_factory():
-                context = self.invocation_context(conversation_id=conversation_id, customer_id=customer_id)
                 result = graph.invoke(state, config=config, **({"context": context} if context is not None else {}))
             return self.to_reply(result)
         except (SQLAlchemyError, OSError) as exc:

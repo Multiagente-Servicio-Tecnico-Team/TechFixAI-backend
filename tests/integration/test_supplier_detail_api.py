@@ -88,10 +88,12 @@ def test_adapter_reads_supplier_by_id():
     with engine.begin() as connection:
         connection.execute(text("""CREATE TABLE suppliers (
             id INTEGER PRIMARY KEY, name TEXT NOT NULL, tax_id TEXT, contact_name TEXT, contact_email TEXT,
-            phone TEXT, address TEXT, delivery_lead_days INTEGER, active BOOLEAN NOT NULL,
+            phone TEXT, phone_prefix TEXT, address TEXT, delivery_lead_days INTEGER, active BOOLEAN NOT NULL,
             created_at TEXT)"""))
-        connection.execute(text("""INSERT INTO suppliers VALUES
-            (3, 'Repuestos Norte', NULL, NULL, NULL, NULL, NULL, NULL, 0, '2026-11-04T09:00:00')"""))
+        connection.execute(text("""INSERT INTO suppliers
+            (id, name, tax_id, contact_name, contact_email, phone, phone_prefix, address,
+             delivery_lead_days, active, created_at)
+            VALUES (3, 'Repuestos Norte', NULL, NULL, NULL, NULL, NULL, NULL, NULL, 0, '2026-11-04T09:00:00')"""))
     adapter = SupplierPurchaseRepositoryAdapter(sessionmaker(bind=engine))
     assert adapter.get_supplier(3) == {
         "id": 3, "name": "Repuestos Norte", "tax_id": None, "contact_name": None, "contact_email": None,

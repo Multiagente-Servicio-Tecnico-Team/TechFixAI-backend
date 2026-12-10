@@ -111,6 +111,40 @@ class SupplierPurchaseRepositoryAdapter:
         except SQLAlchemyError as exc:
             raise self._storage_error(exc) from exc
 
+    def create_suppliers(self, suppliers, *, actor_id: int):
+        """Create a validated supplier batch atomically with audit events."""
+        try:
+            with self._session_factory() as session, session.begin():
+                ids = {f"tax_{i}": row["tax_id"] for i, row in enumerate(suppliers)}
+                placeholders = ",".join(f":{key}" for key in ids)
+                duplicates = session.execute(text(
+                    f"SELECT tax_id FROM suppliers WHERE tax_id IN ({placeholders}) FOR UPDATE"
+                ), ids).scalars().all()
+                if duplicates:
+                    raise PurchaseConflict("Ya existe un proveedor con RUC " + ", ".join(sorted(set(duplicates))))
+                created = []
+                for values in suppliers:
+                    row = session.execute(text("""INSERT INTO suppliers
+                        (name,tax_id,contact_name,contact_email,phone,address,delivery_lead_days,active)
+                        VALUES (:name,:tax_id,:contact_name,:contact_email,:phone,:address,:delivery_lead_days,TRUE)
+                        RETURNING id,name,tax_id,contact_name,contact_email,phone,address,delivery_lead_days,active,created_at"""), values).mappings().one()
+                    session.execute(text("""INSERT INTO supplier_audit_events
+                        (supplier_id, actor_user_id, event_type, changed_fields)
+                        VALUES (:supplier, :actor, 'CREATED', CAST(:fields AS JSONB))"""), {
+                        "supplier": row["id"], "actor": actor_id,
+                        "fields": json.dumps({"name": row["name"], "tax_id": row["tax_id"]}),
+                    })
+                    created.append(self._supplier(row))
+            return created
+        except PurchaseConflict:
+            raise
+        except IntegrityError as exc:
+            raise PurchaseConflict("Uno de los RUC ya está asociado a otro proveedor; no se guardó el lote.") from exc
+        except SQLAlchemyError as exc:
+            # Keep the database's diagnostic in server logs; the HTTP response remains generic.
+            logger.exception("Atomic supplier batch failed at the database layer")
+            raise self._storage_error(exc) from exc
+
     def update_supplier(self, supplier_id, values, *, actor_id: int):
         allowed = {"name", "tax_id", "contact_name", "contact_email", "phone", "phone_prefix", "address", "delivery_lead_days", "active"}
         if not values or set(values) - allowed:

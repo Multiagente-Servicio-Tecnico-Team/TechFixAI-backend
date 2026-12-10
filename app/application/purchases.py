@@ -36,6 +36,13 @@ class SupplierPurchaseService:
         except PurchaseValidationFailure as exc:
             raise _as_error(exc) from exc
 
+    def create_suppliers(self, suppliers: list[Mapping[str, object]], *, actor_id: int):
+        try:
+            validated = [validate_supplier(row) for row in suppliers]
+            return self.repository.create_suppliers(validated, actor_id=actor_id)
+        except PurchaseValidationFailure as exc:
+            raise _as_error(exc) from exc
+
     def update_supplier(self, supplier_id: int, values: Mapping[str, object], *, actor_id: int):
         if supplier_id < 1:
             raise PurchaseError("El identificador de proveedor no es válido.", field="supplier_id")

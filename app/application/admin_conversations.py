@@ -37,6 +37,8 @@ class AdminConversation:
     history: list[tuple[str, str]] = field(default_factory=list)
     pending: PendingProposal | None = None
     draft: PendingAdminDraft | None = None
+    document_name: str | None = None
+    document_text: str | None = None
     lock: RLock = field(default_factory=RLock, repr=False, compare=False)
 
 

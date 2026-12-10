@@ -10,10 +10,12 @@ from sqlalchemy.orm import sessionmaker
 from app.accounts.api import create_app as create_accounts_app
 from app.accounts.config import Settings as AccountSettings
 from app.accounts.session import SessionGuard
+from app.adapters.api.chat_compare import create_compare_router
 from app.adapters.api.customers import create_customer_router
 from app.adapters.llm.tracing import get_trace_context, redact_trace_error
 from app.adapters.patterns.base import GraphFactory, TraceContextFactory
-from app.adapters.patterns.registry import PATTERN_NAMES
+from app.adapters.patterns.compare import CompareRunner
+from app.adapters.patterns.registry import PATTERN_NAMES, build_patterns
 from app.infrastructure.chat_app import build_chat_app
 from app.settings import Settings, load_settings
 
@@ -79,6 +81,11 @@ def create_app(
     application.include_router(
         create_customer_router(require_admin=shared_guard.require_admin, settings_factory=settings_factory)
     )
+    # Comparación en vivo de las tres arquitecturas (solo ADMIN, sin escritura en la base).
+    application.include_router(create_compare_router(
+        runner=CompareRunner(build_patterns(settings_factory=settings_factory, trace_context_factory=trace_context_factory)),
+        require_admin=shared_guard.require_admin,
+    ))
     return application
 
 

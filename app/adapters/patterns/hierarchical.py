@@ -23,12 +23,12 @@ class HierarchicalPattern(GraphPattern):
     id = "hierarchical"
     name = "Jerárquico"
 
-    def build_graph(self) -> Any:
+    def build_graph(self, **dependencies: Any) -> Any:
         from app.agents.jerarquico.graph.builder import build_multiagent_graph
 
         settings = self._settings_factory()
         settings.require_chat_configuration()
-        return build_multiagent_graph(settings=settings)
+        return build_multiagent_graph(settings=settings, **dependencies)
 
     def initial_state(self, customer_id: int, message: HumanMessage) -> dict[str, Any]:
         return {"messages": [message], "customer_id": customer_id}

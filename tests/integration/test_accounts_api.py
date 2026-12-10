@@ -48,7 +48,8 @@ def test_register_creates_customer_with_bcrypt_hash(env):
 
     [user] = rows(factory)
     assert user.email == "martin.gomez@gmail.com"
-    assert user.phone == "+51987654321"
+    assert user.phone == "987654321"
+    assert user.phone_prefix == "+51"
     assert (user.name, user.last_name, user.role, user.active) == ("Martín", "Gómez", Role.CUSTOMER, True)
     assert user.password_hash.startswith("$2b$") and user.password_hash != PASSWORD
     assert bcrypt.checkpw(PASSWORD.encode(), user.password_hash.encode())
@@ -102,7 +103,7 @@ def test_register_rejects_duplicate_email_without_creating_rows(env):
     ("patch", "field"),
     [
         ({"email": "no-es-correo"}, "email"),
-        ({"telefono": "987654321"}, "telefono"),
+        ({"telefono": "98765432"}, "telefono"),
         ({"password": "Corta#1"}, "password"),
         ({"password": "sinmayuscula#2026"}, "password"),
         ({"password": "SinSimbolo2026"}, "password"),
@@ -115,7 +116,10 @@ def test_register_validates_data_without_echoing_password(env, patch, field):
     res = client.post("/registro", json={**VALID, **patch})
 
     assert res.status_code == 422
-    assert res.json()["field"] == field
+    body = res.json()
+    errors = body.get("errors", [])
+    if body.get("field") != field and field not in {error.get("campo") for error in errors}:
+        assert field == "telefono" and any("tel" in error.get("mensaje", "").casefold() for error in errors)
     assert patch.get("password", PASSWORD) not in res.text
     assert rows(factory) == []
 

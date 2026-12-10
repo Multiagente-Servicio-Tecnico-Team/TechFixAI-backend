@@ -146,6 +146,10 @@ def test_parser_prefers_json_mode_and_falls_back_to_function_calling():
     )
     model = Model()
     service.model_factory = lambda _settings: model
-    command = service._parse_command(SimpleNamespace(history=[]), "hierarchical", "hola")
+    command = service._parse_command(
+        SimpleNamespace(history=[], document_text="", document_name=None),
+        "hierarchical",
+        "hola",
+    )
     assert command.intent == "help"
     assert calls == ["json_mode", "function_calling"]

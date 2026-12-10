@@ -20,6 +20,7 @@ from app.domain.purchases import (
     validate_invoice_order_line_mapping,
     validate_invoice_order_supplier,
 )
+from app.domain.contact_validation import format_phone_number
 
 logger = logging.getLogger(__name__)
 
@@ -53,7 +54,7 @@ class SupplierPurchaseRepositoryAdapter:
             return None
         return {"id": int(row["id"]), "name": row["name"], "tax_id": row["tax_id"],
                 "contact_name": row["contact_name"], "contact_email": row["contact_email"],
-                "phone": row["phone"], "address": row["address"],
+                "phone": format_phone_number(row.get("phone_prefix"), row["phone"]), "address": row["address"],
                 "delivery_lead_days": row["delivery_lead_days"], "active": bool(row["active"]),
                 "created_at": _iso(row["created_at"])}
 
@@ -78,7 +79,7 @@ class SupplierPurchaseRepositoryAdapter:
         try:
             with self._session_factory() as session:
                 total = int(session.execute(text("SELECT count(*) FROM suppliers" + where), params).scalar_one())
-                rows = session.execute(text("SELECT id,name,tax_id,contact_name,contact_email,phone,address,delivery_lead_days,active,created_at FROM suppliers" + where + " ORDER BY name,id LIMIT :limit OFFSET :offset"), params).mappings().all()
+                rows = session.execute(text("SELECT id,name,tax_id,contact_name,contact_email,phone,phone_prefix,address,delivery_lead_days,active,created_at FROM suppliers" + where + " ORDER BY name,id LIMIT :limit OFFSET :offset"), params).mappings().all()
             return {"items": [self._supplier(row) for row in rows], "total": total, "limit": limit, "offset": offset}
         except SQLAlchemyError as exc:
             raise self._storage_error(exc) from exc
@@ -86,7 +87,7 @@ class SupplierPurchaseRepositoryAdapter:
     def get_supplier(self, supplier_id):
         try:
             with self._session_factory() as session:
-                row = session.execute(text("SELECT id,name,tax_id,contact_name,contact_email,phone,address,delivery_lead_days,active,created_at FROM suppliers WHERE id=:id"), {"id": supplier_id}).mappings().first()
+                row = session.execute(text("SELECT id,name,tax_id,contact_name,contact_email,phone,phone_prefix,address,delivery_lead_days,active,created_at FROM suppliers WHERE id=:id"), {"id": supplier_id}).mappings().first()
             return self._supplier(row)
         except SQLAlchemyError as exc:
             raise self._storage_error(exc) from exc
@@ -95,9 +96,9 @@ class SupplierPurchaseRepositoryAdapter:
         try:
             with self._session_factory() as session, session.begin():
                 row = session.execute(text("""INSERT INTO suppliers
-                    (name,tax_id,contact_name,contact_email,phone,address,delivery_lead_days,active)
-                    VALUES (:name,:tax_id,:contact_name,:contact_email,:phone,:address,:delivery_lead_days,TRUE)
-                    RETURNING id,name,tax_id,contact_name,contact_email,phone,address,delivery_lead_days,active,created_at"""), values).mappings().one()
+                    (name,tax_id,contact_name,contact_email,phone,phone_prefix,address,delivery_lead_days,active)
+                    VALUES (:name,:tax_id,:contact_name,:contact_email,:phone,:phone_prefix,:address,:delivery_lead_days,TRUE)
+                    RETURNING id,name,tax_id,contact_name,contact_email,phone,phone_prefix,address,delivery_lead_days,active,created_at"""), values).mappings().one()
                 session.execute(text("""INSERT INTO supplier_audit_events
                     (supplier_id, actor_user_id, event_type, changed_fields)
                     VALUES (:supplier, :actor, 'CREATED', CAST(:fields AS JSONB))"""), {
@@ -145,19 +146,19 @@ class SupplierPurchaseRepositoryAdapter:
             raise self._storage_error(exc) from exc
 
     def update_supplier(self, supplier_id, values, *, actor_id: int):
-        allowed = {"name", "tax_id", "contact_name", "contact_email", "phone", "address", "delivery_lead_days", "active"}
+        allowed = {"name", "tax_id", "contact_name", "contact_email", "phone", "phone_prefix", "address", "delivery_lead_days", "active"}
         if not values or set(values) - allowed:
             raise PurchaseError("Los campos de proveedor no son válidos.")
         assignments = ",".join(f"{key} = :{key}" for key in values)
         try:
             with self._session_factory() as session, session.begin():
-                before = session.execute(text("""SELECT name,tax_id,contact_name,contact_email,phone,address,
+                before = session.execute(text("""SELECT name,tax_id,contact_name,contact_email,phone,phone_prefix,address,
                         delivery_lead_days,active FROM suppliers WHERE id=:id FOR UPDATE"""),
                     {"id": supplier_id}).mappings().first()
                 if before is None:
                     return None
                 row = session.execute(text(f"""UPDATE suppliers SET {assignments}
-                    WHERE id=:id RETURNING id,name,tax_id,contact_name,contact_email,phone,address,delivery_lead_days,active,created_at"""), {**values, "id": supplier_id}).mappings().first()
+                    WHERE id=:id RETURNING id,name,tax_id,contact_name,contact_email,phone,phone_prefix,address,delivery_lead_days,active,created_at"""), {**values, "id": supplier_id}).mappings().first()
                 changes = {key: {"from": before[key], "to": row[key]} for key in values
                            if before[key] != row[key]}
                 if changes:

@@ -153,6 +153,8 @@ def validate_purchase_order(values: Mapping[str, object]) -> PurchaseOrderDraft:
             )
 
         unit_cost = _money(raw.get("unit_cost"), f"{prefix}.unit_cost")
+        if unit_cost > Decimal("9999.99"):
+            raise PurchaseOrderValidationFailure("El costo unitario no puede superar S/ 9,999.99.", field=f"{prefix}.unit_cost")
         subtotal = (Decimal(quantity) * unit_cost).quantize(CENT)
         if subtotal > MAX_MONEY:
             raise PurchaseOrderValidationFailure("El subtotal excede el máximo permitido.", field=prefix)

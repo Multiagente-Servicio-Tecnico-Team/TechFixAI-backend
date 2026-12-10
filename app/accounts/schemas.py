@@ -8,10 +8,10 @@ import re
 from app.domain.contact_validation import normalize_peru_mobile
 from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 from pydantic_core import PydanticCustomError
+from app.domain.contact_validation import split_phone_number
 
 # Mismo patrón que la restricción chk_email_format del script de BD.
 EMAIL_RE = re.compile(r"^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$")
-PHONE_RE = re.compile(r"^\+\d{8,15}$")
 # Tipo de error que permite a la API indicar el campo "nombre" aunque el error sea del modelo completo.
 FULL_NAME_ERROR = "full_name"
 
@@ -32,7 +32,7 @@ def check_password_policy(value: str) -> str:
 
 def _normalize_email(value: str) -> str:
     email = value.strip().lower()
-    if len(email) > 255 or not EMAIL_RE.match(email):
+    if len(email) > 50 or not EMAIL_RE.match(email):
         raise ValueError("Ingresa un correo electrónico válido.")
     return email
 
@@ -40,11 +40,22 @@ def _normalize_email(value: str) -> str:
 class RegisterIn(BaseModel):
     model_config = ConfigDict(extra="ignore", validate_by_name=True, validate_by_alias=True)
 
-    first_name: str = Field(alias="nombre", max_length=200)
+    first_name: str = Field(alias="nombre", max_length=100)
     last_name: str | None = Field(default=None, alias="apellido", max_length=100)
-    email: str
-    phone: str = Field(alias="telefono")
+    email: str = Field(max_length=50)
+    phone: str = Field(alias="telefono", max_length=10)
+    phone_prefix: str = Field(default="+51", max_length=4)
     password: str
+
+    @model_validator(mode="before")
+    @classmethod
+    def split_international_phone(cls, values):
+        if isinstance(values, dict):
+            raw_phone = values.get("telefono", values.get("phone"))
+            if raw_phone:
+                prefix, local = split_phone_number(raw_phone, minimum=9)
+                values = {**values, "telefono": local, "phone_prefix": prefix}
+        return values
 
     @field_validator("email")
     @classmethod
@@ -57,7 +68,7 @@ class RegisterIn(BaseModel):
         try:
             return normalize_peru_mobile(value)
         except ValueError as exc:
-            raise ValueError("Ingresa el tel\u00e9fono con c\u00f3digo de pa\u00eds, por ejemplo +51987654321.") from exc
+            raise ValueError("Ingresa el telefono con codigo de pais, por ejemplo +51987654321.") from exc
 
     @field_validator("password")
     @classmethod
@@ -82,7 +93,7 @@ class RegisterIn(BaseModel):
 class LoginIn(BaseModel):
     model_config = ConfigDict(extra="ignore")
 
-    email: str = Field(max_length=320)
+    email: str = Field(max_length=50)
     password: str = Field(min_length=1, max_length=1024)
 
     @field_validator("email")
@@ -94,7 +105,7 @@ class LoginIn(BaseModel):
 class PasswordRecoveryIn(BaseModel):
     model_config = ConfigDict(extra="ignore")
 
-    email: str
+    email: str = Field(max_length=50)
 
     @field_validator("email")
     @classmethod

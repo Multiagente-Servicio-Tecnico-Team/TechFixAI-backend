@@ -25,8 +25,9 @@ class User(Base):
 
     # BIGINT en PostgreSQL; INTEGER en SQLite para que funcione el autoincremento de las pruebas.
     id: Mapped[int] = mapped_column(BigInteger().with_variant(Integer, "sqlite"), primary_key=True, autoincrement=True)
-    email: Mapped[str] = mapped_column(String(255), unique=True, nullable=False)
-    phone: Mapped[str] = mapped_column(String(20), nullable=False)
+    email: Mapped[str] = mapped_column(String(50), unique=True, nullable=False)
+    phone: Mapped[str] = mapped_column(String(10), nullable=False)
+    phone_prefix: Mapped[str] = mapped_column(String(4), nullable=False, default="+51")
     password_hash: Mapped[str] = mapped_column(String(255), nullable=False)
     name: Mapped[str] = mapped_column(String(100), nullable=False)
     last_name: Mapped[str | None] = mapped_column(String(100))

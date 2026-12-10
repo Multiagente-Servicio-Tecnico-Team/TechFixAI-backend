@@ -1,0 +1,3 @@
+- Si la evidencia no alcanza o se contradice, los agentes deben abstenerse y pedir aclaraci?n.
+- Conserva procedencia en las respuestas basadas en RAG. Evita renombrar archivos publicados sin coordinar el cambio del `source_id`.  
+El contenido t?cnico estructurado de casos tambi?n se carga mediante `app/agents/jerarquico/retriever.py`, que consume el recuperador com?n y conserva la fuente document

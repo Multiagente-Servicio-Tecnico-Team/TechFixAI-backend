@@ -27,6 +27,9 @@ components:
         display_name: { type: string, minLength: 2, maxLength: 200 }
         phone: { type: string, minLength: 7, maxLength: 30 }
         email: { type: [string, 'null'], format: email, maxLength: 255 }
+        document_type: { type: [string, 'null'], enum: [DNI, RUC, null] }
+        document_number: { type: [string, 'null'], maxLength: 11, pattern: '^[0-9]{8}$|^[0-9]{11}$' }
+        address: { type: [string, 'null'], maxLength: 500 }
     Customer:
       type: object
       required: [id, display_name, phone, email, origin, account_linked, active, created_at]
@@ -35,12 +38,28 @@ components:
         display_name: { type: string }
         phone: { type: string }
         email: { type: [string, 'null'] }
+        document_type: { type: [string, 'null'], enum: [DNI, RUC, null] }
+        document_number: { type: [string, 'null'] }
+        address: { type: [string, 'null'] }
         origin: { $ref: '#/components/schemas/Origin' }
         account_linked: { type: boolean }
         active: { type: boolean }
         created_by_user_id: { type: [integer, 'null'] }
         created_at: { type: string, format: date-time }
         updated_at: { type: [string, 'null'], format: date-time }
+    IdentityLookupResult:
+      type: object
+      required: [document_type, document_number, display_name, address, status, condition]
+      properties:
+        document_type: { type: string, enum: [DNI, RUC] }
+        document_number: { type: string, pattern: '^[0-9]{8}$|^[0-9]{11}$' }
+        display_name: { type: string }
+        first_name: { type: [string, 'null'] }
+        first_last_name: { type: [string, 'null'] }
+        second_last_name: { type: [string, 'null'] }
+        address: { type: [string, 'null'] }
+        status: { type: [string, 'null'] }
+        condition: { type: [string, 'null'] }
     CustomerPage:
       type: object
       required: [items, total, limit, offset]
@@ -271,6 +290,22 @@ paths:
         '403': { description: ADMIN role required }
         '409': { description: Conflicting account link or request idempotency key }
         '422': { description: Invalid contact data }
+  /api/admin/identity-lookup:
+    get:
+      operationId: lookupReniecSunatIdentity
+      security: [{ sessionCookie: [] }]
+      summary: Look up a DNI or RUC through the server-side Decolecta integration (ADMIN)
+      parameters:
+        - { in: query, name: document_type, required: true, schema: { type: string, enum: [DNI, RUC] } }
+        - { in: query, name: document_number, required: true, schema: { type: string, pattern: '^[0-9]{8}$|^[0-9]{11}$' } }
+      responses:
+        '200': { description: Normalized RENIEC/SUNAT data for review before saving, content: { application/json: { schema: { $ref: '#/components/schemas/IdentityLookupResult' } } } }
+        '401': { description: Missing or invalid session }
+        '403': { description: ADMIN role required }
+        '404': { description: Document not found }
+        '422': { description: Document number has the wrong format }
+        '503': { description: Decolecta token missing or provider rate limit/authentication failure }
+        '504': { description: Provider timeout }
   /api/admin/customers/{customer_id}:
     parameters:
       - { in: path, name: customer_id, required: true, schema: { type: integer, minimum: 1 } }

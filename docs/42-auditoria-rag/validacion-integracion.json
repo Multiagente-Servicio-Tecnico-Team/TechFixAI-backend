@@ -1,0 +1,79 @@
+{
+  "date": "2026-12-09",
+  "environment": "Ubuntu 24.04 (WSL), Python 3.13.18",
+  "develop_base": "345ae33691cd34286d16e81f2261f80d3c3ba67f",
+  "evaluation_source": "5228b1e9328e8db1a60b9baa6c1da44e0f708a0f",
+  "runtime_changes": false,
+  "notebook_sha256": "486b054fbc508e0de4923e953ca10e95ac13523627147929bff6878268addc73",
+  "suites": {
+    "develop": {
+      "tests": 607,
+      "failures": 3,
+      "errors": 5,
+      "skipped": 7,
+      "passed": 592,
+      "failing_test_ids": [
+        "tests.integration.test_accounts_api::test_register_creates_customer_with_bcrypt_hash",
+        "tests.integration.test_accounts_api::test_register_validates_data_without_echoing_password[patch1-telefono]",
+        "tests.integration.test_pattern_api::test_decentralized_api_resets_turn_controls_from_checkpoint",
+        "tests.integration.test_pattern_api::test_hierarchical_quote_save_and_pattern_lock",
+        "tests.integration.test_pattern_api::test_orchestrator_quote_preview_maps_to_frontend_contract",
+        "tests.integration.test_pattern_api::test_patterns_require_authenticated_customer",
+        "tests.integration.test_pattern_api::test_selector_lists_patterns_and_chat_runs_selected_graph",
+        "tests.integration.test_supplier_detail_api::test_adapter_reads_supplier_by_id"
+      ]
+    },
+    "integration": {
+      "tests": 622,
+      "failures": 3,
+      "errors": 5,
+      "skipped": 13,
+      "passed": 601,
+      "failing_test_ids": [
+        "tests.integration.test_accounts_api::test_register_creates_customer_with_bcrypt_hash",
+        "tests.integration.test_accounts_api::test_register_validates_data_without_echoing_password[patch1-telefono]",
+        "tests.integration.test_pattern_api::test_decentralized_api_resets_turn_controls_from_checkpoint",
+        "tests.integration.test_pattern_api::test_hierarchical_quote_save_and_pattern_lock",
+        "tests.integration.test_pattern_api::test_orchestrator_quote_preview_maps_to_frontend_contract",
+        "tests.integration.test_pattern_api::test_patterns_require_authenticated_customer",
+        "tests.integration.test_pattern_api::test_selector_lists_patterns_and_chat_runs_selected_graph",
+        "tests.integration.test_supplier_detail_api::test_adapter_reads_supplier_by_id"
+      ]
+    },
+    "rag": {
+      "tests": 50,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 50,
+      "failing_test_ids": []
+    },
+    "contracts": {
+      "tests": 125,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 125,
+      "failing_test_ids": []
+    }
+  },
+  "new_failing_tests": [],
+  "frozen_run_audit": {
+    "verification": "PASS",
+    "case_count": 30,
+    "source_commit": "f274d2b0328e6780cada2804514a3470c96e9614",
+    "artifact_sha256": {
+      "report.md": "14cee11c6e7f0b666f31ccfe8a50060241efd5011465e6173eec5394d46de0df",
+      "results.csv": "34963d49d8d42289786351856f0563c2c948f3365edf10df967a5a01369daf56",
+      "results.json": "e39bd1e31bd1cbf97b7d30536044f174a7ae3fb7259f66d547664753ca35d404",
+      "summary.json": "69c90d3c6c287fe94d69f0557f66bda93bc2ee7140fee8621e9604016be04b49"
+    }
+  },
+  "audit_check_count": 11,
+  "commands": {
+    "backend": "python -m pytest -q",
+    "rag": "python -m pytest -q tests/unit/rag",
+    "contracts": "python -m pytest -q tests/contract"
+  },
+  "scope": "Isolated tests with SQLite and tracing disabled. No live Groq, PostgreSQL or SMTP evaluation. Notebook replay verifies frozen outputs."
+}

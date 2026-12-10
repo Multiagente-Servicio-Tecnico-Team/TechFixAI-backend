@@ -14,10 +14,11 @@ Este documento complementa el spec 007. Describe el contrato de datos esperado, 
 ### Customer (`customers`)
 
 - Perfil comercial de una persona o empresa atendida.
-- Campos conceptuales: identificador, nombre visible, teléfono, correo opcional, origen (`MANUAL`/`PORTAL`), estado, cuenta vinculada opcional, actor creador opcional, fechas de creación/actualización.
+- Campos: identificador, nombre visible, teléfono, correo opcional, documento tributario opcional (`DNI` de 8 dígitos o `RUC` de 11), dirección opcional, origen (`MANUAL`/`PORTAL`), estado, cuenta vinculada opcional, actor creador opcional, fechas de creación/actualización.
 - `user_id` opcional y único; cuando existe debe apuntar a cuenta elegible CUSTOMER.
 - No incluye contraseña, hash, token, rol ni datos de sesión.
 - Email y teléfono no son claves únicas globales: puede haber familias, teléfonos compartidos o clientes no registrados. La vinculación de cuentas usa `user_id` y una verificación explícita.
+- Cuando se informa documento, el par `(document_type, document_number)` es único; los perfiles legados sin documento se conservan y las columnas nuevas admiten `NULL`.
 - El perfil conserva contacto comercial actual. El documento histórico guarda snapshots de los valores que deban ser inmutables.
 - Restricciones previstas: `user_id` unique nullable FK restrictivo a `users`; `origin` limitado a `MANUAL`/`PORTAL`; nombre/teléfono no vacíos; `created_by_user_id` identifica a quien dio de alta el perfil y no se deriva del cliente.
 

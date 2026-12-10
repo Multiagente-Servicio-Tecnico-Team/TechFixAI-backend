@@ -8,7 +8,7 @@ from typing import Mapping
 from app.domain.errors import InventoryValidationFailure
 
 CODE_PATTERN = re.compile(r"^[A-Z0-9]+(?:-[A-Z0-9]+)*$")
-PRICE_PATTERN = re.compile(r"^(0|[1-9][0-9]{0,7})\.[0-9]{2}$")
+PRICE_PATTERN = re.compile(r"^(0|[1-9][0-9]{0,3})\.[0-9]{2}$")
 MAX_STOCK = 999_999
 
 

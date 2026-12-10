@@ -26,7 +26,10 @@ dist/
 
 # Cobertura de pruebas
 .coverage
-.local/
+.local/*
+!.local/
+!.local/chroma/
+!.local/chroma/**
 .pytest_cache/
 
 # Base vectorial RAG

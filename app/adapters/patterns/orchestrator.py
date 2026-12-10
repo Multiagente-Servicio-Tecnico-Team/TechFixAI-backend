@@ -13,9 +13,9 @@ class OrchestratorPattern(HierarchicalPattern):
     id = "orchestrator"
     name = "Orquestador / supervisor"
 
-    def build_graph(self) -> Any:
+    def build_graph(self, **dependencies: Any) -> Any:
         from app.agents.orquestador import build_graph
 
         settings = self._settings_factory()
         settings.require_chat_configuration()
-        return build_graph(settings=settings)
+        return build_graph(settings=settings, **dependencies)

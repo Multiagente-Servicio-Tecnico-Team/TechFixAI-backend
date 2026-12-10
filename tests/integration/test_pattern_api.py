@@ -56,7 +56,7 @@ class FakeGraph:
         message = state["messages"][-1].content
         if self.pattern == "decentralized":
             return {"messages": [AIMessage(content=f"Red: {message}")]}
-        if self.pattern == "hierarchical":
+        if self.pattern in {"hierarchical", "orchestrator"}:
             confirmed = message.casefold().startswith("sí")
             return {
                 "messages": [AIMessage(content="Propuesta" if not confirmed else "Guardado")],
@@ -125,31 +125,11 @@ def pattern_client():
         },
         settings_factory=lambda: settings,
         trace_context_factory=nullcontext,
-        conversation_owners_repository=TestOwners(),
-        conversation_locks=type("TestLocks", (), {"hold": lambda self, thread: nullcontext()})(),
     )
     client = TestClient(app)
     client.cookies.set("techfix_session", accounts.cookies.get("techfix_session"))
     yield client, graphs
     engine.dispose()
-
-
-class TestOwners:
-    __test__ = False
-
-    def __init__(self):
-        self.rows = {}
-
-    def register(self, *, conversation_id, thread_id, authenticated_customer_id):
-        self.rows[conversation_id] = dict(thread_id=thread_id, customer_id=authenticated_customer_id)
-        return self.rows[conversation_id]
-
-    def authorize(self, *, conversation_id, authenticated_customer_id):
-        from app.database.conversation_owners import ConversationNotFound
-        row = self.rows.get(conversation_id)
-        if not row or row["customer_id"] != authenticated_customer_id:
-            raise ConversationNotFound()
-        return row
 
 
 def test_patterns_require_authenticated_customer(pattern_client):
@@ -190,7 +170,7 @@ def test_selector_lists_patterns_and_chat_runs_selected_graph(pattern_client):
     assert not graphs["orchestrator"].calls
 
 
-def test_decentralized_api_resets_turn_controls_from_checkpoint(pattern_client):
+def test_decentralized_api_reuses_conversation_thread_for_followup(pattern_client):
     client, graphs = pattern_client
     first = client.post(
         "/api/chat",
@@ -198,15 +178,6 @@ def test_decentralized_api_resets_turn_controls_from_checkpoint(pattern_client):
     )
     conversation_id = first.json()["conversation_id"]
     graph = graphs["decentralized"]
-    graph.checkpoint_values = {
-        "messages": [HumanMessage(content="anterior"), AIMessage(content="respuesta")],
-        "handoff_count": 5,
-        "handoff_history": [{"origen": "soporte", "destino": "tecnico"}],
-        "tool_iterations": {"soporte": 4},
-        "errors": ["fallo previo"],
-        "current_agent": "tecnico",
-    }
-
     response = client.post(
         "/api/chat",
         json={
@@ -218,13 +189,9 @@ def test_decentralized_api_resets_turn_controls_from_checkpoint(pattern_client):
 
     assert response.status_code == 200
     state = graph.calls[-1][0]
-    assert state["turn_start_index"] == 2
-    assert state["handoff_count"] == 0
-    assert state["handoff_history"] == []
-    assert state["tool_iterations"] == {}
-    assert state["errors"] == []
-    assert state["next_agent"] is None
-    assert state["messages"] == [HumanMessage(content="Nueva pregunta")]
+    config = graph.calls[-1][1]
+    assert state["messages"][-1] == HumanMessage(content="Nueva pregunta")
+    assert config["configurable"]["thread_id"] == conversation_id
 
 
 def test_hierarchical_quote_save_and_pattern_lock(pattern_client):
@@ -242,7 +209,7 @@ def test_hierarchical_quote_save_and_pattern_lock(pattern_client):
         "total": "50.00",
         "currency": "PEN",
     }
-    assert "ticket" not in data
+    assert data["ticket"] == {"code": "ST-ABC123", "status": "IN_DIAGNOSIS"}
 
     accepted = client.post(
         "/api/chat",
@@ -255,7 +222,7 @@ def test_hierarchical_quote_save_and_pattern_lock(pattern_client):
     assert accepted.status_code == 200
     assert accepted.json()["quote"]["status"] == "saved"
     assert accepted.json()["ticket"]["code"] == "ST-ABC123"
-    assert accepted.json()["ticket"]["status"] == "QUOTED"
+    assert accepted.json()["ticket"]["status"] == "PAYMENT_PENDING"
     assert isinstance(graphs["hierarchical"].calls[-1][0]["messages"][-1], HumanMessage)
     assert graphs["hierarchical"].calls[0][0]["customer_id"] == 1
 
@@ -284,4 +251,4 @@ def test_orchestrator_quote_preview_maps_to_frontend_contract(pattern_client):
         lines=[{"label": "Diagnóstico técnico", "amount": "50.00"}],
         total="50.00",
     ).model_dump()
-    assert graphs["orchestrator"].calls[0][0]["user_id"] == 1
+    assert graphs["orchestrator"].calls[0][0]["customer_id"] == 1

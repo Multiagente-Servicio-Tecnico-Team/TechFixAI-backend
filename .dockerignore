@@ -1,0 +1,20 @@
+# Nunca copiar claves ni entornos locales a la imagen.
+.env
+.env.*
+**/.env
+**/.env.*
+.venv
+.venv-*
+venv
+.local
+.pytest_tmp
+**/__pycache__
+**/*.pyc
+.git
+.github
+.claude
+node_modules
+landing/node_modules
+docs/evidencias
+tests/logs
+*.log

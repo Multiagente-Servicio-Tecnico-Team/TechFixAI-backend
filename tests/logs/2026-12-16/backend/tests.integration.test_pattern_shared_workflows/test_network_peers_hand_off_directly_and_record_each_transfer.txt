@@ -1,0 +1,15 @@
+==============================================================================
+Prueba     : test_network_peers_hand_off_directly_and_record_each_transfer
+Archivo    : tests.integration.test_pattern_shared_workflows
+Suite      : backend (pytest)
+Resultado  : APROBADA
+Duración   : 0.042 s
+==============================================================================
+
+--- Salida estándar capturada ---
+--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+--- Salida de error capturada ---
+--------------------------------- Captured Err ---------------------------------

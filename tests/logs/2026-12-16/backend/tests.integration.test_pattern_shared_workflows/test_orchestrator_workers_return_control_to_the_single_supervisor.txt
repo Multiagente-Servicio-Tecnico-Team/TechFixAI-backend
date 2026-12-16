@@ -1,0 +1,15 @@
+==============================================================================
+Prueba     : test_orchestrator_workers_return_control_to_the_single_supervisor
+Archivo    : tests.integration.test_pattern_shared_workflows
+Suite      : backend (pytest)
+Resultado  : APROBADA
+Duración   : 0.013 s
+==============================================================================
+
+--- Salida estándar capturada ---
+--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+--- Salida de error capturada ---
+--------------------------------- Captured Err ---------------------------------

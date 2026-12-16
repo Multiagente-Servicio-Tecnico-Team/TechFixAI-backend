@@ -1,0 +1,15 @@
+==============================================================================
+Prueba     : test_admin_can_cancel_pending_write_without_side_effects[hierarchical]
+Archivo    : tests.contract.patterns.test_admin_chat_parity
+Suite      : backend (pytest)
+Resultado  : APROBADA
+Duración   : 0.002 s
+==============================================================================
+
+--- Salida estándar capturada ---
+--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+--- Salida de error capturada ---
+--------------------------------- Captured Err ---------------------------------

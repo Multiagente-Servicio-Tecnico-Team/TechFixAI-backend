@@ -1,0 +1,15 @@
+==============================================================================
+Prueba     : test_chat_response_exposes_persisted_quote_id_without_ticket
+Archivo    : tests.contract.test_chat_quote_reference
+Suite      : backend (pytest)
+Resultado  : APROBADA
+Duración   : 0.001 s
+==============================================================================
+
+--- Salida estándar capturada ---
+--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+--- Salida de error capturada ---
+--------------------------------- Captured Err ---------------------------------

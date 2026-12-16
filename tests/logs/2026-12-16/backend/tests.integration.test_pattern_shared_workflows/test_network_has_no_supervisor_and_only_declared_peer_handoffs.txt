@@ -1,0 +1,15 @@
+==============================================================================
+Prueba     : test_network_has_no_supervisor_and_only_declared_peer_handoffs
+Archivo    : tests.integration.test_pattern_shared_workflows
+Suite      : backend (pytest)
+Resultado  : APROBADA
+Duración   : 0.020 s
+==============================================================================
+
+--- Salida estándar capturada ---
+--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+--- Salida de error capturada ---
+--------------------------------- Captured Err ---------------------------------

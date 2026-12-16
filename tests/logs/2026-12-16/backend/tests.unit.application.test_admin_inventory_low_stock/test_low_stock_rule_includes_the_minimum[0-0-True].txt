@@ -1,0 +1,15 @@
+==============================================================================
+Prueba     : test_low_stock_rule_includes_the_minimum[0-0-True]
+Archivo    : tests.unit.application.test_admin_inventory_low_stock
+Suite      : backend (pytest)
+Resultado  : APROBADA
+Duración   : 0.001 s
+==============================================================================
+
+--- Salida estándar capturada ---
+--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+--- Salida de error capturada ---
+--------------------------------- Captured Err ---------------------------------

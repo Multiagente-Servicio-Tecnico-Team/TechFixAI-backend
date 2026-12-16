@@ -1,0 +1,15 @@
+==============================================================================
+Prueba     : test_hierarchical_workflow_runs_identically[test_pc_build_ram_change_replaces_component_and_recalculates_quote-decentralized]
+Archivo    : tests.integration.test_pattern_shared_workflows
+Suite      : backend (pytest)
+Resultado  : APROBADA
+Duración   : 0.099 s
+==============================================================================
+
+--- Salida estándar capturada ---
+--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+--- Salida de error capturada ---
+--------------------------------- Captured Err ---------------------------------

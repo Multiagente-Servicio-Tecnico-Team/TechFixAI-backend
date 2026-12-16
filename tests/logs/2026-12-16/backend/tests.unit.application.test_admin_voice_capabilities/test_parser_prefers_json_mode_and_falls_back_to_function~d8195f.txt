@@ -1,0 +1,15 @@
+==============================================================================
+Prueba     : test_parser_prefers_json_mode_and_falls_back_to_function_calling
+Archivo    : tests.unit.application.test_admin_voice_capabilities
+Suite      : backend (pytest)
+Resultado  : APROBADA
+Duración   : 0.001 s
+==============================================================================
+
+--- Salida estándar capturada ---
+--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+--- Salida de error capturada ---
+--------------------------------- Captured Err ---------------------------------

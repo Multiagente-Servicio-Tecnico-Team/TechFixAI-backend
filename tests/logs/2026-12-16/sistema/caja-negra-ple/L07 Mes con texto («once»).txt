@@ -1,0 +1,15 @@
+==============================================================================
+Prueba     : L07 — Mes con texto («once»)
+Grupo      : caja-negra-ple
+Área       : PLE
+Técnica    : PE inválida
+Fecha      : 2026-12-16
+Resultado  : APROBADA
+Duración   : (no medida)
+==============================================================================
+
+Esperado   : 422
+Obtenido   : 422
+
+--- Líneas de la consola de la ejecución ---
+OK    L07   Mes con texto («once») -> 422

@@ -1,0 +1,15 @@
+==============================================================================
+Prueba     : test_database_url_uses_declared_postgresql_driver[postgres://user:password@localhost:5432/techfix-postgresql+pg8000]
+Archivo    : tests.unit.accounts.test_accounts_config
+Suite      : backend (pytest)
+Resultado  : APROBADA
+Duración   : 0.001 s
+==============================================================================
+
+--- Salida estándar capturada ---
+--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+--- Salida de error capturada ---
+--------------------------------- Captured Err ---------------------------------

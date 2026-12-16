@@ -1,0 +1,15 @@
+==============================================================================
+Prueba     : test_asks_for_details_when_message_is_short
+Archivo    : tests.integration.test_chat_reference
+Suite      : backend (pytest)
+Resultado  : APROBADA
+Duración   : 0.058 s
+==============================================================================
+
+--- Salida estándar capturada ---
+--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+--- Salida de error capturada ---
+--------------------------------- Captured Err ---------------------------------

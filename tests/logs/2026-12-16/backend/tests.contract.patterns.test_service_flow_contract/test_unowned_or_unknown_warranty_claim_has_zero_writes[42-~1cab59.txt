@@ -1,0 +1,15 @@
+==============================================================================
+Prueba     : test_unowned_or_unknown_warranty_claim_has_zero_writes[42-WAR-OWNED-orchestrator]
+Archivo    : tests.contract.patterns.test_service_flow_contract
+Suite      : backend (pytest)
+Resultado  : APROBADA
+Duración   : 0.001 s
+==============================================================================
+
+--- Salida estándar capturada ---
+--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+--- Salida de error capturada ---
+--------------------------------- Captured Err ---------------------------------

@@ -1,0 +1,15 @@
+==============================================================================
+Prueba     : test_incremental_asgi_request_body_limit_returns_413
+Archivo    : tests.unit.infrastructure.test_request_limits
+Suite      : backend (pytest)
+Resultado  : APROBADA
+Duración   : 0.002 s
+==============================================================================
+
+--- Salida estándar capturada ---
+--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+--- Salida de error capturada ---
+--------------------------------- Captured Err ---------------------------------

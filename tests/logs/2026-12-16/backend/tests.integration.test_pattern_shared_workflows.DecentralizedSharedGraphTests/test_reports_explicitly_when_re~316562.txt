@@ -1,0 +1,15 @@
+==============================================================================
+Prueba     : test_reports_explicitly_when_requested_part_and_alternatives_are_out_of_stock
+Archivo    : tests.integration.test_pattern_shared_workflows.DecentralizedSharedGraphTests
+Suite      : backend (pytest)
+Resultado  : APROBADA
+Duración   : 0.043 s
+==============================================================================
+
+--- Salida estándar capturada ---
+--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+--- Salida de error capturada ---
+--------------------------------- Captured Err ---------------------------------

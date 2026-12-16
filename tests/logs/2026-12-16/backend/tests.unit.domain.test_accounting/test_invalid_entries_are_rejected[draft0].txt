@@ -1,0 +1,15 @@
+==============================================================================
+Prueba     : test_invalid_entries_are_rejected[draft0]
+Archivo    : tests.unit.domain.test_accounting
+Suite      : backend (pytest)
+Resultado  : APROBADA
+Duración   : 0.001 s
+==============================================================================
+
+--- Salida estándar capturada ---
+--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+--- Salida de error capturada ---
+--------------------------------- Captured Err ---------------------------------

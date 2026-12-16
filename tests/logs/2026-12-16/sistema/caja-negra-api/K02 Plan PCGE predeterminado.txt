@@ -1,0 +1,15 @@
+==============================================================================
+Prueba     : K02 — Plan PCGE predeterminado
+Grupo      : caja-negra-api
+Área       : Contabilidad
+Técnica    : PE válida
+Fecha      : 2026-12-16
+Resultado  : APROBADA
+Duración   : (no medida)
+==============================================================================
+
+Esperado   : PCGE_PE
+Obtenido   : PCGE_PE
+
+--- Líneas de la consola de la ejecución ---
+OK    K02   Plan PCGE predeterminado -> PCGE_PE

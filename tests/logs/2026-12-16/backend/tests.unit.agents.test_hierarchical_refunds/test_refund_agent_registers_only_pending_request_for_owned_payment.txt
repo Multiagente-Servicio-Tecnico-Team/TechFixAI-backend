@@ -1,0 +1,15 @@
+==============================================================================
+Prueba     : test_refund_agent_registers_only_pending_request_for_owned_payment
+Archivo    : tests.unit.agents.test_hierarchical_refunds
+Suite      : backend (pytest)
+Resultado  : APROBADA
+Duración   : 0.001 s
+==============================================================================
+
+--- Salida estándar capturada ---
+--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+--- Salida de error capturada ---
+--------------------------------- Captured Err ---------------------------------

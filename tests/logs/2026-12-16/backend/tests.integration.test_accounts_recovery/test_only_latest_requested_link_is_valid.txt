@@ -1,0 +1,15 @@
+==============================================================================
+Prueba     : test_only_latest_requested_link_is_valid
+Archivo    : tests.integration.test_accounts_recovery
+Suite      : backend (pytest)
+Resultado  : APROBADA
+Duración   : 0.057 s
+==============================================================================
+
+--- Salida estándar capturada ---
+--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+--- Salida de error capturada ---
+--------------------------------- Captured Err ---------------------------------

@@ -1,0 +1,15 @@
+==============================================================================
+Prueba     : test_candidate_recovers_unseen_technical_formulations_without_editing_question[\xbfPodr\xedas ayudarme? Windows ense\xf1a INACCESSIBLE_BOOT_DEVICE 0x0000007B; quiero saber qu\xe9 revisi\xf3n t\xe9cnica corresponde.-manual_servicio:002]
+Archivo    : tests.unit.rag.test_retrieval_candidate
+Suite      : backend (pytest)
+Resultado  : APROBADA
+Duración   : 0.006 s
+==============================================================================
+
+--- Salida estándar capturada ---
+--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+--- Salida de error capturada ---
+--------------------------------- Captured Err ---------------------------------

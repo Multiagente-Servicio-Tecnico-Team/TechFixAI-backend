@@ -1,0 +1,15 @@
+==============================================================================
+Prueba     : test_hierarchical_pc_build_copy_does_not_claim_a_service_ticket
+Archivo    : tests.contract.patterns.test_customer_parity
+Suite      : backend (pytest)
+Resultado  : APROBADA
+Duración   : 0.001 s
+==============================================================================
+
+--- Salida estándar capturada ---
+--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+--- Salida de error capturada ---
+--------------------------------- Captured Err ---------------------------------

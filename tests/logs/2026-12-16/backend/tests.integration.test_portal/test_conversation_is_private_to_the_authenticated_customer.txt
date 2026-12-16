@@ -1,0 +1,15 @@
+==============================================================================
+Prueba     : test_conversation_is_private_to_the_authenticated_customer
+Archivo    : tests.integration.test_portal
+Suite      : backend (pytest)
+Resultado  : APROBADA
+Duración   : 0.162 s
+==============================================================================
+
+--- Salida estándar capturada ---
+--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+--- Salida de error capturada ---
+--------------------------------- Captured Err ---------------------------------

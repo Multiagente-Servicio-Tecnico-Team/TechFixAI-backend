@@ -1,0 +1,15 @@
+==============================================================================
+Prueba     : test_stock_shortage_keeps_intake_ticket_without_quote
+Archivo    : tests.integration.test_pattern_shared_workflows.OrchestratorSharedGraphTests
+Suite      : backend (pytest)
+Resultado  : APROBADA
+Duración   : 0.038 s
+==============================================================================
+
+--- Salida estándar capturada ---
+--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+--- Salida de error capturada ---
+--------------------------------- Captured Err ---------------------------------

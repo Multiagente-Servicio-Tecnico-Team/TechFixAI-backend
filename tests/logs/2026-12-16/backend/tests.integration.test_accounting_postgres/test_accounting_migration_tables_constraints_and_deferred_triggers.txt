@@ -1,0 +1,21 @@
+==============================================================================
+Prueba     : test_accounting_migration_tables_constraints_and_deferred_triggers
+Archivo    : tests.integration.test_accounting_postgres
+Suite      : backend (pytest)
+Resultado  : OMITIDA
+Duración   : 0.001 s
+==============================================================================
+
+--- Motivo ---
+Define ACCOUNTING_TEST_DATABASE_URL para pruebas PostgreSQL contables.
+
+--- Detalle ---
+<repo-backend>\tests\integration\test_accounting_postgres.py:42: Define ACCOUNTING_TEST_DATABASE_URL para pruebas PostgreSQL contables.
+
+--- Salida estándar capturada ---
+--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+--- Salida de error capturada ---
+--------------------------------- Captured Err ---------------------------------

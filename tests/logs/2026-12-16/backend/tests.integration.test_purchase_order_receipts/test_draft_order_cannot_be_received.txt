@@ -1,0 +1,15 @@
+==============================================================================
+Prueba     : test_draft_order_cannot_be_received
+Archivo    : tests.integration.test_purchase_order_receipts
+Suite      : backend (pytest)
+Resultado  : APROBADA
+Duración   : 0.019 s
+==============================================================================
+
+--- Salida estándar capturada ---
+--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+--- Salida de error capturada ---
+--------------------------------- Captured Err ---------------------------------

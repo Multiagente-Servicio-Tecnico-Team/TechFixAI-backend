@@ -1,0 +1,15 @@
+==============================================================================
+Prueba     : test_base_sends_conversation_as_thread_and_customer_in_state
+Archivo    : tests.unit.adapters.test_adapters
+Suite      : backend (pytest)
+Resultado  : APROBADA
+Duración   : 0.003 s
+==============================================================================
+
+--- Salida estándar capturada ---
+--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+--- Salida de error capturada ---
+--------------------------------- Captured Err ---------------------------------

@@ -1,0 +1,15 @@
+==============================================================================
+Prueba     : test_selected_manual_alternative_is_the_only_catalog_item_quoted
+Archivo    : tests.integration.test_pattern_shared_workflows.OrchestratorSharedGraphTests
+Suite      : backend (pytest)
+Resultado  : APROBADA
+Duración   : 0.041 s
+==============================================================================
+
+--- Salida estándar capturada ---
+--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+--- Salida de error capturada ---
+--------------------------------- Captured Err ---------------------------------

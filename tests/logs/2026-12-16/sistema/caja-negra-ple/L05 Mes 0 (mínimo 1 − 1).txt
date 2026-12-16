@@ -1,0 +1,15 @@
+==============================================================================
+Prueba     : L05 — Mes 0 (mínimo 1 − 1)
+Grupo      : caja-negra-ple
+Área       : PLE
+Técnica    : VL (0)
+Fecha      : 2026-12-16
+Resultado  : APROBADA
+Duración   : (no medida)
+==============================================================================
+
+Esperado   : 422
+Obtenido   : 422
+
+--- Líneas de la consola de la ejecución ---
+OK    L05   Mes 0 (mínimo 1 − 1) -> 422

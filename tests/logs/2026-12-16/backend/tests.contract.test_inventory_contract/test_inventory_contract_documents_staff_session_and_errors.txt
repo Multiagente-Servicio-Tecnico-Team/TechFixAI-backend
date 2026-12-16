@@ -1,0 +1,15 @@
+==============================================================================
+Prueba     : test_inventory_contract_documents_staff_session_and_errors
+Archivo    : tests.contract.test_inventory_contract
+Suite      : backend (pytest)
+Resultado  : APROBADA
+Duración   : 0.018 s
+==============================================================================
+
+--- Salida estándar capturada ---
+--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+--- Salida de error capturada ---
+--------------------------------- Captured Err ---------------------------------

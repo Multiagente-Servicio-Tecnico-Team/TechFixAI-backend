@@ -1,0 +1,15 @@
+==============================================================================
+Prueba     : test_groq_transcriber_uses_required_model_and_rejects_silence
+Archivo    : tests.unit.adapters.test_groq_transcriber
+Suite      : backend (pytest)
+Resultado  : APROBADA
+Duración   : 0.001 s
+==============================================================================
+
+--- Salida estándar capturada ---
+--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+--- Salida de error capturada ---
+--------------------------------- Captured Err ---------------------------------

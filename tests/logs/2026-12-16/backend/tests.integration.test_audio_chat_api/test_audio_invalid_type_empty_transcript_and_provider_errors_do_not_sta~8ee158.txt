@@ -1,0 +1,15 @@
+==============================================================================
+Prueba     : test_audio_invalid_type_empty_transcript_and_provider_errors_do_not_start_a_turn
+Archivo    : tests.integration.test_audio_chat_api
+Suite      : backend (pytest)
+Resultado  : APROBADA
+Duración   : 0.537 s
+==============================================================================
+
+--- Salida estándar capturada ---
+--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+--- Salida de error capturada ---
+--------------------------------- Captured Err ---------------------------------

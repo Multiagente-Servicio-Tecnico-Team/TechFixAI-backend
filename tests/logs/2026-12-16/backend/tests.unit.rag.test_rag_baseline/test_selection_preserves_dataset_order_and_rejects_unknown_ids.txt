@@ -1,0 +1,15 @@
+==============================================================================
+Prueba     : test_selection_preserves_dataset_order_and_rejects_unknown_ids
+Archivo    : tests.unit.rag.test_rag_baseline
+Suite      : backend (pytest)
+Resultado  : APROBADA
+Duración   : 0.001 s
+==============================================================================
+
+--- Salida estándar capturada ---
+--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+--- Salida de error capturada ---
+--------------------------------- Captured Err ---------------------------------

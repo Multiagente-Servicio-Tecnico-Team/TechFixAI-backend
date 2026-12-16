@@ -1,0 +1,18 @@
+==============================================================================
+Prueba     : Asistente cliente con el patrón decentralized
+Fecha      : 2026-12-16T00:37:53
+Resultado  : APROBADA
+Duración   : 8.682 s
+Estado HTTP: 200
+==============================================================================
+
+Pregunta   : Hola, mi laptop se apaga sola cuando juego. ¿Qué puede ser?
+
+--- Respuesta (recortada a 600 caracteres) ---
+Con la información disponible todavía no es posible identificar la causa exacta. El ticket TCK-6D7AB008E62B ya está registrado para que el técnico revise el equipo y diagnostique la falla. El presupuesto sería únicamente de mano de obra por S/ 50.00; los repuestos quedan en S/ 0.00 porque todavía no se ha determinado cuáles se necesitan.
+El costo fijo de mano de obra por diagnóstico es S/ 50.00.
+Los repuestos suman S/ 0.00; el total provisional es S/ 50.00.
+El ticket TCK-6D7AB008E62B ya está registrado. Todavía no he guardado la cotización. ¿Aceptas esta propuesta? Responde sí o no.
+
+--- Línea de la consola ---
+OK    cliente       decentralized  200   8682 ms  'Con la información disponible todavía no es posible identificar la causa exacta. El ticket TCK-6D7AB008E62B ya'

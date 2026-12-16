@@ -1,0 +1,15 @@
+==============================================================================
+Prueba     : U01 — Registro con correo inválido muestra el error en el campo
+Grupo      : interfaz-e2e
+Área       : Interfaz
+Técnica    : —
+Fecha      : 2026-12-16
+Resultado  : APROBADA
+Duración   : 5.489 s
+==============================================================================
+
+Esperado   : Mensaje de correo inválido y sin envío
+Obtenido   : Ingresa un correo válido, por ejemplo nombre@dominio.com.
+
+--- Líneas de la consola de la ejecución ---
+﻿OK    U01 Registro con correo inválido muestra el error en el campo

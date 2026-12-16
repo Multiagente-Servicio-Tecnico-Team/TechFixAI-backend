@@ -1,0 +1,15 @@
+==============================================================================
+Prueba     : test_business_messages_are_accepted_by_rules_without_model[Hola]
+Archivo    : tests.unit.agents.test_domain_guard
+Suite      : backend (pytest)
+Resultado  : APROBADA
+Duración   : 0.001 s
+==============================================================================
+
+--- Salida estándar capturada ---
+--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+--- Salida de error capturada ---
+--------------------------------- Captured Err ---------------------------------

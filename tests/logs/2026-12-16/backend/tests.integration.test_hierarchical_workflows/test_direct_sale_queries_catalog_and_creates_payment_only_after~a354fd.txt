@@ -1,0 +1,15 @@
+==============================================================================
+Prueba     : test_direct_sale_queries_catalog_and_creates_payment_only_after_acceptance
+Archivo    : tests.integration.test_hierarchical_workflows
+Suite      : backend (pytest)
+Resultado  : APROBADA
+Duración   : 0.049 s
+==============================================================================
+
+--- Salida estándar capturada ---
+--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+--- Salida de error capturada ---
+--------------------------------- Captured Err ---------------------------------

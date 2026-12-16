@@ -1,0 +1,15 @@
+==============================================================================
+Prueba     : test_admin_guard_allows_admin_and_rejects_other_roles
+Archivo    : tests.integration.test_session_guard
+Suite      : backend (pytest)
+Resultado  : APROBADA
+Duración   : 0.066 s
+==============================================================================
+
+--- Salida estándar capturada ---
+--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+--- Salida de error capturada ---
+--------------------------------- Captured Err ---------------------------------

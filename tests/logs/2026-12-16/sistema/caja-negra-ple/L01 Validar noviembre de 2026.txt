@@ -1,0 +1,15 @@
+==============================================================================
+Prueba     : L01 — Validar noviembre de 2026
+Grupo      : caja-negra-ple
+Área       : PLE
+Técnica    : PE válida
+Fecha      : 2026-12-16
+Resultado  : FALLÓ
+Duración   : (no medida)
+==============================================================================
+
+Esperado   : 200, válido y Debe = Haber
+Obtenido   : 200, valid=False, asientos=11, Debe=1160.00, Haber=1160.00
+
+--- Líneas de la consola de la ejecución ---
+﻿FALLA L01   Validar noviembre de 2026 -> 200, valid=False, asientos=11, Debe=1160.00, Haber=1160.00

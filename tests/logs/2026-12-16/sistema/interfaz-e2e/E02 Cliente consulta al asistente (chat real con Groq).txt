@@ -1,0 +1,15 @@
+==============================================================================
+Prueba     : E02 — Cliente consulta al asistente (chat real con Groq)
+Grupo      : interfaz-e2e
+Área       : Portal
+Técnica    : —
+Fecha      : 2026-12-16
+Resultado  : APROBADA
+Duración   : 3.454 s
+==============================================================================
+
+Esperado   : Respuesta del asistente
+Obtenido   : respuesta recibida en el chat
+
+--- Líneas de la consola de la ejecución ---
+OK    E02 Cliente consulta al asistente (chat real con Groq)

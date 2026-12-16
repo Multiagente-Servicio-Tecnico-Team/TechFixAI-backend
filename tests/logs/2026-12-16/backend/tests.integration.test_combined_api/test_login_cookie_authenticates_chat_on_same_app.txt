@@ -1,0 +1,15 @@
+==============================================================================
+Prueba     : test_login_cookie_authenticates_chat_on_same_app
+Archivo    : tests.integration.test_combined_api
+Suite      : backend (pytest)
+Resultado  : APROBADA
+Duración   : 0.208 s
+==============================================================================
+
+--- Salida estándar capturada ---
+--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+--- Salida de error capturada ---
+--------------------------------- Captured Err ---------------------------------

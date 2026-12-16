@@ -1,0 +1,15 @@
+==============================================================================
+Prueba     : test_langsmith_trace_redaction_can_be_explicitly_disabled
+Archivo    : tests.unit.infrastructure.test_settings.SettingsTests
+Suite      : backend (pytest)
+Resultado  : APROBADA
+Duración   : 0.002 s
+==============================================================================
+
+--- Salida estándar capturada ---
+--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+--- Salida de error capturada ---
+--------------------------------- Captured Err ---------------------------------

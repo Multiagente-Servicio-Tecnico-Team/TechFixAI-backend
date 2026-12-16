@@ -1,0 +1,15 @@
+==============================================================================
+Prueba     : test_register_accepts_separate_last_name
+Archivo    : tests.integration.test_accounts_api
+Suite      : backend (pytest)
+Resultado  : APROBADA
+Duración   : 0.023 s
+==============================================================================
+
+--- Salida estándar capturada ---
+--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+--- Salida de error capturada ---
+--------------------------------- Captured Err ---------------------------------

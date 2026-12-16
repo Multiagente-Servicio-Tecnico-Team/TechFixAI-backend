@@ -1,0 +1,15 @@
+==============================================================================
+Prueba     : K04 — Asiento desbalanceado por un céntimo
+Grupo      : caja-negra-api
+Área       : Contabilidad
+Técnica    : VL (diferencia 0.01)
+Fecha      : 2026-12-16
+Resultado  : APROBADA
+Duración   : (no medida)
+==============================================================================
+
+Esperado   : 422
+Obtenido   : 422
+
+--- Líneas de la consola de la ejecución ---
+OK    K04   Asiento desbalanceado por un céntimo -> 422

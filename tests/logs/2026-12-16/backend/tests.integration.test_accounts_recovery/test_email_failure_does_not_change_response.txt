@@ -1,0 +1,15 @@
+==============================================================================
+Prueba     : test_email_failure_does_not_change_response
+Archivo    : tests.integration.test_accounts_recovery
+Suite      : backend (pytest)
+Resultado  : APROBADA
+Duración   : 0.031 s
+==============================================================================
+
+--- Salida estándar capturada ---
+--------------------------------- Captured Log ---------------------------------
+ERROR    app.accounts.mailer:mailer.py:51 Could not send the password reset email.
+--------------------------------- Captured Out ---------------------------------
+
+--- Salida de error capturada ---
+--------------------------------- Captured Err ---------------------------------

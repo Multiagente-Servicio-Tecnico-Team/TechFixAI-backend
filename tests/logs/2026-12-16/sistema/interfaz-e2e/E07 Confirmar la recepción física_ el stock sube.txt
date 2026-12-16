@@ -1,0 +1,15 @@
+==============================================================================
+Prueba     : E07 — Confirmar la recepción física: el stock sube
+Grupo      : interfaz-e2e
+Área       : Compras
+Técnica    : —
+Fecha      : 2026-12-16
+Resultado  : FALLÓ
+Duración   : 0.049 s
+==============================================================================
+
+Esperado   : Compra «Recibida» y stock 6
+Obtenido   : No encontré el botón «Revisar cantidades»
+
+--- Líneas de la consola de la ejecución ---
+FALLA E07 Confirmar la recepción física: el stock sube: No encontré el botón «Revisar cantidades»

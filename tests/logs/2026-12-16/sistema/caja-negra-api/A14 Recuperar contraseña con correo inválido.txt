@@ -1,0 +1,15 @@
+==============================================================================
+Prueba     : A14 — Recuperar contraseña con correo inválido
+Grupo      : caja-negra-api
+Área       : Cuentas
+Técnica    : PE inválida
+Fecha      : 2026-12-16
+Resultado  : APROBADA
+Duración   : (no medida)
+==============================================================================
+
+Esperado   : 422
+Obtenido   : 422
+
+--- Líneas de la consola de la ejecución ---
+OK    A14   Recuperar contraseña con correo inválido -> 422

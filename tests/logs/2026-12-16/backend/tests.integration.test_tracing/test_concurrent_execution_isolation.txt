@@ -1,0 +1,15 @@
+==============================================================================
+Prueba     : test_concurrent_execution_isolation
+Archivo    : tests.integration.test_tracing
+Suite      : backend (pytest)
+Resultado  : APROBADA
+Duración   : 0.048 s
+==============================================================================
+
+--- Salida estándar capturada ---
+--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+--- Salida de error capturada ---
+--------------------------------- Captured Err ---------------------------------

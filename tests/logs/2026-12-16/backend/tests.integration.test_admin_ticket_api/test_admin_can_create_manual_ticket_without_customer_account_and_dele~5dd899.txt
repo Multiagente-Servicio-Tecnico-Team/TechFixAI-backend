@@ -1,0 +1,15 @@
+==============================================================================
+Prueba     : test_admin_can_create_manual_ticket_without_customer_account_and_delete_is_disabled
+Archivo    : tests.integration.test_admin_ticket_api
+Suite      : backend (pytest)
+Resultado  : APROBADA
+Duración   : 0.022 s
+==============================================================================
+
+--- Salida estándar capturada ---
+--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+--- Salida de error capturada ---
+--------------------------------- Captured Err ---------------------------------

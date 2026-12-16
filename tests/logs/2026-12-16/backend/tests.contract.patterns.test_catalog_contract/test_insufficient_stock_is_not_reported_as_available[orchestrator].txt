@@ -1,0 +1,15 @@
+==============================================================================
+Prueba     : test_insufficient_stock_is_not_reported_as_available[orchestrator]
+Archivo    : tests.contract.patterns.test_catalog_contract
+Suite      : backend (pytest)
+Resultado  : APROBADA
+Duración   : 0.002 s
+==============================================================================
+
+--- Salida estándar capturada ---
+--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+--- Salida de error capturada ---
+--------------------------------- Captured Err ---------------------------------

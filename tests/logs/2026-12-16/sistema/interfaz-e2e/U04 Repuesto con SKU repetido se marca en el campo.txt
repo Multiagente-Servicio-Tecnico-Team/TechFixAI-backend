@@ -1,0 +1,15 @@
+==============================================================================
+Prueba     : U04 — Repuesto con SKU repetido se marca en el campo
+Grupo      : interfaz-e2e
+Área       : Interfaz
+Técnica    : —
+Fecha      : 2026-12-16
+Resultado  : FALLÓ
+Duración   : 1.111 s
+==============================================================================
+
+Esperado   : Error en el SKU
+Obtenido   : No encontré el campo «Nombre y Descripción»
+
+--- Líneas de la consola de la ejecución ---
+FALLA U04 Repuesto con SKU repetido se marca en el campo: No encontré el campo «Nombre y Descripción»

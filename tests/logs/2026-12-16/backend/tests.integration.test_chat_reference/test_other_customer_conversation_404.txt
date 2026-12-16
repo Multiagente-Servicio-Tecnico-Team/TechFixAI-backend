@@ -1,0 +1,15 @@
+==============================================================================
+Prueba     : test_other_customer_conversation_404
+Archivo    : tests.integration.test_chat_reference
+Suite      : backend (pytest)
+Resultado  : APROBADA
+Duración   : 0.076 s
+==============================================================================
+
+--- Salida estándar capturada ---
+--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+--- Salida de error capturada ---
+--------------------------------- Captured Err ---------------------------------

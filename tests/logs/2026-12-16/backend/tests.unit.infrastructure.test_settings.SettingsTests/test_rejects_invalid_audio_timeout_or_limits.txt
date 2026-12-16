@@ -1,0 +1,15 @@
+==============================================================================
+Prueba     : test_rejects_invalid_audio_timeout_or_limits
+Archivo    : tests.unit.infrastructure.test_settings.SettingsTests
+Suite      : backend (pytest)
+Resultado  : APROBADA
+Duración   : 0.008 s
+==============================================================================
+
+--- Salida estándar capturada ---
+--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+--- Salida de error capturada ---
+--------------------------------- Captured Err ---------------------------------

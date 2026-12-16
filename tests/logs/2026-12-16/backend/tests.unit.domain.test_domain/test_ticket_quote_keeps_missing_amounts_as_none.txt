@@ -1,0 +1,15 @@
+==============================================================================
+Prueba     : test_ticket_quote_keeps_missing_amounts_as_none
+Archivo    : tests.unit.domain.test_domain
+Suite      : backend (pytest)
+Resultado  : APROBADA
+Duración   : 0.001 s
+==============================================================================
+
+--- Salida estándar capturada ---
+--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+--- Salida de error capturada ---
+--------------------------------- Captured Err ---------------------------------

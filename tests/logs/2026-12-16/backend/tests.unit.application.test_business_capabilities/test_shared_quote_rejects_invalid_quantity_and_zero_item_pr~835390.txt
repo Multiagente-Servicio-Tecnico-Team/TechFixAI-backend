@@ -1,0 +1,15 @@
+==============================================================================
+Prueba     : test_shared_quote_rejects_invalid_quantity_and_zero_item_price[parts1]
+Archivo    : tests.unit.application.test_business_capabilities
+Suite      : backend (pytest)
+Resultado  : APROBADA
+Duración   : 0.001 s
+==============================================================================
+
+--- Salida estándar capturada ---
+--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+--- Salida de error capturada ---
+--------------------------------- Captured Err ---------------------------------

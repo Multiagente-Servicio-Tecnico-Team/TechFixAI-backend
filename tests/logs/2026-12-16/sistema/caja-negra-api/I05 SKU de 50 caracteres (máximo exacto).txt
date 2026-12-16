@@ -1,0 +1,15 @@
+==============================================================================
+Prueba     : I05 — SKU de 50 caracteres (máximo exacto)
+Grupo      : caja-negra-api
+Área       : Inventario
+Técnica    : VL (50 caracteres)
+Fecha      : 2026-12-16
+Resultado  : APROBADA
+Duración   : (no medida)
+==============================================================================
+
+Esperado   : 201
+Obtenido   : 201
+
+--- Líneas de la consola de la ejecución ---
+OK    I05   SKU de 50 caracteres (máximo exacto) -> 201

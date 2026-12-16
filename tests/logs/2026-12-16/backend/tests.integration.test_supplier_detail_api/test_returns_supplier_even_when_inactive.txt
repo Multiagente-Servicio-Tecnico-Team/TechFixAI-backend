@@ -1,0 +1,15 @@
+==============================================================================
+Prueba     : test_returns_supplier_even_when_inactive
+Archivo    : tests.integration.test_supplier_detail_api
+Suite      : backend (pytest)
+Resultado  : APROBADA
+Duración   : 0.025 s
+==============================================================================
+
+--- Salida estándar capturada ---
+--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+--- Salida de error capturada ---
+--------------------------------- Captured Err ---------------------------------

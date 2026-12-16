@@ -1,0 +1,17 @@
+==============================================================================
+Prueba     : Comparación de arquitecturas en vivo — patrón decentralized
+Fecha      : 2026-12-16T00:38:15
+Mensaje    : Hola, mi laptop se apaga sola cuando juego. ¿Qué puede ser?
+Resultado  : FALLÓ
+Duración   : 18.037 s
+==============================================================================
+
+Métricas   : {"pattern": "decentralized", "first_event_ms": 17763, "final_ms": null, "total_ms": 18037, "steps": 0, "llm_calls": 1, "tool_calls": 0, "simulated_writes": 0, "input_tokens": 0, "output_tokens": 0, "status": "error"}
+Base sin escritura: sí (antes {'tickets': 26, 'quotes': 0, 'quote_details': 0, 'payments': 0, 'inventory_reservations': 0, 'inventory_movements': 475} · después {'tickets': 26, 'quotes': 0, 'quote_details': 0, 'payments': 0, 'inventory_reservations': 0, 'inventory_movements': 475})
+Ganadores  : {'fastest': 'hierarchical', 'fewest_steps': 'hierarchical'}
+
+--- Eventos del patrón (en orden) ---
+        ms  start
+  17763 ms  llm          reception_agent el modelo falló (llm)
+  18037 ms  error         llm
+  18037 ms  metrics

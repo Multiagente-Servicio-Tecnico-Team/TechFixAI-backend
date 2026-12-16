@@ -1,0 +1,15 @@
+==============================================================================
+Prueba     : test_order_quantity_must_be_positive_integer[0]
+Archivo    : tests.unit.domain.test_purchase_orders
+Suite      : backend (pytest)
+Resultado  : APROBADA
+Duración   : 0.001 s
+==============================================================================
+
+--- Salida estándar capturada ---
+--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+--- Salida de error capturada ---
+--------------------------------- Captured Err ---------------------------------

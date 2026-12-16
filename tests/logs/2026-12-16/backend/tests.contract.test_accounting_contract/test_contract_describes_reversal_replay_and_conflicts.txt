@@ -1,0 +1,15 @@
+==============================================================================
+Prueba     : test_contract_describes_reversal_replay_and_conflicts
+Archivo    : tests.contract.test_accounting_contract
+Suite      : backend (pytest)
+Resultado  : APROBADA
+Duración   : 0.030 s
+==============================================================================
+
+--- Salida estándar capturada ---
+--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+--- Salida de error capturada ---
+--------------------------------- Captured Err ---------------------------------

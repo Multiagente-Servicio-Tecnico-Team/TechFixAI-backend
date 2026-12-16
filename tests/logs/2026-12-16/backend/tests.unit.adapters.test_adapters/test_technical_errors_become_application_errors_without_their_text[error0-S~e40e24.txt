@@ -1,0 +1,15 @@
+==============================================================================
+Prueba     : test_technical_errors_become_application_errors_without_their_text[error0-StorageUnavailable-El asistente no pudo completar la operaci\xf3n.]
+Archivo    : tests.unit.adapters.test_adapters
+Suite      : backend (pytest)
+Resultado  : APROBADA
+Duración   : 0.003 s
+==============================================================================
+
+--- Salida estándar capturada ---
+--------------------------------- Captured Log ---------------------------------
+ERROR    app.adapters.patterns.base:base.py:131 Pattern database or storage operation failed: OperationalError; SQLSTATE=unavailable
+--------------------------------- Captured Out ---------------------------------
+
+--- Salida de error capturada ---
+--------------------------------- Captured Err ---------------------------------

@@ -1,0 +1,15 @@
+==============================================================================
+Prueba     : test_faq_address_and_hours_retrieve_from_the_canonical_source
+Archivo    : tests.unit.agents.test_faq_retriever
+Suite      : backend (pytest)
+Resultado  : APROBADA
+Duración   : 0.005 s
+==============================================================================
+
+--- Salida estándar capturada ---
+--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+--- Salida de error capturada ---
+--------------------------------- Captured Err ---------------------------------

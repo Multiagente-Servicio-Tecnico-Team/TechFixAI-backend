@@ -1,0 +1,15 @@
+==============================================================================
+Prueba     : C10 — Pago PAID → PENDING (no permitido)
+Grupo      : caja-negra-api
+Área       : Compras
+Técnica    : TE
+Fecha      : 2026-12-16
+Resultado  : APROBADA
+Duración   : (no medida)
+==============================================================================
+
+Esperado   : 409/422
+Obtenido   : 409
+
+--- Líneas de la consola de la ejecución ---
+OK    C10   Pago PAID → PENDING (no permitido) -> 409

@@ -1,0 +1,15 @@
+==============================================================================
+Prueba     : X01 — Contraseña de 7 caracteres sin mayúscula ni símbolo
+Grupo      : interfaz-estados-error
+Área       : Registro
+Técnica    : —
+Fecha      : 2026-12-16
+Resultado  : APROBADA
+Duración   : (no medida)
+==============================================================================
+
+Esperado   : No se envía y se marcan las reglas incumplidas
+Obtenido   : Debe tener al menos 8 caracteres.
+
+--- Líneas de la consola de la ejecución ---
+﻿OK    X01 Contraseña de 7 caracteres sin mayúscula ni símbolo -> Debe tener al menos 8 caracteres.

@@ -1,0 +1,10 @@
+﻿OK    X01 Contraseña de 7 caracteres sin mayúscula ni símbolo -> Debe tener al menos 8 caracteres.
+OK    X02 Sexto intento después de 5 contraseñas incorrectas -> Demasiados intentos. Espera un momento antes de volver a intentar.
+OK    X03 Técnico inicia sesión en el taller -> ruta /taller · menú: TechFix.AI, Repuestos
+OK    X04 Técnico abre la contabilidad escribiendo la dirección -> ruta /taller/inventario · único aviso: Solo administradores pueden acceder a Contabilidad.
+OK    X04b Técnico abre el asistente administrativo escribiendo la dirección -> ruta /taller/inventario · único aviso: Solo administradores pueden usar el asistente administrativo.
+OK    X05 Cliente abre el panel del taller escribiendo la dirección -> ruta /taller/acceso · sin acceso al Banco
+FALLA X06 Repuesto con SKU en minúsculas y espacio, nombre de 2 caracteres, cantidad negativa y precio 0.00: No encontré el campo «Nombre y Descripción»
+OK    X07 Ticket presencial sin cliente, teléfono, equipo ni falla -> Indica el equipo (2 a 200 caracteres). | Describe la falla o solicitud (5 a 10000 caracteres).
+
+8 casos, 7 OK, 1 con falla

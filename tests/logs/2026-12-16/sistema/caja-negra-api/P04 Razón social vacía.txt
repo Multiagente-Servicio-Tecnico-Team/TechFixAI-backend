@@ -1,0 +1,15 @@
+==============================================================================
+Prueba     : P04 — Razón social vacía
+Grupo      : caja-negra-api
+Área       : Proveedores
+Técnica    : VL (0 caracteres)
+Fecha      : 2026-12-16
+Resultado  : APROBADA
+Duración   : (no medida)
+==============================================================================
+
+Esperado   : 422
+Obtenido   : 422
+
+--- Líneas de la consola de la ejecución ---
+OK    P04   Razón social vacía -> 422

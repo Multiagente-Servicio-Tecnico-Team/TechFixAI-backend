@@ -1,0 +1,15 @@
+==============================================================================
+Prueba     : test_schema_constraints_have_balanced_parentheses
+Archivo    : tests.unit.infrastructure.test_sql_install_scripts
+Suite      : backend (pytest)
+Resultado  : APROBADA
+Duración   : 0.002 s
+==============================================================================
+
+--- Salida estándar capturada ---
+--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+--- Salida de error capturada ---
+--------------------------------- Captured Err ---------------------------------

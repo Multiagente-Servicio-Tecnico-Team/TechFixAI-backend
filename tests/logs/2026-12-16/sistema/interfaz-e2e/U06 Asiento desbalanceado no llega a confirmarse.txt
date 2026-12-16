@@ -1,0 +1,15 @@
+==============================================================================
+Prueba     : U06 — Asiento desbalanceado no llega a confirmarse
+Grupo      : interfaz-e2e
+Área       : Interfaz
+Técnica    : —
+Fecha      : 2026-12-16
+Resultado  : APROBADA
+Duración   : 2.256 s
+==============================================================================
+
+Esperado   : Mensaje de totales que no coinciden
+Obtenido   : Mensaje de totales que no coinciden
+
+--- Líneas de la consola de la ejecución ---
+OK    U06 Asiento desbalanceado no llega a confirmarse

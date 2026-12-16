@@ -1,0 +1,15 @@
+==============================================================================
+Prueba     : test_new_support_request_is_not_routed_to_pending_logistics
+Archivo    : tests.integration.test_pending_logistics_routing
+Suite      : backend (pytest)
+Resultado  : APROBADA
+Duración   : 0.004 s
+==============================================================================
+
+--- Salida estándar capturada ---
+--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+--- Salida de error capturada ---
+--------------------------------- Captured Err ---------------------------------

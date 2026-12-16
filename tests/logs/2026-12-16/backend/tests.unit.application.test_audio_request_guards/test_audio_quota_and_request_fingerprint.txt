@@ -1,0 +1,15 @@
+==============================================================================
+Prueba     : test_audio_quota_and_request_fingerprint
+Archivo    : tests.unit.application.test_audio_request_guards
+Suite      : backend (pytest)
+Resultado  : APROBADA
+Duración   : 0.001 s
+==============================================================================
+
+--- Salida estándar capturada ---
+--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+--- Salida de error capturada ---
+--------------------------------- Captured Err ---------------------------------

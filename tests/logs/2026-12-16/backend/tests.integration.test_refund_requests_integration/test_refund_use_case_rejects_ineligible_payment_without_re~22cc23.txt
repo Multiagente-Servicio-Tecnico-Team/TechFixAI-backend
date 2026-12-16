@@ -1,0 +1,15 @@
+==============================================================================
+Prueba     : test_refund_use_case_rejects_ineligible_payment_without_refund_insert
+Archivo    : tests.integration.test_refund_requests_integration
+Suite      : backend (pytest)
+Resultado  : APROBADA
+Duración   : 0.001 s
+==============================================================================
+
+--- Salida estándar capturada ---
+--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+--- Salida de error capturada ---
+--------------------------------- Captured Err ---------------------------------

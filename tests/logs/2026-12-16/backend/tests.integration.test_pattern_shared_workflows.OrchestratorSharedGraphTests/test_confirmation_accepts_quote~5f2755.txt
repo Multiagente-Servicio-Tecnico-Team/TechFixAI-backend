@@ -1,0 +1,15 @@
+==============================================================================
+Prueba     : test_confirmation_accepts_quote_for_existing_service_ticket
+Archivo    : tests.integration.test_pattern_shared_workflows.OrchestratorSharedGraphTests
+Suite      : backend (pytest)
+Resultado  : APROBADA
+Duración   : 0.057 s
+==============================================================================
+
+--- Salida estándar capturada ---
+--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+--- Salida de error capturada ---
+--------------------------------- Captured Err ---------------------------------

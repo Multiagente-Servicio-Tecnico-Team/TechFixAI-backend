@@ -1,0 +1,15 @@
+==============================================================================
+Prueba     : test_domain_and_application_errors_expose_stable_codes_and_safe_details
+Archivo    : tests.unit.domain.test_capability_errors
+Suite      : backend (pytest)
+Resultado  : APROBADA
+Duración   : 0.001 s
+==============================================================================
+
+--- Salida estándar capturada ---
+--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+--- Salida de error capturada ---
+--------------------------------- Captured Err ---------------------------------

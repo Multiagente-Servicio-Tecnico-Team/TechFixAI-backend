@@ -1,0 +1,15 @@
+==============================================================================
+Prueba     : test_admin_identity_lookup_returns_normalized_customer_data
+Archivo    : tests.contract.test_customer_api_contract
+Suite      : backend (pytest)
+Resultado  : APROBADA
+Duración   : 0.020 s
+==============================================================================
+
+--- Salida estándar capturada ---
+--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+--- Salida de error capturada ---
+--------------------------------- Captured Err ---------------------------------

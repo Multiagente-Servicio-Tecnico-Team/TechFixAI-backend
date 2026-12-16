@@ -1,0 +1,15 @@
+==============================================================================
+Prueba     : test_delivery_answers_still_reach_pending_logistics[Env\xedo por courier Olva a Av. Arequipa 123]
+Archivo    : tests.integration.test_pending_logistics_routing
+Suite      : backend (pytest)
+Resultado  : APROBADA
+Duración   : 0.001 s
+==============================================================================
+
+--- Salida estándar capturada ---
+--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+--- Salida de error capturada ---
+--------------------------------- Captured Err ---------------------------------

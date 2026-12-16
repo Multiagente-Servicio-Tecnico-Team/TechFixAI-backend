@@ -1,0 +1,15 @@
+==============================================================================
+Prueba     : C05 — Recibir más de lo pendiente (5 de 2)
+Grupo      : caja-negra-api
+Área       : Compras
+Técnica    : VL (pendiente + 3)
+Fecha      : 2026-12-16
+Resultado  : APROBADA
+Duración   : (no medida)
+==============================================================================
+
+Esperado   : 409/422
+Obtenido   : 409
+
+--- Líneas de la consola de la ejecución ---
+OK    C05   Recibir más de lo pendiente (5 de 2) -> 409

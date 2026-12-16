@@ -1,0 +1,15 @@
+==============================================================================
+Prueba     : L04 — Mes 13 (máximo 12 + 1)
+Grupo      : caja-negra-ple
+Área       : PLE
+Técnica    : VL (13)
+Fecha      : 2026-12-16
+Resultado  : APROBADA
+Duración   : (no medida)
+==============================================================================
+
+Esperado   : 422
+Obtenido   : 422
+
+--- Líneas de la consola de la ejecución ---
+OK    L04   Mes 13 (máximo 12 + 1) -> 422

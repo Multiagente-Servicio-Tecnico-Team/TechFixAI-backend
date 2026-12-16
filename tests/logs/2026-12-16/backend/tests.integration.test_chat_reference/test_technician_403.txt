@@ -1,0 +1,15 @@
+==============================================================================
+Prueba     : test_technician_403
+Archivo    : tests.integration.test_chat_reference
+Suite      : backend (pytest)
+Resultado  : APROBADA
+Duración   : 0.055 s
+==============================================================================
+
+--- Salida estándar capturada ---
+--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+--- Salida de error capturada ---
+--------------------------------- Captured Err ---------------------------------

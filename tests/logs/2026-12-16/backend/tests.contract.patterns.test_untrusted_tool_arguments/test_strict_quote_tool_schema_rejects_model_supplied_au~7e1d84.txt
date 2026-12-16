@@ -1,0 +1,15 @@
+==============================================================================
+Prueba     : test_strict_quote_tool_schema_rejects_model_supplied_authoritative_values[forged_fields0]
+Archivo    : tests.contract.patterns.test_untrusted_tool_arguments
+Suite      : backend (pytest)
+Resultado  : APROBADA
+Duración   : 0.001 s
+==============================================================================
+
+--- Salida estándar capturada ---
+--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+--- Salida de error capturada ---
+--------------------------------- Captured Err ---------------------------------

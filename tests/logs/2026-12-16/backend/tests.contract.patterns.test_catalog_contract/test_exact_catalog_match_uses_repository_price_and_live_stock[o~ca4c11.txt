@@ -1,0 +1,15 @@
+==============================================================================
+Prueba     : test_exact_catalog_match_uses_repository_price_and_live_stock[orchestrator]
+Archivo    : tests.contract.patterns.test_catalog_contract
+Suite      : backend (pytest)
+Resultado  : APROBADA
+Duración   : 0.002 s
+==============================================================================
+
+--- Salida estándar capturada ---
+--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+--- Salida de error capturada ---
+--------------------------------- Captured Err ---------------------------------

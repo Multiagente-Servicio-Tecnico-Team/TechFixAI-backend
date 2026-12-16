@@ -1,0 +1,15 @@
+==============================================================================
+Prueba     : test_hierarchical_workflow_runs_identically[test_direct_sale_queries_catalog_and_creates_payment_only_after_acceptance-decentralized]
+Archivo    : tests.integration.test_pattern_shared_workflows
+Suite      : backend (pytest)
+Resultado  : APROBADA
+Duración   : 0.044 s
+==============================================================================
+
+--- Salida estándar capturada ---
+--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+--- Salida de error capturada ---
+--------------------------------- Captured Err ---------------------------------

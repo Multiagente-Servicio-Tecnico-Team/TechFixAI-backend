@@ -1,0 +1,15 @@
+==============================================================================
+Prueba     : test_shared_capability_result_types_preserve_business_values
+Archivo    : tests.unit.application.test_capability_ports
+Suite      : backend (pytest)
+Resultado  : APROBADA
+Duración   : 0.001 s
+==============================================================================
+
+--- Salida estándar capturada ---
+--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+--- Salida de error capturada ---
+--------------------------------- Captured Err ---------------------------------

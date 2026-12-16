@@ -1,0 +1,15 @@
+==============================================================================
+Prueba     : test_markdown_sources_come_from_the_single_reviewed_corpus
+Archivo    : tests.unit.rag.test_shared_retriever
+Suite      : backend (pytest)
+Resultado  : APROBADA
+Duración   : 0.001 s
+==============================================================================
+
+--- Salida estándar capturada ---
+--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+--- Salida de error capturada ---
+--------------------------------- Captured Err ---------------------------------

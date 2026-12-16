@@ -1,0 +1,15 @@
+==============================================================================
+Prueba     : test_suggests_single_in_stock_ssd_capacity_alternative
+Archivo    : tests.integration.test_pattern_shared_workflows.DecentralizedSharedGraphTests
+Suite      : backend (pytest)
+Resultado  : APROBADA
+Duración   : 0.045 s
+==============================================================================
+
+--- Salida estándar capturada ---
+--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+--- Salida de error capturada ---
+--------------------------------- Captured Err ---------------------------------

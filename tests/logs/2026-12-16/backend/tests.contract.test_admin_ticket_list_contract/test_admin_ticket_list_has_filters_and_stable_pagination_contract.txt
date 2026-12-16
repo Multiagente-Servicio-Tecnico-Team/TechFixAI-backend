@@ -1,0 +1,15 @@
+==============================================================================
+Prueba     : test_admin_ticket_list_has_filters_and_stable_pagination_contract
+Archivo    : tests.contract.test_admin_ticket_list_contract
+Suite      : backend (pytest)
+Resultado  : APROBADA
+Duración   : 0.031 s
+==============================================================================
+
+--- Salida estándar capturada ---
+--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+--- Salida de error capturada ---
+--------------------------------- Captured Err ---------------------------------

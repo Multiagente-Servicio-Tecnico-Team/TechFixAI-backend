@@ -1,0 +1,15 @@
+==============================================================================
+Prueba     : test_reply_falls_back_when_model_leaks_or_fails[bad_reply3]
+Archivo    : tests.unit.agents.test_domain_guard
+Suite      : backend (pytest)
+Resultado  : APROBADA
+Duración   : 0.001 s
+==============================================================================
+
+--- Salida estándar capturada ---
+--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+--- Salida de error capturada ---
+--------------------------------- Captured Err ---------------------------------

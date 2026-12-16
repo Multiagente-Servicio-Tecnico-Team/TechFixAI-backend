@@ -1,0 +1,19 @@
+==============================================================================
+Prueba     : tests.unit.rag.test_native_ragas_provider
+Archivo    : sin_archivo
+Suite      : backend (pytest)
+Resultado  : OMITIDA
+Duración   : 0.000 s
+==============================================================================
+
+--- Motivo ---
+collection skipped
+
+--- Detalle ---
+('<repo-backend>\\tests\\unit\\rag\\test_native_ragas_provider.py', 11, "Skipped: could not import 'ragas': No module named 'ragas'")
+
+--- Salida estándar capturada ---
+(vacía)
+
+--- Salida de error capturada ---
+(vacía)

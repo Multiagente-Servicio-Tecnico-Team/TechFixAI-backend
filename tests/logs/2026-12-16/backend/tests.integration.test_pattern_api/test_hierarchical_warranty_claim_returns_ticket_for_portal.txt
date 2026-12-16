@@ -1,0 +1,15 @@
+==============================================================================
+Prueba     : test_hierarchical_warranty_claim_returns_ticket_for_portal
+Archivo    : tests.integration.test_pattern_api
+Suite      : backend (pytest)
+Resultado  : APROBADA
+Duración   : 0.001 s
+==============================================================================
+
+--- Salida estándar capturada ---
+--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+--- Salida de error capturada ---
+--------------------------------- Captured Err ---------------------------------

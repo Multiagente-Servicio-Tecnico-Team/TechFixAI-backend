@@ -1,0 +1,15 @@
+==============================================================================
+Prueba     : test_retrieval_returns_source_provenance_and_filters_demo_content
+Archivo    : tests.unit.rag.test_shared_retriever
+Suite      : backend (pytest)
+Resultado  : APROBADA
+Duración   : 0.003 s
+==============================================================================
+
+--- Salida estándar capturada ---
+--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+--- Salida de error capturada ---
+--------------------------------- Captured Err ---------------------------------

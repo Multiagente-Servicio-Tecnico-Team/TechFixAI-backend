@@ -1,0 +1,15 @@
+==============================================================================
+Prueba     : test_hierarchical_refund_flow_collects_details_then_registers_pending_only
+Archivo    : tests.integration.test_hierarchical_refund_flow
+Suite      : backend (pytest)
+Resultado  : APROBADA
+Duración   : 0.033 s
+==============================================================================
+
+--- Salida estándar capturada ---
+--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+--- Salida de error capturada ---
+--------------------------------- Captured Err ---------------------------------

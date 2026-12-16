@@ -1,0 +1,15 @@
+==============================================================================
+Prueba     : test_expanded_schema_contains_business_entities_and_refund_states
+Archivo    : tests.unit.infrastructure.test_expanded_schema_contract
+Suite      : backend (pytest)
+Resultado  : APROBADA
+Duración   : 0.001 s
+==============================================================================
+
+--- Salida estándar capturada ---
+--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+--- Salida de error capturada ---
+--------------------------------- Captured Err ---------------------------------

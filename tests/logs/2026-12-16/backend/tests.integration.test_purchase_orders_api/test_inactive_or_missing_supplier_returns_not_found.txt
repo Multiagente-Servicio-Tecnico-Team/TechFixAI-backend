@@ -1,0 +1,15 @@
+==============================================================================
+Prueba     : test_inactive_or_missing_supplier_returns_not_found
+Archivo    : tests.integration.test_purchase_orders_api
+Suite      : backend (pytest)
+Resultado  : APROBADA
+Duración   : 0.019 s
+==============================================================================
+
+--- Salida estándar capturada ---
+--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+--- Salida de error capturada ---
+--------------------------------- Captured Err ---------------------------------

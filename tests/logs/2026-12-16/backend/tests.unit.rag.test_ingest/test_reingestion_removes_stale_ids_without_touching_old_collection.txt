@@ -1,0 +1,15 @@
+==============================================================================
+Prueba     : test_reingestion_removes_stale_ids_without_touching_old_collection
+Archivo    : tests.unit.rag.test_ingest
+Suite      : backend (pytest)
+Resultado  : APROBADA
+Duración   : 0.001 s
+==============================================================================
+
+--- Salida estándar capturada ---
+--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+--- Salida de error capturada ---
+--------------------------------- Captured Err ---------------------------------

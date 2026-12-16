@@ -1,0 +1,30 @@
+==============================================================================
+Prueba     : Comparación de arquitecturas en vivo — patrón hierarchical
+Fecha      : 2026-12-16T00:38:15
+Mensaje    : Hola, mi laptop se apaga sola cuando juego. ¿Qué puede ser?
+Resultado  : APROBADA
+Duración   : 17.960 s
+==============================================================================
+
+Métricas   : {"pattern": "hierarchical", "first_event_ms": 8956, "final_ms": 17959, "total_ms": 17960, "steps": 8, "llm_calls": 2, "tool_calls": 2, "simulated_writes": 2, "input_tokens": 2245, "output_tokens": 425, "status": "ok"}
+Base sin escritura: sí (antes {'tickets': 26, 'quotes': 0, 'quote_details': 0, 'payments': 0, 'inventory_reservations': 0, 'inventory_movements': 475} · después {'tickets': 26, 'quotes': 0, 'quote_details': 0, 'payments': 0, 'inventory_reservations': 0, 'inventory_movements': 475})
+Ganadores  : {'fastest': 'hierarchical', 'fewest_steps': 'hierarchical'}
+
+--- Eventos del patrón (en orden) ---
+        ms  start
+   8956 ms  llm          customer_care_supervisor llamada al modelo desde customer_care_supervisor
+   8960 ms  tool_call    create_intake_ticket code=TCK-47B0D2927CCF, customer_id=16, title=…, failure_description=…, request_type=REPAIR
+   8966 ms  tool_result  create_intake_ticket propuesta, no guardada · 69
+   8970 ms  node         customer_care_supervisor customer_care_supervisor · route=service, outcome=pending, request_type=REPAIR
+   8976 ms  node         technical_team_supervisor technical_team_supervisor
+   8985 ms  node         knowledge_retrieval knowledge_retrieval
+  17927 ms  llm          technical_support_agent llamada al modelo desde technical_support_agent
+  17930 ms  node         technical_support_agent technical_support_agent · labor_task_type=diagnosis, diagnosis_type=HARDWARE
+  17934 ms  tool_call    update_ticket_diagnosis ticket_id=69, customer_id=16, diagnosis=…, diagnosis_type=HARDWARE
+  17938 ms  tool_result  update_ticket_diagnosis propuesta, no guardada · sin resultado
+  17940 ms  node         persist_diagnosis persist_diagnosis · ticket_status=IN_DIAGNOSIS
+  17945 ms  node         warehouse_agent warehouse_agent · outcome=inventory_confirmed
+  17951 ms  node         sales_agent sales_agent · quote_type=REPAIR
+  17955 ms  node         quote_suggestion_response quote_suggestion_response · route=service, outcome=awaiting_confirmation, awaiting_quote_confirmation=True
+  17959 ms  final         Con la información disponible todavía no es posible identificar la causa exacta. El ticket TCK-47B0D2927CCF ya está registrado para que el técnico revise el equ
+  17960 ms  metrics

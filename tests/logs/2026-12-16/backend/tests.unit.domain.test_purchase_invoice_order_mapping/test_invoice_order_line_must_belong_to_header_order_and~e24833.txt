@@ -1,0 +1,15 @@
+==============================================================================
+Prueba     : test_invoice_order_line_must_belong_to_header_order_and_match_part
+Archivo    : tests.unit.domain.test_purchase_invoice_order_mapping
+Suite      : backend (pytest)
+Resultado  : APROBADA
+Duración   : 0.001 s
+==============================================================================
+
+--- Salida estándar capturada ---
+--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+--- Salida de error capturada ---
+--------------------------------- Captured Err ---------------------------------

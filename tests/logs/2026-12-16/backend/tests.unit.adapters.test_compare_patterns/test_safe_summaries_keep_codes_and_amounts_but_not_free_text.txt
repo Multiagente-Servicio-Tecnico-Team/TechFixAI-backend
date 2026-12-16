@@ -1,0 +1,15 @@
+==============================================================================
+Prueba     : test_safe_summaries_keep_codes_and_amounts_but_not_free_text
+Archivo    : tests.unit.adapters.test_compare_patterns
+Suite      : backend (pytest)
+Resultado  : APROBADA
+Duración   : 0.001 s
+==============================================================================
+
+--- Salida estándar capturada ---
+--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+--- Salida de error capturada ---
+--------------------------------- Captured Err ---------------------------------

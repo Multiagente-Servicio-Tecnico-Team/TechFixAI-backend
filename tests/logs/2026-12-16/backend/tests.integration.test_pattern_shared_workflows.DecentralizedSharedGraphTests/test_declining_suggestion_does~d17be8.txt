@@ -1,0 +1,15 @@
+==============================================================================
+Prueba     : test_declining_suggestion_does_not_persist_data
+Archivo    : tests.integration.test_pattern_shared_workflows.DecentralizedSharedGraphTests
+Suite      : backend (pytest)
+Resultado  : APROBADA
+Duración   : 0.049 s
+==============================================================================
+
+--- Salida estándar capturada ---
+--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+--- Salida de error capturada ---
+--------------------------------- Captured Err ---------------------------------

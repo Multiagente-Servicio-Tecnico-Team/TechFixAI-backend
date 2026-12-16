@@ -1,0 +1,15 @@
+==============================================================================
+Prueba     : test_cancel_requires_a_bounded_reason
+Archivo    : tests.unit.domain.test_purchase_orders
+Suite      : backend (pytest)
+Resultado  : APROBADA
+Duración   : 0.001 s
+==============================================================================
+
+--- Salida estándar capturada ---
+--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+--- Salida de error capturada ---
+--------------------------------- Captured Err ---------------------------------

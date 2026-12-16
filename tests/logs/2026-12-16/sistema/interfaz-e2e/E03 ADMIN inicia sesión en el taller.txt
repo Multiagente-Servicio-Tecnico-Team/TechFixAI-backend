@@ -1,0 +1,15 @@
+==============================================================================
+Prueba     : E03 — ADMIN inicia sesión en el taller
+Grupo      : interfaz-e2e
+Área       : Taller
+Técnica    : —
+Fecha      : 2026-12-16
+Resultado  : APROBADA
+Duración   : 2.713 s
+==============================================================================
+
+Esperado   : Banco de hoy
+Obtenido   : Banco de hoy
+
+--- Líneas de la consola de la ejecución ---
+OK    E03 ADMIN inicia sesión en el taller

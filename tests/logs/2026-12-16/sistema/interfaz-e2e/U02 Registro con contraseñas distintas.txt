@@ -1,0 +1,15 @@
+==============================================================================
+Prueba     : U02 — Registro con contraseñas distintas
+Grupo      : interfaz-e2e
+Área       : Interfaz
+Técnica    : —
+Fecha      : 2026-12-16
+Resultado  : APROBADA
+Duración   : 0.718 s
+==============================================================================
+
+Esperado   : «Las contraseñas no coinciden»
+Obtenido   : «Las contraseñas no coinciden»
+
+--- Líneas de la consola de la ejecución ---
+OK    U02 Registro con contraseñas distintas

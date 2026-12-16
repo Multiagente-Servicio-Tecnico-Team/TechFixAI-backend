@@ -1,0 +1,15 @@
+==============================================================================
+Prueba     : test_settings_reject_unknown_labor_task_type
+Archivo    : tests.integration.test_pattern_shared_workflows.DecentralizedSharedGraphTests
+Suite      : backend (pytest)
+Resultado  : APROBADA
+Duración   : 0.001 s
+==============================================================================
+
+--- Salida estándar capturada ---
+--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+--- Salida de error capturada ---
+--------------------------------- Captured Err ---------------------------------

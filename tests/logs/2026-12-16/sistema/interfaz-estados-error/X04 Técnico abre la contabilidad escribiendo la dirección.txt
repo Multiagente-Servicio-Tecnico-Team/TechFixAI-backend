@@ -1,0 +1,15 @@
+==============================================================================
+Prueba     : X04 — Técnico abre la contabilidad escribiendo la dirección
+Grupo      : interfaz-estados-error
+Área       : Roles
+Técnica    : —
+Fecha      : 2026-12-16
+Resultado  : APROBADA
+Duración   : (no medida)
+==============================================================================
+
+Esperado   : Vuelve a Repuestos con un único aviso
+Obtenido   : ruta /taller/inventario · único aviso: Solo administradores pueden acceder a Contabilidad.
+
+--- Líneas de la consola de la ejecución ---
+OK    X04 Técnico abre la contabilidad escribiendo la dirección -> ruta /taller/inventario · único aviso: Solo administradores pueden acceder a Contabilidad.

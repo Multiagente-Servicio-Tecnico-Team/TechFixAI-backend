@@ -1,0 +1,15 @@
+==============================================================================
+Prueba     : C11 — Cancelar compra sin recepciones
+Grupo      : caja-negra-api
+Área       : Compras
+Técnica    : TE
+Fecha      : 2026-12-16
+Resultado  : APROBADA
+Duración   : (no medida)
+==============================================================================
+
+Esperado   : 200 CANCELLED
+Obtenido   : 200 CANCELLED
+
+--- Líneas de la consola de la ejecución ---
+OK    C11   Cancelar compra sin recepciones -> 200 CANCELLED

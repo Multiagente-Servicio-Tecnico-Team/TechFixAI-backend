@@ -1,0 +1,15 @@
+==============================================================================
+Prueba     : test_audio_disabled_is_recoverable_and_does_not_run_provider_or_pattern
+Archivo    : tests.integration.test_audio_chat_api
+Suite      : backend (pytest)
+Resultado  : APROBADA
+Duración   : 0.088 s
+==============================================================================
+
+--- Salida estándar capturada ---
+--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+--- Salida de error capturada ---
+--------------------------------- Captured Err ---------------------------------

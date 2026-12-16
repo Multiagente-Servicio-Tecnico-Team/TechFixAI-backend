@@ -1,0 +1,15 @@
+==============================================================================
+Prueba     : P07 — Consultar id inexistente
+Grupo      : caja-negra-api
+Área       : Proveedores
+Técnica    : PE inválida
+Fecha      : 2026-12-16
+Resultado  : APROBADA
+Duración   : (no medida)
+==============================================================================
+
+Esperado   : 404
+Obtenido   : 404
+
+--- Líneas de la consola de la ejecución ---
+OK    P07   Consultar id inexistente -> 404

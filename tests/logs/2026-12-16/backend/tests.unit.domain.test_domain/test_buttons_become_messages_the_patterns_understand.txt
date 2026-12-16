@@ -1,0 +1,15 @@
+==============================================================================
+Prueba     : test_buttons_become_messages_the_patterns_understand
+Archivo    : tests.unit.domain.test_domain
+Suite      : backend (pytest)
+Resultado  : APROBADA
+Duración   : 0.001 s
+==============================================================================
+
+--- Salida estándar capturada ---
+--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+--- Salida de error capturada ---
+--------------------------------- Captured Err ---------------------------------

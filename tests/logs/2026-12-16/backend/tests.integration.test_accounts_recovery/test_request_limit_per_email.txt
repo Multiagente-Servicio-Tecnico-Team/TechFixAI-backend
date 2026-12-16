@@ -1,0 +1,15 @@
+==============================================================================
+Prueba     : test_request_limit_per_email
+Archivo    : tests.integration.test_accounts_recovery
+Suite      : backend (pytest)
+Resultado  : APROBADA
+Duración   : 0.069 s
+==============================================================================
+
+--- Salida estándar capturada ---
+--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+--- Salida de error capturada ---
+--------------------------------- Captured Err ---------------------------------

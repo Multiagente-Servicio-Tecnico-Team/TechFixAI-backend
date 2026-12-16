@@ -1,0 +1,15 @@
+==============================================================================
+Prueba     : test_decentralized_direct_sale_reply_keeps_quote_id_and_has_no_ticket
+Archivo    : tests.contract.test_chat_quote_reference
+Suite      : backend (pytest)
+Resultado  : APROBADA
+Duración   : 0.001 s
+==============================================================================
+
+--- Salida estándar capturada ---
+--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+--- Salida de error capturada ---
+--------------------------------- Captured Err ---------------------------------

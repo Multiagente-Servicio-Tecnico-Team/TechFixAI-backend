@@ -1,0 +1,15 @@
+==============================================================================
+Prueba     : test_software_support_persists_software_diagnosis_on_intake_ticket
+Archivo    : tests.integration.test_pattern_shared_workflows.DecentralizedSharedGraphTests
+Suite      : backend (pytest)
+Resultado  : APROBADA
+Duración   : 0.043 s
+==============================================================================
+
+--- Salida estándar capturada ---
+--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+--- Salida de error capturada ---
+--------------------------------- Captured Err ---------------------------------

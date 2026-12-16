@@ -1,0 +1,15 @@
+==============================================================================
+Prueba     : R03 — Inventario con cuenta TECHNICIAN
+Grupo      : caja-negra-api
+Área       : Roles
+Técnica    : PE válida
+Fecha      : 2026-12-16
+Resultado  : APROBADA
+Duración   : (no medida)
+==============================================================================
+
+Esperado   : 200
+Obtenido   : 200
+
+--- Líneas de la consola de la ejecución ---
+OK    R03   Inventario con cuenta TECHNICIAN -> 200

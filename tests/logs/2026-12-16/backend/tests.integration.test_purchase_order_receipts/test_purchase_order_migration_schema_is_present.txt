@@ -1,0 +1,21 @@
+==============================================================================
+Prueba     : test_purchase_order_migration_schema_is_present
+Archivo    : tests.integration.test_purchase_order_receipts
+Suite      : backend (pytest)
+Resultado  : OMITIDA
+Duración   : 0.001 s
+==============================================================================
+
+--- Motivo ---
+Define PURCHASE_ORDER_TEST_DATABASE_URL para las pruebas de órdenes.
+
+--- Detalle ---
+<repo-backend>\tests\integration\test_purchase_order_receipts.py:137: Define PURCHASE_ORDER_TEST_DATABASE_URL para las pruebas de órdenes.
+
+--- Salida estándar capturada ---
+--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+--- Salida de error capturada ---
+--------------------------------- Captured Err ---------------------------------

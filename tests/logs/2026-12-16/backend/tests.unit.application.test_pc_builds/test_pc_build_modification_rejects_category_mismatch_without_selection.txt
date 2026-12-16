@@ -1,0 +1,15 @@
+==============================================================================
+Prueba     : test_pc_build_modification_rejects_category_mismatch_without_selection
+Archivo    : tests.unit.application.test_pc_builds
+Suite      : backend (pytest)
+Resultado  : APROBADA
+Duración   : 0.001 s
+==============================================================================
+
+--- Salida estándar capturada ---
+--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+--- Salida de error capturada ---
+--------------------------------- Captured Err ---------------------------------

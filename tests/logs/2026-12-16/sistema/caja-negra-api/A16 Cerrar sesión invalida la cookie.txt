@@ -1,0 +1,15 @@
+==============================================================================
+Prueba     : A16 — Cerrar sesión invalida la cookie
+Grupo      : caja-negra-api
+Área       : Cuentas
+Técnica    : TE
+Fecha      : 2026-12-16
+Resultado  : APROBADA
+Duración   : (no medida)
+==============================================================================
+
+Esperado   : 200 → 401
+Obtenido   : 200 → 401
+
+--- Líneas de la consola de la ejecución ---
+OK    A16   Cerrar sesión invalida la cookie -> 200 → 401

@@ -1,0 +1,15 @@
+==============================================================================
+Prueba     : C07 — Recibir lo restante (2 de 2)
+Grupo      : caja-negra-api
+Área       : Compras
+Técnica    : TE
+Fecha      : 2026-12-16
+Resultado  : APROBADA
+Duración   : (no medida)
+==============================================================================
+
+Esperado   : RECEIVED y stock 11
+Obtenido   : 201, RECEIVED, stock=11
+
+--- Líneas de la consola de la ejecución ---
+OK    C07   Recibir lo restante (2 de 2) -> 201, RECEIVED, stock=11

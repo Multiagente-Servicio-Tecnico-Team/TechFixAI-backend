@@ -1,0 +1,15 @@
+==============================================================================
+Prueba     : test_manual_profile_has_no_access_account_and_email_is_optional
+Archivo    : tests.unit.domain.test_customer_profiles
+Suite      : backend (pytest)
+Resultado  : APROBADA
+Duración   : 0.001 s
+==============================================================================
+
+--- Salida estándar capturada ---
+--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+--- Salida de error capturada ---
+--------------------------------- Captured Err ---------------------------------

@@ -1,0 +1,15 @@
+==============================================================================
+Prueba     : I12 — Repetir el mismo ajuste (misma clave) no duplica el movimiento
+Grupo      : caja-negra-api
+Área       : Inventario
+Técnica    : TE
+Fecha      : 2026-12-16
+Resultado  : APROBADA
+Duración   : (no medida)
+==============================================================================
+
+Esperado   : 1 movimiento de ajuste
+Obtenido   : 200 movimientos=1
+
+--- Líneas de la consola de la ejecución ---
+OK    I12   Repetir el mismo ajuste (misma clave) no duplica el movimiento -> 200 movimientos=1

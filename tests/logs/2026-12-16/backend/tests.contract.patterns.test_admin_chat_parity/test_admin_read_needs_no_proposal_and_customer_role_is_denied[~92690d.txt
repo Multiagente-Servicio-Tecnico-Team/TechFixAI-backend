@@ -1,0 +1,15 @@
+==============================================================================
+Prueba     : test_admin_read_needs_no_proposal_and_customer_role_is_denied[hierarchical]
+Archivo    : tests.contract.patterns.test_admin_chat_parity
+Suite      : backend (pytest)
+Resultado  : APROBADA
+Duración   : 0.001 s
+==============================================================================
+
+--- Salida estándar capturada ---
+--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+--- Salida de error capturada ---
+--------------------------------- Captured Err ---------------------------------

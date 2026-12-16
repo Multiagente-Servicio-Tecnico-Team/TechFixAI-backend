@@ -1,0 +1,15 @@
+==============================================================================
+Prueba     : test_cancel_stops_the_runs_and_discards_every_sandbox
+Archivo    : tests.unit.adapters.test_compare_patterns
+Suite      : backend (pytest)
+Resultado  : APROBADA
+Duración   : 2.003 s
+==============================================================================
+
+--- Salida estándar capturada ---
+--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+--- Salida de error capturada ---
+--------------------------------- Captured Err ---------------------------------

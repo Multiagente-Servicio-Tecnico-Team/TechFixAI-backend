@@ -1,0 +1,15 @@
+==============================================================================
+Prueba     : test_issue_transitions_only_a_draft_to_issued
+Archivo    : tests.unit.domain.test_purchase_orders
+Suite      : backend (pytest)
+Resultado  : APROBADA
+Duración   : 0.001 s
+==============================================================================
+
+--- Salida estándar capturada ---
+--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+--- Salida de error capturada ---
+--------------------------------- Captured Err ---------------------------------

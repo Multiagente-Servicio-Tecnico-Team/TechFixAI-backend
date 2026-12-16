@@ -1,0 +1,15 @@
+==============================================================================
+Prueba     : test_logout_clears_session
+Archivo    : tests.integration.test_accounts_api
+Suite      : backend (pytest)
+Resultado  : APROBADA
+Duración   : 0.043 s
+==============================================================================
+
+--- Salida estándar capturada ---
+--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+--- Salida de error capturada ---
+--------------------------------- Captured Err ---------------------------------

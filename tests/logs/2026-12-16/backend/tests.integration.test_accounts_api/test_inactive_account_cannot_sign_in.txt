@@ -1,0 +1,15 @@
+==============================================================================
+Prueba     : test_inactive_account_cannot_sign_in
+Archivo    : tests.integration.test_accounts_api
+Suite      : backend (pytest)
+Resultado  : APROBADA
+Duración   : 0.022 s
+==============================================================================
+
+--- Salida estándar capturada ---
+--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+--- Salida de error capturada ---
+--------------------------------- Captured Err ---------------------------------

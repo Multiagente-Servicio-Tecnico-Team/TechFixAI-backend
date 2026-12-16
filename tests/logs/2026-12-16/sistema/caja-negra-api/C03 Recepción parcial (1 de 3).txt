@@ -1,0 +1,15 @@
+==============================================================================
+Prueba     : C03 — Recepción parcial (1 de 3)
+Grupo      : caja-negra-api
+Área       : Compras
+Técnica    : TE
+Fecha      : 2026-12-16
+Resultado  : APROBADA
+Duración   : (no medida)
+==============================================================================
+
+Esperado   : 201, stock 9, PARTIALLY_RECEIVED
+Obtenido   : 201, stock=9, PARTIALLY_RECEIVED
+
+--- Líneas de la consola de la ejecución ---
+OK    C03   Recepción parcial (1 de 3) -> 201, stock=9, PARTIALLY_RECEIVED

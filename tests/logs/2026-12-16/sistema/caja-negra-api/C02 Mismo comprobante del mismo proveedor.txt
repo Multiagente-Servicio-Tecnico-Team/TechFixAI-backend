@@ -1,0 +1,15 @@
+==============================================================================
+Prueba     : C02 — Mismo comprobante del mismo proveedor
+Grupo      : caja-negra-api
+Área       : Compras
+Técnica    : PE inválida
+Fecha      : 2026-12-16
+Resultado  : APROBADA
+Duración   : (no medida)
+==============================================================================
+
+Esperado   : 409
+Obtenido   : 409
+
+--- Líneas de la consola de la ejecución ---
+OK    C02   Mismo comprobante del mismo proveedor -> 409

@@ -1,0 +1,15 @@
+==============================================================================
+Prueba     : test_create_uses_session_actor_and_stable_hash
+Archivo    : tests.unit.application.test_accounting
+Suite      : backend (pytest)
+Resultado  : APROBADA
+Duración   : 0.001 s
+==============================================================================
+
+--- Salida estándar capturada ---
+--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+--- Salida de error capturada ---
+--------------------------------- Captured Err ---------------------------------

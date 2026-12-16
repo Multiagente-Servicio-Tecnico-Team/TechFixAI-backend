@@ -1,0 +1,15 @@
+==============================================================================
+Prueba     : X02 — Sexto intento después de 5 contraseñas incorrectas
+Grupo      : interfaz-estados-error
+Área       : Inicio de sesión
+Técnica    : —
+Fecha      : 2026-12-16
+Resultado  : APROBADA
+Duración   : (no medida)
+==============================================================================
+
+Esperado   : Mensaje de bloqueo temporal
+Obtenido   : Demasiados intentos. Espera un momento antes de volver a intentar.
+
+--- Líneas de la consola de la ejecución ---
+OK    X02 Sexto intento después de 5 contraseñas incorrectas -> Demasiados intentos. Espera un momento antes de volver a intentar.

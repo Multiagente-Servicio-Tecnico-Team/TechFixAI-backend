@@ -1,0 +1,15 @@
+==============================================================================
+Prueba     : test_field_limits_and_numeric_precision_are_enforced[draft2]
+Archivo    : tests.unit.domain.test_accounting
+Suite      : backend (pytest)
+Resultado  : APROBADA
+Duración   : 0.001 s
+==============================================================================
+
+--- Salida estándar capturada ---
+--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+--- Salida de error capturada ---
+--------------------------------- Captured Err ---------------------------------

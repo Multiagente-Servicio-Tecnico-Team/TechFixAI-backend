@@ -1,0 +1,15 @@
+==============================================================================
+Prueba     : test_admin_can_issue_and_cancel_orders_with_audit_actor
+Archivo    : tests.integration.test_purchase_orders_api
+Suite      : backend (pytest)
+Resultado  : APROBADA
+Duración   : 0.024 s
+==============================================================================
+
+--- Salida estándar capturada ---
+--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+--- Salida de error capturada ---
+--------------------------------- Captured Err ---------------------------------

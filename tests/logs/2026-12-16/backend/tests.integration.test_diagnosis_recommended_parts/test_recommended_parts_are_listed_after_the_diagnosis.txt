@@ -1,0 +1,15 @@
+==============================================================================
+Prueba     : test_recommended_parts_are_listed_after_the_diagnosis
+Archivo    : tests.integration.test_diagnosis_recommended_parts
+Suite      : backend (pytest)
+Resultado  : APROBADA
+Duración   : 0.001 s
+==============================================================================
+
+--- Salida estándar capturada ---
+--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+--- Salida de error capturada ---
+--------------------------------- Captured Err ---------------------------------

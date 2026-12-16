@@ -1,0 +1,15 @@
+==============================================================================
+Prueba     : R06 — Chat sin sesión
+Grupo      : caja-negra-api
+Área       : Roles
+Técnica    : PE inválida
+Fecha      : 2026-12-16
+Resultado  : APROBADA
+Duración   : (no medida)
+==============================================================================
+
+Esperado   : 401
+Obtenido   : 401
+
+--- Líneas de la consola de la ejecución ---
+OK    R06   Chat sin sesión -> 401

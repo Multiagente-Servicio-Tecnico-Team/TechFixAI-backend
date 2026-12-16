@@ -1,0 +1,15 @@
+==============================================================================
+Prueba     : A01 — Registro con datos válidos
+Grupo      : caja-negra-api
+Área       : Cuentas
+Técnica    : PE válida
+Fecha      : 2026-12-16
+Resultado  : APROBADA
+Duración   : (no medida)
+==============================================================================
+
+Esperado   : 201
+Obtenido   : 201
+
+--- Líneas de la consola de la ejecución ---
+﻿OK    A01   Registro con datos válidos -> 201

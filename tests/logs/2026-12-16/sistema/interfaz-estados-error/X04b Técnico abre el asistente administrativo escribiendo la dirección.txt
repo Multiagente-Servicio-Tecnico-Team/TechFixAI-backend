@@ -1,0 +1,15 @@
+==============================================================================
+Prueba     : X04b — Técnico abre el asistente administrativo escribiendo la dirección
+Grupo      : interfaz-estados-error
+Área       : Roles
+Técnica    : —
+Fecha      : 2026-12-16
+Resultado  : APROBADA
+Duración   : (no medida)
+==============================================================================
+
+Esperado   : Vuelve a Repuestos con un único aviso
+Obtenido   : ruta /taller/inventario · único aviso: Solo administradores pueden usar el asistente administrativo.
+
+--- Líneas de la consola de la ejecución ---
+OK    X04b Técnico abre el asistente administrativo escribiendo la dirección -> ruta /taller/inventario · único aviso: Solo administradores pueden usar el asistente administrativo.

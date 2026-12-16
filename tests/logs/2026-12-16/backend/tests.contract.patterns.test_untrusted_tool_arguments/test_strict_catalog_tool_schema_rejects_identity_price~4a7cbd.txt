@@ -1,0 +1,15 @@
+==============================================================================
+Prueba     : test_strict_catalog_tool_schema_rejects_identity_price_stock_and_status[forged_fields0]
+Archivo    : tests.contract.patterns.test_untrusted_tool_arguments
+Suite      : backend (pytest)
+Resultado  : APROBADA
+Duración   : 0.001 s
+==============================================================================
+
+--- Salida estándar capturada ---
+--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+--- Salida de error capturada ---
+--------------------------------- Captured Err ---------------------------------

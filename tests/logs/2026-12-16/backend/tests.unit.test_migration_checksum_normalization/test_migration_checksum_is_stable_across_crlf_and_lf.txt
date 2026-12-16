@@ -1,0 +1,15 @@
+==============================================================================
+Prueba     : test_migration_checksum_is_stable_across_crlf_and_lf
+Archivo    : tests.unit.test_migration_checksum_normalization
+Suite      : backend (pytest)
+Resultado  : APROBADA
+Duración   : 0.001 s
+==============================================================================
+
+--- Salida estándar capturada ---
+--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+--- Salida de error capturada ---
+--------------------------------- Captured Err ---------------------------------

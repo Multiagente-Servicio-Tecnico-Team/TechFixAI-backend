@@ -1,0 +1,15 @@
+==============================================================================
+Prueba     : test_admin_can_create_direct_quote_and_customer_id_is_required
+Archivo    : tests.contract.test_sales_quote_contract
+Suite      : backend (pytest)
+Resultado  : APROBADA
+Duración   : 0.037 s
+==============================================================================
+
+--- Salida estándar capturada ---
+--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+--- Salida de error capturada ---
+--------------------------------- Captured Err ---------------------------------

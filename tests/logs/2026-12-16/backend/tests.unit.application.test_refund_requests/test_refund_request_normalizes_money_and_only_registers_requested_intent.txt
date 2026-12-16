@@ -1,0 +1,15 @@
+==============================================================================
+Prueba     : test_refund_request_normalizes_money_and_only_registers_requested_intent
+Archivo    : tests.unit.application.test_refund_requests
+Suite      : backend (pytest)
+Resultado  : APROBADA
+Duración   : 0.001 s
+==============================================================================
+
+--- Salida estándar capturada ---
+--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+--- Salida de error capturada ---
+--------------------------------- Captured Err ---------------------------------

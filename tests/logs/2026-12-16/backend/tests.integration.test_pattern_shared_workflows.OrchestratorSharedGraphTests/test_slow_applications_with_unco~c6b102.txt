@@ -1,0 +1,15 @@
+==============================================================================
+Prueba     : test_slow_applications_with_unconfirmed_cause_checks_manual_ssd_candidate
+Archivo    : tests.integration.test_pattern_shared_workflows.OrchestratorSharedGraphTests
+Suite      : backend (pytest)
+Resultado  : APROBADA
+Duración   : 0.058 s
+==============================================================================
+
+--- Salida estándar capturada ---
+--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+--- Salida de error capturada ---
+--------------------------------- Captured Err ---------------------------------

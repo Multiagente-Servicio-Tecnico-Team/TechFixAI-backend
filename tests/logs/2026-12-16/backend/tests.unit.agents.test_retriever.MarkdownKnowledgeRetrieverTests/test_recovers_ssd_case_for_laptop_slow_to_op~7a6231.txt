@@ -1,0 +1,15 @@
+==============================================================================
+Prueba     : test_recovers_ssd_case_for_laptop_slow_to_open_applications
+Archivo    : tests.unit.agents.test_retriever.MarkdownKnowledgeRetrieverTests
+Suite      : backend (pytest)
+Resultado  : APROBADA
+Duración   : 0.005 s
+==============================================================================
+
+--- Salida estándar capturada ---
+--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+--- Salida de error capturada ---
+--------------------------------- Captured Err ---------------------------------

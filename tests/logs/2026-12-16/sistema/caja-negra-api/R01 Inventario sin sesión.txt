@@ -1,0 +1,15 @@
+==============================================================================
+Prueba     : R01 — Inventario sin sesión
+Grupo      : caja-negra-api
+Área       : Roles
+Técnica    : PE inválida
+Fecha      : 2026-12-16
+Resultado  : APROBADA
+Duración   : (no medida)
+==============================================================================
+
+Esperado   : 401
+Obtenido   : 401
+
+--- Líneas de la consola de la ejecución ---
+OK    R01   Inventario sin sesión -> 401

@@ -1,0 +1,15 @@
+==============================================================================
+Prueba     : test_contract_contains_accounting_routes_and_idempotency_header
+Archivo    : tests.contract.test_accounting_contract
+Suite      : backend (pytest)
+Resultado  : APROBADA
+Duración   : 0.031 s
+==============================================================================
+
+--- Salida estándar capturada ---
+--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+--- Salida de error capturada ---
+--------------------------------- Captured Err ---------------------------------

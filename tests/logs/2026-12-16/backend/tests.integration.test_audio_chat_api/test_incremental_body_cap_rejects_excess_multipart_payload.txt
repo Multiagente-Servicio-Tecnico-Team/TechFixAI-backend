@@ -1,0 +1,15 @@
+==============================================================================
+Prueba     : test_incremental_body_cap_rejects_excess_multipart_payload
+Archivo    : tests.integration.test_audio_chat_api
+Suite      : backend (pytest)
+Resultado  : APROBADA
+Duración   : 0.081 s
+==============================================================================
+
+--- Salida estándar capturada ---
+--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+--- Salida de error capturada ---
+--------------------------------- Captured Err ---------------------------------

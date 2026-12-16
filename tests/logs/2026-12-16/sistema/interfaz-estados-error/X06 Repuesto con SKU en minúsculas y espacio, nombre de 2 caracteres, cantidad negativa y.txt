@@ -1,0 +1,15 @@
+==============================================================================
+Prueba     : X06 — Repuesto con SKU en minúsculas y espacio, nombre de 2 caracteres, cantidad negativa y precio 0.00
+Grupo      : interfaz-estados-error
+Área       : Repuestos
+Técnica    : —
+Fecha      : 2026-12-16
+Resultado  : FALLÓ
+Duración   : (no medida)
+==============================================================================
+
+Esperado   : Un error por cada campo y sin guardar
+Obtenido   : No encontré el campo «Nombre y Descripción»
+
+--- Líneas de la consola de la ejecución ---
+FALLA X06 Repuesto con SKU en minúsculas y espacio, nombre de 2 caracteres, cantidad negativa y precio 0.00: No encontré el campo «Nombre y Descripción»

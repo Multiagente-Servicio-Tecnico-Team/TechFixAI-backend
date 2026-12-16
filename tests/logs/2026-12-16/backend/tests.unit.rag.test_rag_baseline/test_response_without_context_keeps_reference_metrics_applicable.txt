@@ -1,0 +1,15 @@
+==============================================================================
+Prueba     : test_response_without_context_keeps_reference_metrics_applicable
+Archivo    : tests.unit.rag.test_rag_baseline
+Suite      : backend (pytest)
+Resultado  : APROBADA
+Duración   : 0.000 s
+==============================================================================
+
+--- Salida estándar capturada ---
+--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+--- Salida de error capturada ---
+--------------------------------- Captured Err ---------------------------------

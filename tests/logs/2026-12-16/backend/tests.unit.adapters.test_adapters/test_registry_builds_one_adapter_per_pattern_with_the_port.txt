@@ -1,0 +1,15 @@
+==============================================================================
+Prueba     : test_registry_builds_one_adapter_per_pattern_with_the_port
+Archivo    : tests.unit.adapters.test_adapters
+Suite      : backend (pytest)
+Resultado  : APROBADA
+Duración   : 0.001 s
+==============================================================================
+
+--- Salida estándar capturada ---
+--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+--- Salida de error capturada ---
+--------------------------------- Captured Err ---------------------------------

@@ -1,0 +1,15 @@
+==============================================================================
+Prueba     : L03 — Validar un mes sin asientos (enero de 2026)
+Grupo      : caja-negra-ple
+Área       : PLE
+Técnica    : PE válida
+Fecha      : 2026-12-16
+Resultado  : APROBADA
+Duración   : (no medida)
+==============================================================================
+
+Esperado   : 200 con 0 asientos
+Obtenido   : 200, valid=False, asientos=0
+
+--- Líneas de la consola de la ejecución ---
+OK    L03   Validar un mes sin asientos (enero de 2026) -> 200, valid=False, asientos=0

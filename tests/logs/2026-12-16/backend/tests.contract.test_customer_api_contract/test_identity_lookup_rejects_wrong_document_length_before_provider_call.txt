@@ -1,0 +1,15 @@
+==============================================================================
+Prueba     : test_identity_lookup_rejects_wrong_document_length_before_provider_call
+Archivo    : tests.contract.test_customer_api_contract
+Suite      : backend (pytest)
+Resultado  : APROBADA
+Duración   : 0.014 s
+==============================================================================
+
+--- Salida estándar capturada ---
+--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+--- Salida de error capturada ---
+--------------------------------- Captured Err ---------------------------------

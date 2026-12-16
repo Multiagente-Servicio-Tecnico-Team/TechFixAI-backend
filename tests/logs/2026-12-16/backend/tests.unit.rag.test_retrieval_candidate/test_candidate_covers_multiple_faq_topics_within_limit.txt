@@ -1,0 +1,15 @@
+==============================================================================
+Prueba     : test_candidate_covers_multiple_faq_topics_within_limit
+Archivo    : tests.unit.rag.test_retrieval_candidate
+Suite      : backend (pytest)
+Resultado  : APROBADA
+Duración   : 0.006 s
+==============================================================================
+
+--- Salida estándar capturada ---
+--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+--- Salida de error capturada ---
+--------------------------------- Captured Err ---------------------------------

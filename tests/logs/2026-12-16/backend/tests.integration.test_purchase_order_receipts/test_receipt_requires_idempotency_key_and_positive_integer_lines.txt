@@ -1,0 +1,15 @@
+==============================================================================
+Prueba     : test_receipt_requires_idempotency_key_and_positive_integer_lines
+Archivo    : tests.integration.test_purchase_order_receipts
+Suite      : backend (pytest)
+Resultado  : APROBADA
+Duración   : 0.024 s
+==============================================================================
+
+--- Salida estándar capturada ---
+--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+--- Salida de error capturada ---
+--------------------------------- Captured Err ---------------------------------

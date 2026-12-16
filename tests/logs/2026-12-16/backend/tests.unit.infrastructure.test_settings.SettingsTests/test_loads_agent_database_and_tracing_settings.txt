@@ -1,0 +1,15 @@
+==============================================================================
+Prueba     : test_loads_agent_database_and_tracing_settings
+Archivo    : tests.unit.infrastructure.test_settings.SettingsTests
+Suite      : backend (pytest)
+Resultado  : APROBADA
+Duración   : 0.003 s
+==============================================================================
+
+--- Salida estándar capturada ---
+--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+--- Salida de error capturada ---
+--------------------------------- Captured Err ---------------------------------

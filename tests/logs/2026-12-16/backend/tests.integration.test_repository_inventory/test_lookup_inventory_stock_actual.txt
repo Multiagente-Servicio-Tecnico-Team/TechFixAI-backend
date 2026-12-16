@@ -1,0 +1,15 @@
+==============================================================================
+Prueba     : test_lookup_inventory_stock_actual
+Archivo    : tests.integration.test_repository_inventory
+Suite      : backend (pytest)
+Resultado  : APROBADA
+Duración   : 0.003 s
+==============================================================================
+
+--- Salida estándar capturada ---
+--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+--- Salida de error capturada ---
+--------------------------------- Captured Err ---------------------------------

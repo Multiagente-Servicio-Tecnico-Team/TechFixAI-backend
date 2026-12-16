@@ -1,0 +1,15 @@
+==============================================================================
+Prueba     : test_payment_code_lookup_is_scoped_to_authenticated_customer
+Archivo    : tests.unit.adapters.test_refund_repository
+Suite      : backend (pytest)
+Resultado  : APROBADA
+Duración   : 0.001 s
+==============================================================================
+
+--- Salida estándar capturada ---
+--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+--- Salida de error capturada ---
+--------------------------------- Captured Err ---------------------------------

@@ -1,0 +1,15 @@
+==============================================================================
+Prueba     : P09 — Proveedor desactivado aparece en el filtro de inactivos
+Grupo      : caja-negra-api
+Área       : Proveedores
+Técnica    : TE
+Fecha      : 2026-12-16
+Resultado  : APROBADA
+Duración   : (no medida)
+==============================================================================
+
+Esperado   : 1 resultado
+Obtenido   : 1
+
+--- Líneas de la consola de la ejecución ---
+OK    P09   Proveedor desactivado aparece en el filtro de inactivos -> 1

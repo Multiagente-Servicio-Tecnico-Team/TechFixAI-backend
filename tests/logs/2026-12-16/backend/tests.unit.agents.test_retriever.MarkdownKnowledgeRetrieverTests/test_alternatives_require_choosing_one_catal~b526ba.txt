@@ -1,0 +1,15 @@
+==============================================================================
+Prueba     : test_alternatives_require_choosing_one_catalog_identifier
+Archivo    : tests.unit.agents.test_retriever.MarkdownKnowledgeRetrieverTests
+Suite      : backend (pytest)
+Resultado  : APROBADA
+Duración   : 0.007 s
+==============================================================================
+
+--- Salida estándar capturada ---
+--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+--- Salida de error capturada ---
+--------------------------------- Captured Err ---------------------------------

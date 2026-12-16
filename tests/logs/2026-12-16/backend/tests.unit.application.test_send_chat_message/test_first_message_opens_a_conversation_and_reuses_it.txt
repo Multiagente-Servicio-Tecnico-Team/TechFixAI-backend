@@ -1,0 +1,15 @@
+==============================================================================
+Prueba     : test_first_message_opens_a_conversation_and_reuses_it
+Archivo    : tests.unit.application.test_send_chat_message
+Suite      : backend (pytest)
+Resultado  : APROBADA
+Duración   : 0.001 s
+==============================================================================
+
+--- Salida estándar capturada ---
+--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+--- Salida de error capturada ---
+--------------------------------- Captured Err ---------------------------------

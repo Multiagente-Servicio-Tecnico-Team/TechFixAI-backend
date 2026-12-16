@@ -1,0 +1,15 @@
+==============================================================================
+Prueba     : A13 — Sexto intento tras 5 fallidos queda bloqueado
+Grupo      : caja-negra-api
+Área       : Cuentas
+Técnica    : VL (5 intentos)
+Fecha      : 2026-12-16
+Resultado  : APROBADA
+Duración   : (no medida)
+==============================================================================
+
+Esperado   : 5×401 y luego 429
+Obtenido   : [401, 401, 401, 401, 401, 429]
+
+--- Líneas de la consola de la ejecución ---
+OK    A13   Sexto intento tras 5 fallidos queda bloqueado -> [401, 401, 401, 401, 401, 429]

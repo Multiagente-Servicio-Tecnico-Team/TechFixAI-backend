@@ -1,0 +1,15 @@
+==============================================================================
+Prueba     : test_sales_agent_requires_new_confirmation_after_live_quote_changes
+Archivo    : tests.unit.agents.test_hierarchical_sales
+Suite      : backend (pytest)
+Resultado  : APROBADA
+Duración   : 0.001 s
+==============================================================================
+
+--- Salida estándar capturada ---
+--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+--- Salida de error capturada ---
+--------------------------------- Captured Err ---------------------------------

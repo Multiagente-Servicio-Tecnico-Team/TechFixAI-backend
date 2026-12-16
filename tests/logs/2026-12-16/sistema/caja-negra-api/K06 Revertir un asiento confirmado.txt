@@ -1,0 +1,15 @@
+==============================================================================
+Prueba     : K06 — Revertir un asiento confirmado
+Grupo      : caja-negra-api
+Área       : Contabilidad
+Técnica    : TE
+Fecha      : 2026-12-16
+Resultado  : APROBADA
+Duración   : (no medida)
+==============================================================================
+
+Esperado   : 201
+Obtenido   : 201
+
+--- Líneas de la consola de la ejecución ---
+OK    K06   Revertir un asiento confirmado -> 201

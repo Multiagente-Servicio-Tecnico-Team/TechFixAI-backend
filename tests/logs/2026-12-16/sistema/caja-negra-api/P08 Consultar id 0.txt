@@ -1,0 +1,15 @@
+==============================================================================
+Prueba     : P08 — Consultar id 0
+Grupo      : caja-negra-api
+Área       : Proveedores
+Técnica    : VL (0)
+Fecha      : 2026-12-16
+Resultado  : APROBADA
+Duración   : (no medida)
+==============================================================================
+
+Esperado   : 422
+Obtenido   : 422
+
+--- Líneas de la consola de la ejecución ---
+OK    P08   Consultar id 0 -> 422

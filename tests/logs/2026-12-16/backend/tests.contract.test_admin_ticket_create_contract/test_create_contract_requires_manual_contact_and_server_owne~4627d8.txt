@@ -1,0 +1,15 @@
+==============================================================================
+Prueba     : test_create_contract_requires_manual_contact_and_server_owned_origin
+Archivo    : tests.contract.test_admin_ticket_create_contract
+Suite      : backend (pytest)
+Resultado  : APROBADA
+Duración   : 0.030 s
+==============================================================================
+
+--- Salida estándar capturada ---
+--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+--- Salida de error capturada ---
+--------------------------------- Captured Err ---------------------------------

@@ -1,0 +1,15 @@
+==============================================================================
+Prueba     : test_detail_missing_raises_safe_not_found
+Archivo    : tests.unit.application.test_accounting
+Suite      : backend (pytest)
+Resultado  : APROBADA
+Duración   : 0.001 s
+==============================================================================
+
+--- Salida estándar capturada ---
+--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+--- Salida de error capturada ---
+--------------------------------- Captured Err ---------------------------------

@@ -1,0 +1,15 @@
+==============================================================================
+Prueba     : test_catalog_service_delegates_lookup_and_candidate_search_to_repository
+Archivo    : tests.unit.application.test_capability_ports
+Suite      : backend (pytest)
+Resultado  : APROBADA
+Duración   : 0.001 s
+==============================================================================
+
+--- Salida estándar capturada ---
+--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+--- Salida de error capturada ---
+--------------------------------- Captured Err ---------------------------------

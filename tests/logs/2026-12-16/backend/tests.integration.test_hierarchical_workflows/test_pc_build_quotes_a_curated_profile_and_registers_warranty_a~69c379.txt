@@ -1,0 +1,15 @@
+==============================================================================
+Prueba     : test_pc_build_quotes_a_curated_profile_and_registers_warranty_after_logistics
+Archivo    : tests.integration.test_hierarchical_workflows
+Suite      : backend (pytest)
+Resultado  : APROBADA
+Duración   : 0.092 s
+==============================================================================
+
+--- Salida estándar capturada ---
+--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+--- Salida de error capturada ---
+--------------------------------- Captured Err ---------------------------------

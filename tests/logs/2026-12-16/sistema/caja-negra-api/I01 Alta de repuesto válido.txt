@@ -1,0 +1,15 @@
+==============================================================================
+Prueba     : I01 — Alta de repuesto válido
+Grupo      : caja-negra-api
+Área       : Inventario
+Técnica    : PE válida
+Fecha      : 2026-12-16
+Resultado  : APROBADA
+Duración   : (no medida)
+==============================================================================
+
+Esperado   : 201
+Obtenido   : 201
+
+--- Líneas de la consola de la ejecución ---
+OK    I01   Alta de repuesto válido -> 201

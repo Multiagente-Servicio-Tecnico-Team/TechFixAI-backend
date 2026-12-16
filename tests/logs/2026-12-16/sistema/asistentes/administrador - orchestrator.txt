@@ -1,0 +1,15 @@
+==============================================================================
+Prueba     : Asistente administrador con el patrón orchestrator
+Fecha      : 2026-12-16T00:37:53
+Resultado  : APROBADA
+Duración   : 16.199 s
+Estado HTTP: 200
+==============================================================================
+
+Pregunta   : ¿Qué repuestos tienen stock bajo?
+
+--- Respuesta (recortada a 600 caracteres) ---
+La consulta de inventario devolvió 1 resultado.
+
+--- Línea de la consola ---
+OK    administrador orchestrator   200  16199 ms  'La consulta de inventario devolvió 1 resultado.'

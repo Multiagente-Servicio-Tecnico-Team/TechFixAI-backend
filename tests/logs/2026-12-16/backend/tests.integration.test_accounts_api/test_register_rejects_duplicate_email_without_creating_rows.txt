@@ -1,0 +1,15 @@
+==============================================================================
+Prueba     : test_register_rejects_duplicate_email_without_creating_rows
+Archivo    : tests.integration.test_accounts_api
+Suite      : backend (pytest)
+Resultado  : APROBADA
+Duración   : 0.029 s
+==============================================================================
+
+--- Salida estándar capturada ---
+--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+--- Salida de error capturada ---
+--------------------------------- Captured Err ---------------------------------

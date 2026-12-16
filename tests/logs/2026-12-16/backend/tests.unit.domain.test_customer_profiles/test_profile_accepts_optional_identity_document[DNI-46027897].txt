@@ -1,0 +1,15 @@
+==============================================================================
+Prueba     : test_profile_accepts_optional_identity_document[DNI-46027897]
+Archivo    : tests.unit.domain.test_customer_profiles
+Suite      : backend (pytest)
+Resultado  : APROBADA
+Duración   : 0.001 s
+==============================================================================
+
+--- Salida estándar capturada ---
+--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+--- Salida de error capturada ---
+--------------------------------- Captured Err ---------------------------------

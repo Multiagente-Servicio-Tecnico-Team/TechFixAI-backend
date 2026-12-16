@@ -1,0 +1,15 @@
+==============================================================================
+Prueba     : test_acceptance_refuses_service_quote_and_invalid_identity
+Archivo    : tests.unit.application.test_sales_quote_reservations
+Suite      : backend (pytest)
+Resultado  : APROBADA
+Duración   : 0.001 s
+==============================================================================
+
+--- Salida estándar capturada ---
+--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+--- Salida de error capturada ---
+--------------------------------- Captured Err ---------------------------------

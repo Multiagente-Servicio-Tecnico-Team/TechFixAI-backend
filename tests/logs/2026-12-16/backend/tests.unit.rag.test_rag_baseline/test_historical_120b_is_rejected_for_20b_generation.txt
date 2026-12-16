@@ -1,0 +1,21 @@
+==============================================================================
+Prueba     : test_historical_120b_is_rejected_for_20b_generation
+Archivo    : tests.unit.rag.test_rag_baseline
+Suite      : backend (pytest)
+Resultado  : OMITIDA
+Duración   : 0.001 s
+==============================================================================
+
+--- Motivo ---
+could not import 'ragas': No module named 'ragas'
+
+--- Detalle ---
+<repo-backend>\tests\unit\rag\test_rag_baseline.py:80: could not import 'ragas': No module named 'ragas'
+
+--- Salida estándar capturada ---
+--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+--- Salida de error capturada ---
+--------------------------------- Captured Err ---------------------------------

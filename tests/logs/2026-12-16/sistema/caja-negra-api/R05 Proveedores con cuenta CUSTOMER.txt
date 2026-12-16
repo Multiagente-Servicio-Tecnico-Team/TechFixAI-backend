@@ -1,0 +1,15 @@
+==============================================================================
+Prueba     : R05 — Proveedores con cuenta CUSTOMER
+Grupo      : caja-negra-api
+Área       : Roles
+Técnica    : PE inválida
+Fecha      : 2026-12-16
+Resultado  : APROBADA
+Duración   : (no medida)
+==============================================================================
+
+Esperado   : 403
+Obtenido   : 403
+
+--- Líneas de la consola de la ejecución ---
+OK    R05   Proveedores con cuenta CUSTOMER -> 403

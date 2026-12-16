@@ -1,0 +1,64 @@
+LOGS DE EJECUCIÓN DE PRUEBAS — TechFix.AI
+Corrida del 16/12/2026 · backend develop (commit cf67bd1) · frontend develop (commit a84f3b4)
+Equipo: Windows 11 · Python 3.12 · Node 24 · PostgreSQL 16 local · Groq real
+
+==============================================================================
+CÓMO ESTÁ ORGANIZADA ESTA CARPETA
+==============================================================================
+RESUMEN.txt            Totales por suite y lista de las pruebas que no aprobaron.
+INDICE.txt             Todas las pruebas: suite, resultado, duración, archivo de log y nombre.
+backend/<archivo>/     Un .txt por prueba de pytest (suite aislada: unit, integration, contract).
+frontend/<archivo>/    Un .txt por prueba de vitest.
+sistema/<grupo>/       Un .txt por prueba ejecutada contra el sistema en marcha:
+                         caja-negra-api, caja-negra-ple, interfaz-e2e, interfaz-estados-error,
+                         asistentes y comparacion.
+consolas-completas/    La salida completa de cada ejecución, tal como salió en consola.
+
+Cada .txt de prueba tiene: nombre, archivo o grupo, resultado (APROBADA, FALLÓ, ERROR u OMITIDA),
+duración y, según el tipo, el motivo y detalle del fallo, la salida capturada, lo esperado frente a
+lo obtenido y las líneas de consola de esa prueba. Ningún log contiene claves ni contraseñas.
+
+==============================================================================
+RESULTADOS
+==============================================================================
+Backend   761 pruebas · 744 aprobadas · 4 fallaron · 13 omitidas (26 s)
+Frontend  313 pruebas · 273 aprobadas · 40 fallaron (en 11 archivos)
+Sistema   110 pruebas ·  98 aprobadas · 12 fallaron
+
+==============================================================================
+POR QUÉ FALLARON (ninguna falla viene de un error de la aplicación)
+==============================================================================
+Backend — 4 en tests/integration/test_pattern_api.py
+  Estas 4 pruebas no están aisladas: dependen del PostgreSQL real.
+  - Con PostgreSQL apagado fallan por conexión rechazada
+    (ver consolas-completas/backend-pytest-consola-sin-postgres.txt).
+  - Con PostgreSQL encendido fallan con «La sesión no corresponde a una cuenta CUSTOMER activa»:
+    la prueba crea la cuenta en su base SQLite, pero el chat busca el perfil del cliente en el
+    PostgreSQL real, donde esa cuenta no existe.
+  Se corrige en la prueba (inyectar el repositorio de perfiles), no en la aplicación.
+
+Frontend — 40 en 11 archivos
+  Las pantallas cambiaron en los PR #18 a #21 (validaciones, RENIEC/SUNAT, perfil, ventas) y las
+  pruebas siguen buscando las etiquetas anteriores. Causas más repetidas:
+  - «Correo electrónico» (8), «Nueva Contraseña» (3), «Nombre y Apellido» (2),
+    «Correo Electrónico Registrado» (2): etiquetas que ya no existen con ese texto.
+  - Botón «Buscar» (3) y «Registrar cliente sin cuenta» (2): cambiaron en clientes y ventas.
+  - clear() sobre elementos no editables (4) y un useContext nulo (2): pruebas que montan
+    componentes fuera del router.
+  En develop sin ningún cambio ya fallaban (47 el 10/12; el PR #23 corrigió algunas).
+
+Sistema — 12
+  A06 (caja negra API): registrar sin código de país ahora se acepta (201). Desde la migración 020
+      el prefijo se guarda aparte; la expectativa de la prueba quedó desactualizada.
+  L01 y L02 (PLE): la exportación ahora exige configurar el RUC de la empresa (PR #49, perfil de
+      empresa). La base local no lo tiene: falta esa precondición en la prueba.
+  E04, U04 y X06 (interfaz): el campo «Nombre y Descripción» del formulario de repuestos cambió de
+      nombre; el script no lo encuentra.
+  E05 (interfaz): en el nuevo formulario de proveedor el RUC va primero y al escribirlo se borra la
+      razón social; el script llena la razón social antes del RUC.
+  E06, E07 y E08 (interfaz): fallan en cadena porque dependen del repuesto y del proveedor de E04 y E05.
+
+Aprobaron en el sistema, entre otras: 67 de 68 casos de la API (cuentas, roles, inventario,
+proveedores, compras, contabilidad y tickets), los 6 asistentes (cliente y administrador en los tres
+patrones) y la comparación de arquitecturas en vivo (3 de 3, con la base sin cambios: 26 tickets y
+475 movimientos antes y después).

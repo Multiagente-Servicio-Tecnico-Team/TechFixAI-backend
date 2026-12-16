@@ -1,0 +1,15 @@
+==============================================================================
+Prueba     : test_unknown_topics_are_decided_by_the_model[\xbfEn qu\xe9 a\xf1o fue la declaraci\xf3n de independencia?]
+Archivo    : tests.unit.agents.test_domain_guard
+Suite      : backend (pytest)
+Resultado  : APROBADA
+Duración   : 0.001 s
+==============================================================================
+
+--- Salida estándar capturada ---
+--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+--- Salida de error capturada ---
+--------------------------------- Captured Err ---------------------------------

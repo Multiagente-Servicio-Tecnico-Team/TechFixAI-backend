@@ -1,0 +1,15 @@
+==============================================================================
+Prueba     : X07 — Ticket presencial sin cliente, teléfono, equipo ni falla
+Grupo      : interfaz-estados-error
+Área       : Tickets
+Técnica    : —
+Fecha      : 2026-12-16
+Resultado  : APROBADA
+Duración   : (no medida)
+==============================================================================
+
+Esperado   : Errores en los campos obligatorios
+Obtenido   : Indica el equipo (2 a 200 caracteres). | Describe la falla o solicitud (5 a 10000 caracteres).
+
+--- Líneas de la consola de la ejecución ---
+OK    X07 Ticket presencial sin cliente, teléfono, equipo ni falla -> Indica el equipo (2 a 200 caracteres). | Describe la falla o solicitud (5 a 10000 caracteres).

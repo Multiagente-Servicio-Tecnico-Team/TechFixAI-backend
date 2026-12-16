@@ -1,0 +1,15 @@
+==============================================================================
+Prueba     : L02 — Exportar noviembre de 2026
+Grupo      : caja-negra-ple
+Área       : PLE
+Técnica    : PE válida
+Fecha      : 2026-12-16
+Resultado  : FALLÓ
+Duración   : (no medida)
+==============================================================================
+
+Esperado   : 200, archivo .txt LE… con una línea por movimiento
+Obtenido   : 422, application/json, archivo=, líneas=0
+
+--- Líneas de la consola de la ejecución ---
+FALLA L02   Exportar noviembre de 2026 -> 422, application/json, archivo=, líneas=0

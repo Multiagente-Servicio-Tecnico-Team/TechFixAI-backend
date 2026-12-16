@@ -1,0 +1,15 @@
+==============================================================================
+Prueba     : test_no_sustituye_capacidad_o_interfaz[ssd 5000gb nvme]
+Archivo    : tests.integration.test_inventory_matching
+Suite      : backend (pytest)
+Resultado  : APROBADA
+Duración   : 0.028 s
+==============================================================================
+
+--- Salida estándar capturada ---
+--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+--- Salida de error capturada ---
+--------------------------------- Captured Err ---------------------------------

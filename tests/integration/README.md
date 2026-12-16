@@ -16,4 +16,4 @@ FastAPI TestClient/HTTPX, fixtures compartidas, repositorios de prueba y SQLite 
 
 ## Salidas
 
-Verificado el 2026-12-10: **277 aprobadas y 5 omitidas**. Los casos de cuentas, proveedor y patrones se ajustaron al contrato vigente de prefijo telefónico, esquema SQLite y `create_app`; corrida focalizada: 38 aprobadas.
+Verificado el 2026-12-16: **273 aprobadas, 5 omitidas y 4 fallidas** (282). Las 4 fallidas son de `test_pattern_api.py` y dependen de un PostgreSQL real; detalle en [`tests/README.md`](../README.md). Los casos de cuentas, proveedor y patrones se ajustaron al contrato vigente de prefijo telefónico, esquema SQLite y `create_app`; corrida focalizada: 38 aprobadas.

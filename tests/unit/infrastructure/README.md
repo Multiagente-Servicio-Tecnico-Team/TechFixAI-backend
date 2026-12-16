@@ -16,4 +16,4 @@ Inspección/configuración local; no aplica migraciones a una BD real ni requier
 
 ## Salidas
 
-Incluidas en el resultado unitario del 2026-12-10: **332 aprobadas y 8 omitidas** en toda `tests/unit`. No se registró una corrida aislada de esta subcarpeta.
+Corrida del 2026-12-16 (suite completa, conteo de esta subcarpeta): **21 aprobadas**.

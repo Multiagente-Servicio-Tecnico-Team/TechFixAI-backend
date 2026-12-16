@@ -16,4 +16,4 @@ Pytest, modelos/esquemas Pydantic y fixtures; no requiere servicios externos.
 
 ## Salidas
 
-Verificado el 2026-12-10: **125 aprobadas**. El directorio `patterns` agrupa contratos específicos de los patrones de chat.
+Verificado el 2026-12-16: **125 aprobadas**. El directorio `patterns` agrupa contratos específicos de los patrones de chat.

@@ -1,0 +1,27 @@
+Archivo de pruebas : tests/unit/architecture/test_pattern_inventory.py
+Tipo               : unitarias
+Comando            : python -m pytest tests/unit/architecture/test_pattern_inventory.py -v -rA --durations=0
+Código de salida   : 0 (todas aprobadas)
+Fecha de corrida   : 2026-12-16
+==============================================================================
+
+============================= test session starts =============================
+platform win32 -- Python 3.12.14, pytest-8.4.2, pluggy-1.6.0 -- <repo-backend>\.venv\Scripts\python.exe
+rootdir: <repo-backend>
+configfile: pytest.ini
+plugins: anyio-4.15.1, langsmith-0.14.1, platformdirs-4.14.3
+collecting ... collected 2 items
+
+tests/unit/architecture/test_pattern_inventory.py::test_all_three_distinct_pattern_graphs_remain_registered PASSED [ 50%]
+tests/unit/architecture/test_pattern_inventory.py::test_pattern_knowledge_entrypoints_reach_shared_retriever_and_manifest PASSED [100%]
+
+=================================== PASSES ====================================
+============================== slowest durations ==============================
+0.62s call     tests/unit/architecture/test_pattern_inventory.py::test_all_three_distinct_pattern_graphs_remain_registered
+0.03s call     tests/unit/architecture/test_pattern_inventory.py::test_pattern_knowledge_entrypoints_reach_shared_retriever_and_manifest
+
+(4 durations < 0.005s hidden.  Use -vv to show these durations.)
+=========================== short test summary info ===========================
+PASSED tests/unit/architecture/test_pattern_inventory.py::test_all_three_distinct_pattern_graphs_remain_registered
+PASSED tests/unit/architecture/test_pattern_inventory.py::test_pattern_knowledge_entrypoints_reach_shared_retriever_and_manifest
+============================== 2 passed in 1.29s ==============================

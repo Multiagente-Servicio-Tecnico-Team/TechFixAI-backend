@@ -1,0 +1,58 @@
+Archivo de pruebas : tests/unit/adapters/test_adapters.py
+Tipo               : unitarias
+Comando            : python -m pytest tests/unit/adapters/test_adapters.py -v -rA --durations=0
+Código de salida   : 0 (todas aprobadas)
+Fecha de corrida   : 2026-12-16
+==============================================================================
+
+============================= test session starts =============================
+platform win32 -- Python 3.12.14, pytest-8.4.2, pluggy-1.6.0 -- <repo-backend>\.venv\Scripts\python.exe
+rootdir: <repo-backend>
+configfile: pytest.ini
+plugins: anyio-4.15.1, langsmith-0.14.1, platformdirs-4.14.3
+collecting ... collected 11 items
+
+tests/unit/adapters/test_adapters.py::test_registry_builds_one_adapter_per_pattern_with_the_port PASSED [  9%]
+tests/unit/adapters/test_adapters.py::test_base_sends_conversation_as_thread_and_customer_in_state PASSED [ 18%]
+tests/unit/adapters/test_adapters.py::test_hierarchical_maps_proposed_quote_and_saved_ticket PASSED [ 27%]
+tests/unit/adapters/test_adapters.py::test_orchestrator_shares_the_hierarchical_reply_contract[result0] PASSED [ 36%]
+tests/unit/adapters/test_adapters.py::test_orchestrator_shares_the_hierarchical_reply_contract[result1] PASSED [ 45%]
+tests/unit/adapters/test_adapters.py::test_decentralized_sends_shared_initial_state_and_reply_contract PASSED [ 54%]
+tests/unit/adapters/test_adapters.py::test_technical_errors_become_application_errors_without_their_text[error0-StorageUnavailable-El asistente no pudo completar la operaci\xf3n.] PASSED [ 63%]
+tests/unit/adapters/test_adapters.py::test_technical_errors_become_application_errors_without_their_text[error1-PatternFailure-El patr\xf3n no pudo completar el mensaje.] PASSED [ 72%]
+tests/unit/adapters/test_adapters.py::test_technical_errors_become_application_errors_without_their_text[error2-PatternFailure-El patr\xf3n no pudo completar el mensaje.] PASSED [ 81%]
+tests/unit/adapters/test_adapters.py::test_pattern_without_reply_is_a_pattern_failure PASSED [ 90%]
+tests/unit/adapters/test_adapters.py::test_ticket_reader_maps_rows_and_translates_database_errors PASSED [100%]
+
+=================================== PASSES ====================================
+_ test_technical_errors_become_application_errors_without_their_text[error0-StorageUnavailable-El asistente no pudo completar la operaci\xf3n.] _
+------------------------------ Captured log call ------------------------------
+ERROR    app.adapters.patterns.base:base.py:131 Pattern database or storage operation failed: OperationalError; SQLSTATE=unavailable
+_ test_technical_errors_become_application_errors_without_their_text[error1-PatternFailure-El patr\xf3n no pudo completar el mensaje.] _
+------------------------------ Captured log call ------------------------------
+ERROR    app.adapters.patterns.base:base.py:141 Pattern processing failed: ValueError
+_ test_technical_errors_become_application_errors_without_their_text[error2-PatternFailure-El patr\xf3n no pudo completar el mensaje.] _
+------------------------------ Captured log call ------------------------------
+ERROR    app.adapters.patterns.base:base.py:141 Pattern processing failed: RuntimeError
+_______________ test_pattern_without_reply_is_a_pattern_failure _______________
+------------------------------ Captured log call ------------------------------
+ERROR    app.adapters.patterns.base:base.py:141 Pattern processing failed: ValueError
+_________ test_ticket_reader_maps_rows_and_translates_database_errors _________
+------------------------------ Captured log call ------------------------------
+ERROR    app.adapters.persistence.tickets:tickets.py:35 Customer ticket listing failed: OperationalError
+============================== slowest durations ==============================
+
+(33 durations < 0.005s hidden.  Use -vv to show these durations.)
+=========================== short test summary info ===========================
+PASSED tests/unit/adapters/test_adapters.py::test_registry_builds_one_adapter_per_pattern_with_the_port
+PASSED tests/unit/adapters/test_adapters.py::test_base_sends_conversation_as_thread_and_customer_in_state
+PASSED tests/unit/adapters/test_adapters.py::test_hierarchical_maps_proposed_quote_and_saved_ticket
+PASSED tests/unit/adapters/test_adapters.py::test_orchestrator_shares_the_hierarchical_reply_contract[result0]
+PASSED tests/unit/adapters/test_adapters.py::test_orchestrator_shares_the_hierarchical_reply_contract[result1]
+PASSED tests/unit/adapters/test_adapters.py::test_decentralized_sends_shared_initial_state_and_reply_contract
+PASSED tests/unit/adapters/test_adapters.py::test_technical_errors_become_application_errors_without_their_text[error0-StorageUnavailable-El asistente no pudo completar la operaci\xf3n.]
+PASSED tests/unit/adapters/test_adapters.py::test_technical_errors_become_application_errors_without_their_text[error1-PatternFailure-El patr\xf3n no pudo completar el mensaje.]
+PASSED tests/unit/adapters/test_adapters.py::test_technical_errors_become_application_errors_without_their_text[error2-PatternFailure-El patr\xf3n no pudo completar el mensaje.]
+PASSED tests/unit/adapters/test_adapters.py::test_pattern_without_reply_is_a_pattern_failure
+PASSED tests/unit/adapters/test_adapters.py::test_ticket_reader_maps_rows_and_translates_database_errors
+============================= 11 passed in 0.69s ==============================

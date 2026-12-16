@@ -1,0 +1,121 @@
+Archivo de pruebas : tests/integration/test_accounts_api.py
+Tipo               : integracion
+Comando            : python -m pytest tests/integration/test_accounts_api.py -v -rA --durations=0
+Código de salida   : 0 (todas aprobadas)
+Fecha de corrida   : 2026-12-16
+==============================================================================
+
+============================= test session starts =============================
+platform win32 -- Python 3.12.14, pytest-8.4.2, pluggy-1.6.0 -- <repo-backend>\.venv\Scripts\python.exe
+rootdir: <repo-backend>
+configfile: pytest.ini
+plugins: anyio-4.15.1, langsmith-0.14.1, platformdirs-4.14.3
+collecting ... collected 25 items
+
+tests/integration/test_accounts_api.py::test_register_creates_customer_with_bcrypt_hash PASSED [  4%]
+tests/integration/test_accounts_api.py::test_register_opens_session_with_secure_cookie PASSED [  8%]
+tests/integration/test_accounts_api.py::test_failed_register_does_not_open_session PASSED [ 12%]
+tests/integration/test_accounts_api.py::test_register_accepts_separate_last_name PASSED [ 16%]
+tests/integration/test_accounts_api.py::test_register_ignores_role_sent_by_client PASSED [ 20%]
+tests/integration/test_accounts_api.py::test_register_rejects_duplicate_email_without_creating_rows PASSED [ 24%]
+tests/integration/test_accounts_api.py::test_register_validates_data_without_echoing_password[patch0-email] PASSED [ 28%]
+tests/integration/test_accounts_api.py::test_register_validates_data_without_echoing_password[patch1-telefono] PASSED [ 32%]
+tests/integration/test_accounts_api.py::test_register_validates_data_without_echoing_password[patch2-password] PASSED [ 36%]
+tests/integration/test_accounts_api.py::test_register_validates_data_without_echoing_password[patch3-password] PASSED [ 40%]
+tests/integration/test_accounts_api.py::test_register_validates_data_without_echoing_password[patch4-password] PASSED [ 44%]
+tests/integration/test_accounts_api.py::test_register_validates_data_without_echoing_password[patch5-password] PASSED [ 48%]
+tests/integration/test_accounts_api.py::test_register_validates_data_without_echoing_password[patch6-nombre] PASSED [ 52%]
+tests/integration/test_accounts_api.py::test_register_without_required_fields PASSED [ 56%]
+tests/integration/test_accounts_api.py::test_login_success_opens_session_with_secure_cookie PASSED [ 60%]
+tests/integration/test_accounts_api.py::test_failed_login_uses_same_message PASSED [ 64%]
+tests/integration/test_accounts_api.py::test_inactive_account_cannot_sign_in PASSED [ 68%]
+tests/integration/test_accounts_api.py::test_login_returns_staff_role PASSED [ 72%]
+tests/integration/test_accounts_api.py::test_password_over_72_bytes_does_not_break_login PASSED [ 76%]
+tests/integration/test_accounts_api.py::test_locks_after_five_failed_attempts PASSED [ 80%]
+tests/integration/test_accounts_api.py::test_me_without_or_tampered_cookie_returns_401 PASSED [ 84%]
+tests/integration/test_accounts_api.py::test_logout_clears_session PASSED [ 88%]
+tests/integration/test_accounts_api.py::test_cors_only_for_configured_frontend PASSED [ 92%]
+tests/integration/test_accounts_api.py::test_health PASSED               [ 96%]
+tests/integration/test_accounts_api.py::test_concurrent_register_respects_uniqueness PASSED [100%]
+
+=================================== PASSES ====================================
+============================== slowest durations ==============================
+0.09s setup    tests/integration/test_accounts_api.py::test_register_creates_customer_with_bcrypt_hash
+0.05s call     tests/integration/test_accounts_api.py::test_locks_after_five_failed_attempts
+0.03s call     tests/integration/test_accounts_api.py::test_failed_register_does_not_open_session
+0.03s call     tests/integration/test_accounts_api.py::test_logout_clears_session
+0.03s call     tests/integration/test_accounts_api.py::test_failed_login_uses_same_message
+0.02s call     tests/integration/test_accounts_api.py::test_login_success_opens_session_with_secure_cookie
+0.02s call     tests/integration/test_accounts_api.py::test_register_creates_customer_with_bcrypt_hash
+0.02s call     tests/integration/test_accounts_api.py::test_register_rejects_duplicate_email_without_creating_rows
+0.02s call     tests/integration/test_accounts_api.py::test_register_opens_session_with_secure_cookie
+0.02s call     tests/integration/test_accounts_api.py::test_password_over_72_bytes_does_not_break_login
+0.01s call     tests/integration/test_accounts_api.py::test_login_returns_staff_role
+0.01s call     tests/integration/test_accounts_api.py::test_register_ignores_role_sent_by_client
+0.01s call     tests/integration/test_accounts_api.py::test_register_accepts_separate_last_name
+0.01s setup    tests/integration/test_accounts_api.py::test_failed_login_uses_same_message
+0.01s setup    tests/integration/test_accounts_api.py::test_register_validates_data_without_echoing_password[patch4-password]
+0.01s call     tests/integration/test_accounts_api.py::test_inactive_account_cannot_sign_in
+0.01s setup    tests/integration/test_accounts_api.py::test_register_validates_data_without_echoing_password[patch0-email]
+0.01s call     tests/integration/test_accounts_api.py::test_me_without_or_tampered_cookie_returns_401
+0.01s setup    tests/integration/test_accounts_api.py::test_register_validates_data_without_echoing_password[patch1-telefono]
+0.01s setup    tests/integration/test_accounts_api.py::test_register_ignores_role_sent_by_client
+0.01s setup    tests/integration/test_accounts_api.py::test_inactive_account_cannot_sign_in
+0.01s setup    tests/integration/test_accounts_api.py::test_register_validates_data_without_echoing_password[patch3-password]
+0.01s setup    tests/integration/test_accounts_api.py::test_me_without_or_tampered_cookie_returns_401
+0.01s setup    tests/integration/test_accounts_api.py::test_register_opens_session_with_secure_cookie
+0.01s setup    tests/integration/test_accounts_api.py::test_password_over_72_bytes_does_not_break_login
+0.01s setup    tests/integration/test_accounts_api.py::test_locks_after_five_failed_attempts
+0.01s setup    tests/integration/test_accounts_api.py::test_register_rejects_duplicate_email_without_creating_rows
+0.01s setup    tests/integration/test_accounts_api.py::test_register_validates_data_without_echoing_password[patch5-password]
+0.01s setup    tests/integration/test_accounts_api.py::test_register_validates_data_without_echoing_password[patch6-nombre]
+0.01s setup    tests/integration/test_accounts_api.py::test_logout_clears_session
+0.01s setup    tests/integration/test_accounts_api.py::test_register_without_required_fields
+0.01s setup    tests/integration/test_accounts_api.py::test_concurrent_register_respects_uniqueness
+0.01s setup    tests/integration/test_accounts_api.py::test_register_validates_data_without_echoing_password[patch2-password]
+0.01s setup    tests/integration/test_accounts_api.py::test_register_accepts_separate_last_name
+0.01s setup    tests/integration/test_accounts_api.py::test_cors_only_for_configured_frontend
+0.01s setup    tests/integration/test_accounts_api.py::test_health
+0.01s setup    tests/integration/test_accounts_api.py::test_failed_register_does_not_open_session
+0.01s setup    tests/integration/test_accounts_api.py::test_login_returns_staff_role
+0.01s setup    tests/integration/test_accounts_api.py::test_login_success_opens_session_with_secure_cookie
+0.01s call     tests/integration/test_accounts_api.py::test_cors_only_for_configured_frontend
+0.01s call     tests/integration/test_accounts_api.py::test_concurrent_register_respects_uniqueness
+0.01s call     tests/integration/test_accounts_api.py::test_register_validates_data_without_echoing_password[patch2-password]
+0.01s call     tests/integration/test_accounts_api.py::test_register_validates_data_without_echoing_password[patch5-password]
+0.01s call     tests/integration/test_accounts_api.py::test_register_validates_data_without_echoing_password[patch1-telefono]
+0.01s call     tests/integration/test_accounts_api.py::test_register_validates_data_without_echoing_password[patch4-password]
+0.01s call     tests/integration/test_accounts_api.py::test_register_validates_data_without_echoing_password[patch0-email]
+0.01s call     tests/integration/test_accounts_api.py::test_register_validates_data_without_echoing_password[patch6-nombre]
+0.01s call     tests/integration/test_accounts_api.py::test_health
+0.01s call     tests/integration/test_accounts_api.py::test_register_validates_data_without_echoing_password[patch3-password]
+0.01s call     tests/integration/test_accounts_api.py::test_register_without_required_fields
+
+(25 durations < 0.005s hidden.  Use -vv to show these durations.)
+=========================== short test summary info ===========================
+PASSED tests/integration/test_accounts_api.py::test_register_creates_customer_with_bcrypt_hash
+PASSED tests/integration/test_accounts_api.py::test_register_opens_session_with_secure_cookie
+PASSED tests/integration/test_accounts_api.py::test_failed_register_does_not_open_session
+PASSED tests/integration/test_accounts_api.py::test_register_accepts_separate_last_name
+PASSED tests/integration/test_accounts_api.py::test_register_ignores_role_sent_by_client
+PASSED tests/integration/test_accounts_api.py::test_register_rejects_duplicate_email_without_creating_rows
+PASSED tests/integration/test_accounts_api.py::test_register_validates_data_without_echoing_password[patch0-email]
+PASSED tests/integration/test_accounts_api.py::test_register_validates_data_without_echoing_password[patch1-telefono]
+PASSED tests/integration/test_accounts_api.py::test_register_validates_data_without_echoing_password[patch2-password]
+PASSED tests/integration/test_accounts_api.py::test_register_validates_data_without_echoing_password[patch3-password]
+PASSED tests/integration/test_accounts_api.py::test_register_validates_data_without_echoing_password[patch4-password]
+PASSED tests/integration/test_accounts_api.py::test_register_validates_data_without_echoing_password[patch5-password]
+PASSED tests/integration/test_accounts_api.py::test_register_validates_data_without_echoing_password[patch6-nombre]
+PASSED tests/integration/test_accounts_api.py::test_register_without_required_fields
+PASSED tests/integration/test_accounts_api.py::test_login_success_opens_session_with_secure_cookie
+PASSED tests/integration/test_accounts_api.py::test_failed_login_uses_same_message
+PASSED tests/integration/test_accounts_api.py::test_inactive_account_cannot_sign_in
+PASSED tests/integration/test_accounts_api.py::test_login_returns_staff_role
+PASSED tests/integration/test_accounts_api.py::test_password_over_72_bytes_does_not_break_login
+PASSED tests/integration/test_accounts_api.py::test_locks_after_five_failed_attempts
+PASSED tests/integration/test_accounts_api.py::test_me_without_or_tampered_cookie_returns_401
+PASSED tests/integration/test_accounts_api.py::test_logout_clears_session
+PASSED tests/integration/test_accounts_api.py::test_cors_only_for_configured_frontend
+PASSED tests/integration/test_accounts_api.py::test_health
+PASSED tests/integration/test_accounts_api.py::test_concurrent_register_respects_uniqueness
+============================= 25 passed in 1.32s ==============================

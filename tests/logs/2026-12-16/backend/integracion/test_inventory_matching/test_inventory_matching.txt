@@ -1,0 +1,37 @@
+Archivo de pruebas : tests/integration/test_inventory_matching.py
+Tipo               : integracion
+Comando            : python -m pytest tests/integration/test_inventory_matching.py -v -rA --durations=0
+Código de salida   : 0 (todas aprobadas)
+Fecha de corrida   : 2026-12-16
+==============================================================================
+
+============================= test session starts =============================
+platform win32 -- Python 3.12.14, pytest-8.4.2, pluggy-1.6.0 -- <repo-backend>\.venv\Scripts\python.exe
+rootdir: <repo-backend>
+configfile: pytest.ini
+plugins: anyio-4.15.1, langsmith-0.14.1, platformdirs-4.14.3
+collecting ... collected 5 items
+
+tests/integration/test_inventory_matching.py::test_no_sustituye_capacidad_o_interfaz[ssd 5000gb nvme] PASSED [ 20%]
+tests/integration/test_inventory_matching.py::test_no_sustituye_capacidad_o_interfaz[ssd 500gb sata] PASSED [ 40%]
+tests/integration/test_inventory_matching.py::test_coincidencia_normalizada_conserva_stock_y_precio[ssd 500gb nvme] PASSED [ 60%]
+tests/integration/test_inventory_matching.py::test_coincidencia_normalizada_conserva_stock_y_precio[SSD 500 GB NVMe] PASSED [ 80%]
+tests/integration/test_inventory_matching.py::test_consulta_ambigua_no_elige_primera_fila PASSED [100%]
+
+=================================== PASSES ====================================
+============================== slowest durations ==============================
+0.04s setup    tests/integration/test_inventory_matching.py::test_no_sustituye_capacidad_o_interfaz[ssd 5000gb nvme]
+0.02s setup    tests/integration/test_inventory_matching.py::test_no_sustituye_capacidad_o_interfaz[ssd 500gb sata]
+0.02s setup    tests/integration/test_inventory_matching.py::test_consulta_ambigua_no_elige_primera_fila
+0.02s setup    tests/integration/test_inventory_matching.py::test_coincidencia_normalizada_conserva_stock_y_precio[ssd 500gb nvme]
+0.02s setup    tests/integration/test_inventory_matching.py::test_coincidencia_normalizada_conserva_stock_y_precio[SSD 500 GB NVMe]
+0.01s call     tests/integration/test_inventory_matching.py::test_no_sustituye_capacidad_o_interfaz[ssd 5000gb nvme]
+
+(9 durations < 0.005s hidden.  Use -vv to show these durations.)
+=========================== short test summary info ===========================
+PASSED tests/integration/test_inventory_matching.py::test_no_sustituye_capacidad_o_interfaz[ssd 5000gb nvme]
+PASSED tests/integration/test_inventory_matching.py::test_no_sustituye_capacidad_o_interfaz[ssd 500gb sata]
+PASSED tests/integration/test_inventory_matching.py::test_coincidencia_normalizada_conserva_stock_y_precio[ssd 500gb nvme]
+PASSED tests/integration/test_inventory_matching.py::test_coincidencia_normalizada_conserva_stock_y_precio[SSD 500 GB NVMe]
+PASSED tests/integration/test_inventory_matching.py::test_consulta_ambigua_no_elige_primera_fila
+============================== 5 passed in 0.18s ==============================

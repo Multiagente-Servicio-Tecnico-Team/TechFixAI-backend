@@ -1,0 +1,53 @@
+Archivo de pruebas : tests/integration/test_chat_reference.py
+Tipo               : integracion
+Comando            : python -m pytest tests/integration/test_chat_reference.py -v -rA --durations=0
+Código de salida   : 0 (todas aprobadas)
+Fecha de corrida   : 2026-12-16
+==============================================================================
+
+============================= test session starts =============================
+platform win32 -- Python 3.12.14, pytest-8.4.2, pluggy-1.6.0 -- <repo-backend>\.venv\Scripts\python.exe
+rootdir: <repo-backend>
+configfile: pytest.ini
+plugins: anyio-4.15.1, langsmith-0.14.1, platformdirs-4.14.3
+collecting ... collected 8 items
+
+tests/integration/test_chat_reference.py::test_without_session_401 PASSED [ 12%]
+tests/integration/test_chat_reference.py::test_technician_403 PASSED     [ 25%]
+tests/integration/test_chat_reference.py::test_asks_for_details_when_message_is_short PASSED [ 37%]
+tests/integration/test_chat_reference.py::test_quote_and_ticket_belong_to_session_customer PASSED [ 50%]
+tests/integration/test_chat_reference.py::test_accept_and_reject PASSED  [ 62%]
+tests/integration/test_chat_reference.py::test_other_customer_conversation_404 PASSED [ 75%]
+tests/integration/test_chat_reference.py::test_invalid_body_does_not_echo_message PASSED [ 87%]
+tests/integration/test_chat_reference.py::test_message_limit PASSED      [100%]
+
+=================================== PASSES ====================================
+============================== slowest durations ==============================
+0.15s call     tests/integration/test_chat_reference.py::test_message_limit
+0.09s setup    tests/integration/test_chat_reference.py::test_quote_and_ticket_belong_to_session_customer
+0.07s setup    tests/integration/test_chat_reference.py::test_without_session_401
+0.05s call     tests/integration/test_chat_reference.py::test_accept_and_reject
+0.04s setup    tests/integration/test_chat_reference.py::test_technician_403
+0.04s setup    tests/integration/test_chat_reference.py::test_invalid_body_does_not_echo_message
+0.04s setup    tests/integration/test_chat_reference.py::test_other_customer_conversation_404
+0.04s setup    tests/integration/test_chat_reference.py::test_message_limit
+0.04s setup    tests/integration/test_chat_reference.py::test_accept_and_reject
+0.04s setup    tests/integration/test_chat_reference.py::test_asks_for_details_when_message_is_short
+0.03s call     tests/integration/test_chat_reference.py::test_other_customer_conversation_404
+0.02s call     tests/integration/test_chat_reference.py::test_asks_for_details_when_message_is_short
+0.02s call     tests/integration/test_chat_reference.py::test_invalid_body_does_not_echo_message
+0.02s call     tests/integration/test_chat_reference.py::test_quote_and_ticket_belong_to_session_customer
+0.02s call     tests/integration/test_chat_reference.py::test_technician_403
+0.01s call     tests/integration/test_chat_reference.py::test_without_session_401
+
+(8 durations < 0.005s hidden.  Use -vv to show these durations.)
+=========================== short test summary info ===========================
+PASSED tests/integration/test_chat_reference.py::test_without_session_401
+PASSED tests/integration/test_chat_reference.py::test_technician_403
+PASSED tests/integration/test_chat_reference.py::test_asks_for_details_when_message_is_short
+PASSED tests/integration/test_chat_reference.py::test_quote_and_ticket_belong_to_session_customer
+PASSED tests/integration/test_chat_reference.py::test_accept_and_reject
+PASSED tests/integration/test_chat_reference.py::test_other_customer_conversation_404
+PASSED tests/integration/test_chat_reference.py::test_invalid_body_does_not_echo_message
+PASSED tests/integration/test_chat_reference.py::test_message_limit
+============================== 8 passed in 1.92s ==============================

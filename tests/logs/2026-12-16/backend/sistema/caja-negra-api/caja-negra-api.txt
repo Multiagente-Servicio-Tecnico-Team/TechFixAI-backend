@@ -1,0 +1,75 @@
+Prueba contra el sistema en marcha : caja-negra-api
+Tipo                              : sistema
+Fecha de corrida                  : 2026-12-16
+==============================================================================
+
+OK    A01   Registro con datos válidos -> 201
+OK    A02   Registro con correo ya usado -> 409
+OK    A03   Contraseña sin mayúscula -> 422
+OK    A04   Contraseña de 7 caracteres (mínimo 8 - 1) -> 422
+OK    A05   Contraseña de 8 caracteres (mínimo exacto) -> 201
+FALLA A06   Teléfono sin código de país -> 201
+OK    A07   Correo con formato inválido -> 422
+OK    A08   Nombre de 2 caracteres -> 422
+OK    A09   Inicio de sesión correcto con cookie HttpOnly -> 200 HttpOnly=True
+OK    A10   Contraseña incorrecta -> 401
+OK    A11   Correo inexistente: mismo mensaje que A10 (no revela cuentas) -> 401 igual=True
+OK    A12   Consultar /me sin sesión -> 401
+OK    A13   Sexto intento tras 5 fallidos queda bloqueado -> [401, 401, 401, 401, 401, 429]
+OK    A14   Recuperar contraseña con correo inválido -> 422
+OK    A15   Recuperar con correo inexistente responde igual (no revela) -> 200
+OK    A16   Cerrar sesión invalida la cookie -> 200 → 401
+OK    R01   Inventario sin sesión -> 401
+OK    R02   Inventario con cuenta CUSTOMER -> 403
+OK    R03   Inventario con cuenta TECHNICIAN -> 200
+OK    R04   Contabilidad con cuenta TECHNICIAN (solo ADMIN) -> 403
+OK    R05   Proveedores con cuenta CUSTOMER -> 403
+OK    R06   Chat sin sesión -> 401
+OK    I01   Alta de repuesto válido -> 201
+OK    I02   Alta con SKU repetido -> 409 duplicate
+OK    I03   SKU con minúsculas -> 422
+OK    I04   SKU de 51 caracteres (máximo 50 + 1) -> 422
+OK    I05   SKU de 50 caracteres (máximo exacto) -> 201
+OK    I06   Precio con un solo decimal -> 422
+OK    I07   Precio cero (debe ser mayor que cero) -> 422
+OK    I07b  Precio de un céntimo (mínimo permitido) -> 201
+OK    I08   Precio negativo -> 422
+OK    I09   Editar nombre y precio -> 200 30.00
+OK    I10   Editar SKU inexistente -> 404
+OK    I11   Ajuste de stock con motivo (5 → 8) -> 201 stock=8
+OK    I12   Repetir el mismo ajuste (misma clave) no duplica el movimiento -> 200 movimientos=1
+OK    I13   Ajuste sin motivo -> 422
+OK    I14   Conteo físico negativo -> 422
+OK    P01   Alta de proveedor -> 201
+OK    P02   RUC repetido -> 409
+OK    P03   Correo inválido -> 422 contact_email
+OK    P04   Razón social vacía -> 422
+OK    P05   Razón social de 201 caracteres (máximo 200 + 1) -> 422
+OK    P06   Consultar proveedor por id -> 200
+OK    P07   Consultar id inexistente -> 404
+OK    P08   Consultar id 0 -> 422
+OK    C01   Registrar compra: el stock no cambia hasta recibir -> 201 stock=8
+OK    C02   Mismo comprobante del mismo proveedor -> 409
+OK    C03   Recepción parcial (1 de 3) -> 201, stock=9, PARTIALLY_RECEIVED
+OK    C04   Reenviar la misma recepción (misma clave) no vuelve a sumar -> 200, stock=9
+OK    C05   Recibir más de lo pendiente (5 de 2) -> 409
+OK    C06   Recepción sin clave de idempotencia -> 422
+OK    C07   Recibir lo restante (2 de 2) -> 201, RECEIVED, stock=11
+OK    C08   Cancelar una compra ya recibida -> 409
+OK    C09   Pago PENDING → PAID -> 200 PAID
+OK    C10   Pago PAID → PENDING (no permitido) -> 409
+OK    C11   Cancelar compra sin recepciones -> 200 CANCELLED
+OK    C12   Registrar compra con proveedor desactivado -> 404
+OK    P09   Proveedor desactivado aparece en el filtro de inactivos -> 1
+OK    K01   Categorías contables disponibles -> 6
+OK    K02   Plan PCGE predeterminado -> PCGE_PE
+OK    K03   Asiento balanceado (Caja 101 / Servicios 70321) -> 201
+OK    K04   Asiento desbalanceado por un céntimo -> 422
+OK    K05   Cuenta no imputable (elemento 10) -> 422
+OK    K06   Revertir un asiento confirmado -> 201
+OK    K07   Revertir dos veces el mismo asiento -> 409
+OK    T01   Cliente registra ticket de reparación -> 201
+OK    T02   Ticket con tipo SALE (las ventas no son tickets) -> 422
+OK    T03   El cliente ve solo sus tickets -> 1
+
+68 casos, 67 OK, 1 con falla

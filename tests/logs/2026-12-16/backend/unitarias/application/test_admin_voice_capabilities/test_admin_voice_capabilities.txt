@@ -1,0 +1,59 @@
+Archivo de pruebas : tests/unit/application/test_admin_voice_capabilities.py
+Tipo               : unitarias
+Comando            : python -m pytest tests/unit/application/test_admin_voice_capabilities.py -v -rA --durations=0
+Código de salida   : 0 (todas aprobadas)
+Fecha de corrida   : 2026-12-16
+==============================================================================
+
+============================= test session starts =============================
+platform win32 -- Python 3.12.14, pytest-8.4.2, pluggy-1.6.0 -- <repo-backend>\.venv\Scripts\python.exe
+rootdir: <repo-backend>
+configfile: pytest.ini
+plugins: anyio-4.15.1, langsmith-0.14.1, platformdirs-4.14.3
+collecting ... collected 18 items
+
+tests/unit/application/test_admin_voice_capabilities.py::test_spoken_confirmation_tolerates_transcription_punctuation[Confirmo.-confirm] PASSED [  5%]
+tests/unit/application/test_admin_voice_capabilities.py::test_spoken_confirmation_tolerates_transcription_punctuation[\xa1Confirmo!-confirm] PASSED [ 11%]
+tests/unit/application/test_admin_voice_capabilities.py::test_spoken_confirmation_tolerates_transcription_punctuation[S\xed, confirmo.-confirm] PASSED [ 16%]
+tests/unit/application/test_admin_voice_capabilities.py::test_spoken_confirmation_tolerates_transcription_punctuation[Confirmo la operaci\xf3n.-confirm] PASSED [ 22%]
+tests/unit/application/test_admin_voice_capabilities.py::test_spoken_confirmation_tolerates_transcription_punctuation[Cancelo.-cancel] PASSED [ 27%]
+tests/unit/application/test_admin_voice_capabilities.py::test_spoken_confirmation_tolerates_transcription_punctuation[No, cancelo la propuesta.-cancel] PASSED [ 33%]
+tests/unit/application/test_admin_voice_capabilities.py::test_spoken_confirmation_tolerates_transcription_punctuation[Confirmo, pero cambia el monto a 200.-None] PASSED [ 38%]
+tests/unit/application/test_admin_voice_capabilities.py::test_spoken_confirmation_tolerates_transcription_punctuation[\xbfConfirmo?-confirm] PASSED [ 44%]
+tests/unit/application/test_admin_voice_capabilities.py::test_spoken_confirmation_tolerates_transcription_punctuation[S\xed-None] PASSED [ 50%]
+tests/unit/application/test_admin_voice_capabilities.py::test_report_export_returns_link_to_existing_endpoint_without_writing PASSED [ 55%]
+tests/unit/application/test_admin_voice_capabilities.py::test_report_export_rejects_invalid_requests[arguments0] PASSED [ 61%]
+tests/unit/application/test_admin_voice_capabilities.py::test_report_export_rejects_invalid_requests[arguments1] PASSED [ 66%]
+tests/unit/application/test_admin_voice_capabilities.py::test_report_export_rejects_invalid_requests[arguments2] PASSED [ 72%]
+tests/unit/application/test_admin_voice_capabilities.py::test_report_export_rejects_invalid_requests[arguments3] PASSED [ 77%]
+tests/unit/application/test_admin_voice_capabilities.py::test_dictated_entry_lines_drop_invented_ids_and_normalize_amounts PASSED [ 83%]
+tests/unit/application/test_admin_voice_capabilities.py::test_dictated_entry_is_previewed_with_valid_schema_and_no_write PASSED [ 88%]
+tests/unit/application/test_admin_voice_capabilities.py::test_argument_hints_cover_every_write_and_the_export PASSED [ 94%]
+tests/unit/application/test_admin_voice_capabilities.py::test_parser_prefers_json_mode_and_falls_back_to_function_calling PASSED [100%]
+
+=================================== PASSES ====================================
+============================== slowest durations ==============================
+0.99s call     tests/unit/application/test_admin_voice_capabilities.py::test_dictated_entry_is_previewed_with_valid_schema_and_no_write
+0.02s call     tests/unit/application/test_admin_voice_capabilities.py::test_argument_hints_cover_every_write_and_the_export
+
+(52 durations < 0.005s hidden.  Use -vv to show these durations.)
+=========================== short test summary info ===========================
+PASSED tests/unit/application/test_admin_voice_capabilities.py::test_spoken_confirmation_tolerates_transcription_punctuation[Confirmo.-confirm]
+PASSED tests/unit/application/test_admin_voice_capabilities.py::test_spoken_confirmation_tolerates_transcription_punctuation[\xa1Confirmo!-confirm]
+PASSED tests/unit/application/test_admin_voice_capabilities.py::test_spoken_confirmation_tolerates_transcription_punctuation[S\xed, confirmo.-confirm]
+PASSED tests/unit/application/test_admin_voice_capabilities.py::test_spoken_confirmation_tolerates_transcription_punctuation[Confirmo la operaci\xf3n.-confirm]
+PASSED tests/unit/application/test_admin_voice_capabilities.py::test_spoken_confirmation_tolerates_transcription_punctuation[Cancelo.-cancel]
+PASSED tests/unit/application/test_admin_voice_capabilities.py::test_spoken_confirmation_tolerates_transcription_punctuation[No, cancelo la propuesta.-cancel]
+PASSED tests/unit/application/test_admin_voice_capabilities.py::test_spoken_confirmation_tolerates_transcription_punctuation[Confirmo, pero cambia el monto a 200.-None]
+PASSED tests/unit/application/test_admin_voice_capabilities.py::test_spoken_confirmation_tolerates_transcription_punctuation[\xbfConfirmo?-confirm]
+PASSED tests/unit/application/test_admin_voice_capabilities.py::test_spoken_confirmation_tolerates_transcription_punctuation[S\xed-None]
+PASSED tests/unit/application/test_admin_voice_capabilities.py::test_report_export_returns_link_to_existing_endpoint_without_writing
+PASSED tests/unit/application/test_admin_voice_capabilities.py::test_report_export_rejects_invalid_requests[arguments0]
+PASSED tests/unit/application/test_admin_voice_capabilities.py::test_report_export_rejects_invalid_requests[arguments1]
+PASSED tests/unit/application/test_admin_voice_capabilities.py::test_report_export_rejects_invalid_requests[arguments2]
+PASSED tests/unit/application/test_admin_voice_capabilities.py::test_report_export_rejects_invalid_requests[arguments3]
+PASSED tests/unit/application/test_admin_voice_capabilities.py::test_dictated_entry_lines_drop_invented_ids_and_normalize_amounts
+PASSED tests/unit/application/test_admin_voice_capabilities.py::test_dictated_entry_is_previewed_with_valid_schema_and_no_write
+PASSED tests/unit/application/test_admin_voice_capabilities.py::test_argument_hints_cover_every_write_and_the_export
+PASSED tests/unit/application/test_admin_voice_capabilities.py::test_parser_prefers_json_mode_and_falls_back_to_function_calling
+============================= 18 passed in 1.27s ==============================

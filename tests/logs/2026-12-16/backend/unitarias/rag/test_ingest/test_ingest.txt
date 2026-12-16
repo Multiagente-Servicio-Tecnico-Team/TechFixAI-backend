@@ -1,0 +1,27 @@
+Archivo de pruebas : tests/unit/rag/test_ingest.py
+Tipo               : unitarias
+Comando            : python -m pytest tests/unit/rag/test_ingest.py -v -rA --durations=0
+Código de salida   : 0 (todas aprobadas)
+Fecha de corrida   : 2026-12-16
+==============================================================================
+
+============================= test session starts =============================
+platform win32 -- Python 3.12.14, pytest-8.4.2, pluggy-1.6.0 -- <repo-backend>\.venv\Scripts\python.exe
+rootdir: <repo-backend>
+configfile: pytest.ini
+plugins: anyio-4.15.1, langsmith-0.14.1, platformdirs-4.14.3
+collecting ... collected 3 items
+
+tests/unit/rag/test_ingest.py::test_markdown_ingestion_has_source_metadata_and_stable_chunk_ids PASSED [ 33%]
+tests/unit/rag/test_ingest.py::test_exact_duplicate_content_is_deduplicated_and_keeps_both_sources PASSED [ 66%]
+tests/unit/rag/test_ingest.py::test_reingestion_removes_stale_ids_without_touching_old_collection PASSED [100%]
+
+=================================== PASSES ====================================
+============================== slowest durations ==============================
+
+(9 durations < 0.005s hidden.  Use -vv to show these durations.)
+=========================== short test summary info ===========================
+PASSED tests/unit/rag/test_ingest.py::test_markdown_ingestion_has_source_metadata_and_stable_chunk_ids
+PASSED tests/unit/rag/test_ingest.py::test_exact_duplicate_content_is_deduplicated_and_keeps_both_sources
+PASSED tests/unit/rag/test_ingest.py::test_reingestion_removes_stale_ids_without_touching_old_collection
+============================== 3 passed in 0.21s ==============================

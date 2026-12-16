@@ -1,0 +1,30 @@
+Archivo de pruebas : tests/unit/adapters/test_shared_business_tools.py
+Tipo               : unitarias
+Comando            : python -m pytest tests/unit/adapters/test_shared_business_tools.py -v -rA --durations=0
+Código de salida   : 0 (todas aprobadas)
+Fecha de corrida   : 2026-12-16
+==============================================================================
+
+============================= test session starts =============================
+platform win32 -- Python 3.12.14, pytest-8.4.2, pluggy-1.6.0 -- <repo-backend>\.venv\Scripts\python.exe
+rootdir: <repo-backend>
+configfile: pytest.ini
+plugins: anyio-4.15.1, langsmith-0.14.1, platformdirs-4.14.3
+collecting ... collected 4 items
+
+tests/unit/adapters/test_shared_business_tools.py::test_tool_schemas_reject_identity_and_financial_overrides PASSED [ 25%]
+tests/unit/adapters/test_shared_business_tools.py::test_catalog_tool_returns_only_server_inventory_values PASSED [ 50%]
+tests/unit/adapters/test_shared_business_tools.py::test_quote_tool_uses_server_prices_labor_and_authenticated_context PASSED [ 75%]
+tests/unit/adapters/test_shared_business_tools.py::test_quote_tool_refuses_unknown_or_insufficient_catalog_items PASSED [100%]
+
+=================================== PASSES ====================================
+============================== slowest durations ==============================
+0.02s call     tests/unit/adapters/test_shared_business_tools.py::test_catalog_tool_returns_only_server_inventory_values
+
+(11 durations < 0.005s hidden.  Use -vv to show these durations.)
+=========================== short test summary info ===========================
+PASSED tests/unit/adapters/test_shared_business_tools.py::test_tool_schemas_reject_identity_and_financial_overrides
+PASSED tests/unit/adapters/test_shared_business_tools.py::test_catalog_tool_returns_only_server_inventory_values
+PASSED tests/unit/adapters/test_shared_business_tools.py::test_quote_tool_uses_server_prices_labor_and_authenticated_context
+PASSED tests/unit/adapters/test_shared_business_tools.py::test_quote_tool_refuses_unknown_or_insufficient_catalog_items
+============================== 4 passed in 0.30s ==============================

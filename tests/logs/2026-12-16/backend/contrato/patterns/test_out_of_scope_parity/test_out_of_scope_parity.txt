@@ -1,0 +1,30 @@
+Archivo de pruebas : tests/contract/patterns/test_out_of_scope_parity.py
+Tipo               : contrato
+Comando            : python -m pytest tests/contract/patterns/test_out_of_scope_parity.py -v -rA --durations=0
+Código de salida   : 0 (todas aprobadas)
+Fecha de corrida   : 2026-12-16
+==============================================================================
+
+============================= test session starts =============================
+platform win32 -- Python 3.12.14, pytest-8.4.2, pluggy-1.6.0 -- <repo-backend>\.venv\Scripts\python.exe
+rootdir: <repo-backend>
+configfile: pytest.ini
+plugins: anyio-4.15.1, langsmith-0.14.1, platformdirs-4.14.3
+collecting ... collected 3 items
+
+tests/contract/patterns/test_out_of_scope_parity.py::test_off_topic_question_is_refused_in_every_pattern[hierarchical] PASSED [ 33%]
+tests/contract/patterns/test_out_of_scope_parity.py::test_off_topic_question_is_refused_in_every_pattern[orchestrator] PASSED [ 66%]
+tests/contract/patterns/test_out_of_scope_parity.py::test_off_topic_question_is_refused_in_every_pattern[decentralized] PASSED [100%]
+
+=================================== PASSES ====================================
+============================== slowest durations ==============================
+0.74s call     tests/contract/patterns/test_out_of_scope_parity.py::test_off_topic_question_is_refused_in_every_pattern[hierarchical]
+0.07s call     tests/contract/patterns/test_out_of_scope_parity.py::test_off_topic_question_is_refused_in_every_pattern[decentralized]
+0.06s call     tests/contract/patterns/test_out_of_scope_parity.py::test_off_topic_question_is_refused_in_every_pattern[orchestrator]
+
+(6 durations < 0.005s hidden.  Use -vv to show these durations.)
+=========================== short test summary info ===========================
+PASSED tests/contract/patterns/test_out_of_scope_parity.py::test_off_topic_question_is_refused_in_every_pattern[hierarchical]
+PASSED tests/contract/patterns/test_out_of_scope_parity.py::test_off_topic_question_is_refused_in_every_pattern[orchestrator]
+PASSED tests/contract/patterns/test_out_of_scope_parity.py::test_off_topic_question_is_refused_in_every_pattern[decentralized]
+============================== 3 passed in 0.98s ==============================

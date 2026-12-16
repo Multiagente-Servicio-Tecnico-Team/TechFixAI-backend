@@ -1,0 +1,23 @@
+Archivo de pruebas : tests/contract/patterns/test_trace_contract.py
+Tipo               : contrato
+Comando            : python -m pytest tests/contract/patterns/test_trace_contract.py -v -rA --durations=0
+Código de salida   : 0 (todas aprobadas)
+Fecha de corrida   : 2026-12-16
+==============================================================================
+
+============================= test session starts =============================
+platform win32 -- Python 3.12.14, pytest-8.4.2, pluggy-1.6.0 -- <repo-backend>\.venv\Scripts\python.exe
+rootdir: <repo-backend>
+configfile: pytest.ini
+plugins: anyio-4.15.1, langsmith-0.14.1, platformdirs-4.14.3
+collecting ... collected 1 item
+
+tests/contract/patterns/test_trace_contract.py::test_every_pattern_emits_only_stable_trace_identifiers PASSED [100%]
+
+=================================== PASSES ====================================
+============================== slowest durations ==============================
+
+(3 durations < 0.005s hidden.  Use -vv to show these durations.)
+=========================== short test summary info ===========================
+PASSED tests/contract/patterns/test_trace_contract.py::test_every_pattern_emits_only_stable_trace_identifiers
+============================== 1 passed in 0.03s ==============================

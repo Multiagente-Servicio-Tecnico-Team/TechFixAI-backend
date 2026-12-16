@@ -1,0 +1,29 @@
+Archivo de pruebas : tests/unit/application/test_refund_requests.py
+Tipo               : unitarias
+Comando            : python -m pytest tests/unit/application/test_refund_requests.py -v -rA --durations=0
+Código de salida   : 0 (todas aprobadas)
+Fecha de corrida   : 2026-12-16
+==============================================================================
+
+============================= test session starts =============================
+platform win32 -- Python 3.12.14, pytest-8.4.2, pluggy-1.6.0 -- <repo-backend>\.venv\Scripts\python.exe
+rootdir: <repo-backend>
+configfile: pytest.ini
+plugins: anyio-4.15.1, langsmith-0.14.1, platformdirs-4.14.3
+collecting ... collected 4 items
+
+tests/unit/application/test_refund_requests.py::test_refund_request_normalizes_money_and_only_registers_requested_intent PASSED [ 25%]
+tests/unit/application/test_refund_requests.py::test_refund_request_rejects_invalid_input_before_database_write[0-motivo] PASSED [ 50%]
+tests/unit/application/test_refund_requests.py::test_refund_request_rejects_invalid_input_before_database_write[-2-motivo] PASSED [ 75%]
+tests/unit/application/test_refund_requests.py::test_refund_request_rejects_invalid_input_before_database_write[4- ] PASSED [100%]
+
+=================================== PASSES ====================================
+============================== slowest durations ==============================
+
+(12 durations < 0.005s hidden.  Use -vv to show these durations.)
+=========================== short test summary info ===========================
+PASSED tests/unit/application/test_refund_requests.py::test_refund_request_normalizes_money_and_only_registers_requested_intent
+PASSED tests/unit/application/test_refund_requests.py::test_refund_request_rejects_invalid_input_before_database_write[0-motivo]
+PASSED tests/unit/application/test_refund_requests.py::test_refund_request_rejects_invalid_input_before_database_write[-2-motivo]
+PASSED tests/unit/application/test_refund_requests.py::test_refund_request_rejects_invalid_input_before_database_write[4- ]
+============================== 4 passed in 0.04s ==============================

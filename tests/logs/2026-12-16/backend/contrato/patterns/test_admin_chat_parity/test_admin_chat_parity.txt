@@ -1,0 +1,57 @@
+Archivo de pruebas : tests/contract/patterns/test_admin_chat_parity.py
+Tipo               : contrato
+Comando            : python -m pytest tests/contract/patterns/test_admin_chat_parity.py -v -rA --durations=0
+Código de salida   : 0 (todas aprobadas)
+Fecha de corrida   : 2026-12-16
+==============================================================================
+
+============================= test session starts =============================
+platform win32 -- Python 3.12.14, pytest-8.4.2, pluggy-1.6.0 -- <repo-backend>\.venv\Scripts\python.exe
+rootdir: <repo-backend>
+configfile: pytest.ini
+plugins: anyio-4.15.1, langsmith-0.14.1, platformdirs-4.14.3
+collecting ... collected 15 items
+
+tests/contract/patterns/test_admin_chat_parity.py::test_admin_chat_requires_same_actor_explicit_confirmation_and_is_idempotent[hierarchical] PASSED [  6%]
+tests/contract/patterns/test_admin_chat_parity.py::test_admin_chat_requires_same_actor_explicit_confirmation_and_is_idempotent[orchestrator] PASSED [ 13%]
+tests/contract/patterns/test_admin_chat_parity.py::test_admin_chat_requires_same_actor_explicit_confirmation_and_is_idempotent[decentralized] PASSED [ 20%]
+tests/contract/patterns/test_admin_chat_parity.py::test_admin_read_needs_no_proposal_and_customer_role_is_denied[hierarchical] PASSED [ 26%]
+tests/contract/patterns/test_admin_chat_parity.py::test_admin_read_needs_no_proposal_and_customer_role_is_denied[orchestrator] PASSED [ 33%]
+tests/contract/patterns/test_admin_chat_parity.py::test_admin_read_needs_no_proposal_and_customer_role_is_denied[decentralized] PASSED [ 40%]
+tests/contract/patterns/test_admin_chat_parity.py::test_ambiguous_admin_confirmation_discards_without_executing[hierarchical] PASSED [ 46%]
+tests/contract/patterns/test_admin_chat_parity.py::test_ambiguous_admin_confirmation_discards_without_executing[orchestrator] PASSED [ 53%]
+tests/contract/patterns/test_admin_chat_parity.py::test_ambiguous_admin_confirmation_discards_without_executing[decentralized] PASSED [ 60%]
+tests/contract/patterns/test_admin_chat_parity.py::test_admin_can_cancel_pending_write_without_side_effects[hierarchical] PASSED [ 66%]
+tests/contract/patterns/test_admin_chat_parity.py::test_admin_can_cancel_pending_write_without_side_effects[orchestrator] PASSED [ 73%]
+tests/contract/patterns/test_admin_chat_parity.py::test_admin_can_cancel_pending_write_without_side_effects[decentralized] PASSED [ 80%]
+tests/contract/patterns/test_admin_chat_parity.py::test_admin_voice_can_confirm_only_admin_proposal_and_audio_idempotency_is_role_scoped[hierarchical] PASSED [ 86%]
+tests/contract/patterns/test_admin_chat_parity.py::test_admin_voice_can_confirm_only_admin_proposal_and_audio_idempotency_is_role_scoped[orchestrator] PASSED [ 93%]
+tests/contract/patterns/test_admin_chat_parity.py::test_admin_voice_can_confirm_only_admin_proposal_and_audio_idempotency_is_role_scoped[decentralized] PASSED [100%]
+
+=================================== PASSES ====================================
+============================== slowest durations ==============================
+1.84s call     tests/contract/patterns/test_admin_chat_parity.py::test_admin_chat_requires_same_actor_explicit_confirmation_and_is_idempotent[hierarchical]
+0.01s teardown tests/contract/patterns/test_admin_chat_parity.py::test_admin_voice_can_confirm_only_admin_proposal_and_audio_idempotency_is_role_scoped[orchestrator]
+0.01s call     tests/contract/patterns/test_admin_chat_parity.py::test_admin_voice_can_confirm_only_admin_proposal_and_audio_idempotency_is_role_scoped[hierarchical]
+0.01s call     tests/contract/patterns/test_admin_chat_parity.py::test_admin_voice_can_confirm_only_admin_proposal_and_audio_idempotency_is_role_scoped[decentralized]
+0.01s call     tests/contract/patterns/test_admin_chat_parity.py::test_ambiguous_admin_confirmation_discards_without_executing[orchestrator]
+0.01s call     tests/contract/patterns/test_admin_chat_parity.py::test_admin_read_needs_no_proposal_and_customer_role_is_denied[orchestrator]
+
+(39 durations < 0.005s hidden.  Use -vv to show these durations.)
+=========================== short test summary info ===========================
+PASSED tests/contract/patterns/test_admin_chat_parity.py::test_admin_chat_requires_same_actor_explicit_confirmation_and_is_idempotent[hierarchical]
+PASSED tests/contract/patterns/test_admin_chat_parity.py::test_admin_chat_requires_same_actor_explicit_confirmation_and_is_idempotent[orchestrator]
+PASSED tests/contract/patterns/test_admin_chat_parity.py::test_admin_chat_requires_same_actor_explicit_confirmation_and_is_idempotent[decentralized]
+PASSED tests/contract/patterns/test_admin_chat_parity.py::test_admin_read_needs_no_proposal_and_customer_role_is_denied[hierarchical]
+PASSED tests/contract/patterns/test_admin_chat_parity.py::test_admin_read_needs_no_proposal_and_customer_role_is_denied[orchestrator]
+PASSED tests/contract/patterns/test_admin_chat_parity.py::test_admin_read_needs_no_proposal_and_customer_role_is_denied[decentralized]
+PASSED tests/contract/patterns/test_admin_chat_parity.py::test_ambiguous_admin_confirmation_discards_without_executing[hierarchical]
+PASSED tests/contract/patterns/test_admin_chat_parity.py::test_ambiguous_admin_confirmation_discards_without_executing[orchestrator]
+PASSED tests/contract/patterns/test_admin_chat_parity.py::test_ambiguous_admin_confirmation_discards_without_executing[decentralized]
+PASSED tests/contract/patterns/test_admin_chat_parity.py::test_admin_can_cancel_pending_write_without_side_effects[hierarchical]
+PASSED tests/contract/patterns/test_admin_chat_parity.py::test_admin_can_cancel_pending_write_without_side_effects[orchestrator]
+PASSED tests/contract/patterns/test_admin_chat_parity.py::test_admin_can_cancel_pending_write_without_side_effects[decentralized]
+PASSED tests/contract/patterns/test_admin_chat_parity.py::test_admin_voice_can_confirm_only_admin_proposal_and_audio_idempotency_is_role_scoped[hierarchical]
+PASSED tests/contract/patterns/test_admin_chat_parity.py::test_admin_voice_can_confirm_only_admin_proposal_and_audio_idempotency_is_role_scoped[orchestrator]
+PASSED tests/contract/patterns/test_admin_chat_parity.py::test_admin_voice_can_confirm_only_admin_proposal_and_audio_idempotency_is_role_scoped[decentralized]
+============================= 15 passed in 2.21s ==============================

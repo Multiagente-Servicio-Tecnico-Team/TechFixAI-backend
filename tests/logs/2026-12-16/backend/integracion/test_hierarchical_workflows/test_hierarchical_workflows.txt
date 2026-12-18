@@ -1,0 +1,54 @@
+Archivo de pruebas : tests/integration/test_hierarchical_workflows.py
+Tipo               : integracion
+Comando            : python -m pytest tests/integration/test_hierarchical_workflows.py -v -rA --durations=0
+Código de salida   : 0 (todas aprobadas)
+Fecha de corrida   : 2026-12-16
+==============================================================================
+
+============================= test session starts =============================
+platform win32 -- Python 3.12.14, pytest-8.4.2, pluggy-1.6.0 -- <repo-backend>\.venv\Scripts\python.exe
+rootdir: <repo-backend>
+configfile: pytest.ini
+plugins: anyio-4.15.1, langsmith-0.14.1, platformdirs-4.14.3
+collecting ... collected 12 items
+
+tests/integration/test_hierarchical_workflows.py::test_direct_sale_queries_catalog_and_creates_payment_only_after_acceptance PASSED [  8%]
+tests/integration/test_hierarchical_workflows.py::test_pc_build_quotes_a_curated_profile_and_registers_warranty_after_logistics PASSED [ 16%]
+tests/integration/test_hierarchical_workflows.py::test_sale_category_search_uses_name_selection_without_exposing_sku PASSED [ 25%]
+tests/integration/test_hierarchical_workflows.py::test_multi_item_sale_keeps_pending_queue_and_selects_ram_then_ssd_brand PASSED [ 33%]
+tests/integration/test_hierarchical_workflows.py::test_capabilities_question_returns_supported_actions_not_store_details PASSED [ 41%]
+tests/integration/test_hierarchical_workflows.py::test_processor_catalog_question_uses_live_inventory_instead_of_faq_response PASSED [ 50%]
+tests/integration/test_hierarchical_workflows.py::test_ram_availability_question_uses_catalog_even_when_model_returns_faq PASSED [ 58%]
+tests/integration/test_hierarchical_workflows.py::test_catalog_fallback_keeps_processor_generation_and_rejects_ambiguous_letter PASSED [ 66%]
+tests/integration/test_hierarchical_workflows.py::test_technical_repair_and_support_route_to_domain_agents_with_rag PASSED [ 75%]
+tests/integration/test_hierarchical_workflows.py::test_pc_build_ram_change_replaces_component_and_recalculates_quote PASSED [ 83%]
+tests/integration/test_hierarchical_workflows.py::test_pc_build_rejects_profile_above_budget_then_reuses_ticket_for_revision PASSED [ 91%]
+tests/integration/test_hierarchical_workflows.py::test_warranty_status_lookup_is_scoped_to_authenticated_customer PASSED [100%]
+
+=================================== PASSES ====================================
+============================== slowest durations ==============================
+0.10s call     tests/integration/test_hierarchical_workflows.py::test_pc_build_ram_change_replaces_component_and_recalculates_quote
+0.09s call     tests/integration/test_hierarchical_workflows.py::test_pc_build_quotes_a_curated_profile_and_registers_warranty_after_logistics
+0.09s call     tests/integration/test_hierarchical_workflows.py::test_pc_build_rejects_profile_above_budget_then_reuses_ticket_for_revision
+0.07s call     tests/integration/test_hierarchical_workflows.py::test_processor_catalog_question_uses_live_inventory_instead_of_faq_response
+0.06s call     tests/integration/test_hierarchical_workflows.py::test_direct_sale_queries_catalog_and_creates_payment_only_after_acceptance
+0.05s call     tests/integration/test_hierarchical_workflows.py::test_multi_item_sale_keeps_pending_queue_and_selects_ram_then_ssd_brand
+0.04s call     tests/integration/test_hierarchical_workflows.py::test_sale_category_search_uses_name_selection_without_exposing_sku
+0.03s call     tests/integration/test_hierarchical_workflows.py::test_ram_availability_question_uses_catalog_even_when_model_returns_faq
+0.02s call     tests/integration/test_hierarchical_workflows.py::test_capabilities_question_returns_supported_actions_not_store_details
+
+(27 durations < 0.005s hidden.  Use -vv to show these durations.)
+=========================== short test summary info ===========================
+PASSED tests/integration/test_hierarchical_workflows.py::test_direct_sale_queries_catalog_and_creates_payment_only_after_acceptance
+PASSED tests/integration/test_hierarchical_workflows.py::test_pc_build_quotes_a_curated_profile_and_registers_warranty_after_logistics
+PASSED tests/integration/test_hierarchical_workflows.py::test_sale_category_search_uses_name_selection_without_exposing_sku
+PASSED tests/integration/test_hierarchical_workflows.py::test_multi_item_sale_keeps_pending_queue_and_selects_ram_then_ssd_brand
+PASSED tests/integration/test_hierarchical_workflows.py::test_capabilities_question_returns_supported_actions_not_store_details
+PASSED tests/integration/test_hierarchical_workflows.py::test_processor_catalog_question_uses_live_inventory_instead_of_faq_response
+PASSED tests/integration/test_hierarchical_workflows.py::test_ram_availability_question_uses_catalog_even_when_model_returns_faq
+PASSED tests/integration/test_hierarchical_workflows.py::test_catalog_fallback_keeps_processor_generation_and_rejects_ambiguous_letter
+PASSED tests/integration/test_hierarchical_workflows.py::test_technical_repair_and_support_route_to_domain_agents_with_rag
+PASSED tests/integration/test_hierarchical_workflows.py::test_pc_build_ram_change_replaces_component_and_recalculates_quote
+PASSED tests/integration/test_hierarchical_workflows.py::test_pc_build_rejects_profile_above_budget_then_reuses_ticket_for_revision
+PASSED tests/integration/test_hierarchical_workflows.py::test_warranty_status_lookup_is_scoped_to_authenticated_customer
+============================= 12 passed in 1.63s ==============================

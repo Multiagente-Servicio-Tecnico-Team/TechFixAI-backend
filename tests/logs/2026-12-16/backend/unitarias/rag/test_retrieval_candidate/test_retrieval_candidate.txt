@@ -1,0 +1,46 @@
+Archivo de pruebas : tests/unit/rag/test_retrieval_candidate.py
+Tipo               : unitarias
+Comando            : python -m pytest tests/unit/rag/test_retrieval_candidate.py -v -rA --durations=0
+Código de salida   : 0 (todas aprobadas)
+Fecha de corrida   : 2026-12-16
+==============================================================================
+
+============================= test session starts =============================
+platform win32 -- Python 3.12.14, pytest-8.4.2, pluggy-1.6.0 -- <repo-backend>\.venv\Scripts\python.exe
+rootdir: <repo-backend>
+configfile: pytest.ini
+plugins: anyio-4.15.1, langsmith-0.14.1, platformdirs-4.14.3
+collecting ... collected 11 items
+
+tests/unit/rag/test_retrieval_candidate.py::test_candidate_recovers_unseen_technical_formulations_without_editing_question[\xbfPodr\xedas ayudarme? Windows ense\xf1a INACCESSIBLE_BOOT_DEVICE 0x0000007B; quiero saber qu\xe9 revisi\xf3n t\xe9cnica corresponde.-manual_servicio:002] PASSED [  9%]
+tests/unit/rag/test_retrieval_candidate.py::test_candidate_recovers_unseen_technical_formulations_without_editing_question[Mi ordenador se apaga despu\xe9s de encender; \xbfpodr\xeda indicarme posibles causas?-manual_servicio:003] PASSED [ 18%]
+tests/unit/rag/test_retrieval_candidate.py::test_candidate_recovers_unseen_technical_formulations_without_editing_question[El logo de Windows se queda congelado durante el arranque, necesito saber qu\xe9 revisi\xf3n requiere.-manual_servicio:004] PASSED [ 27%]
+tests/unit/rag/test_retrieval_candidate.py::test_candidate_query_preserves_negation_timing_and_identifiers PASSED [ 36%]
+tests/unit/rag/test_retrieval_candidate.py::test_unknown_error_code_does_not_retrieve_a_different_error PASSED [ 45%]
+tests/unit/rag/test_retrieval_candidate.py::test_candidate_selects_explicit_faq_topic_before_secondary_context[\xbfCu\xe1nto dura la garant\xeda de un armado de PC?-Garant\xeda] PASSED [ 54%]
+tests/unit/rag/test_retrieval_candidate.py::test_candidate_selects_explicit_faq_topic_before_secondary_context[\xbfCu\xe1nto cuesta diagn\xf3stico y armado?-Tarifas y cotizaciones] PASSED [ 63%]
+tests/unit/rag/test_retrieval_candidate.py::test_candidate_selects_explicit_faq_topic_before_secondary_context[\xbfQu\xe9 medios de pago aceptan?-Pagos] PASSED [ 72%]
+tests/unit/rag/test_retrieval_candidate.py::test_candidate_covers_multiple_faq_topics_within_limit PASSED [ 81%]
+tests/unit/rag/test_retrieval_candidate.py::test_generic_help_does_not_turn_an_unrelated_question_into_services PASSED [ 90%]
+tests/unit/rag/test_retrieval_candidate.py::test_candidate_rejects_invalid_limit PASSED [100%]
+
+=================================== PASSES ====================================
+============================== slowest durations ==============================
+1.03s call     tests/unit/rag/test_retrieval_candidate.py::test_candidate_recovers_unseen_technical_formulations_without_editing_question[\xbfPodr\xedas ayudarme? Windows ense\xf1a INACCESSIBLE_BOOT_DEVICE 0x0000007B; quiero saber qu\xe9 revisi\xf3n t\xe9cnica corresponde.-manual_servicio:002]
+0.03s call     tests/unit/rag/test_retrieval_candidate.py::test_candidate_selects_explicit_faq_topic_before_secondary_context[\xbfCu\xe1nto dura la garant\xeda de un armado de PC?-Garant\xeda]
+0.01s call     tests/unit/rag/test_retrieval_candidate.py::test_candidate_covers_multiple_faq_topics_within_limit
+
+(30 durations < 0.005s hidden.  Use -vv to show these durations.)
+=========================== short test summary info ===========================
+PASSED tests/unit/rag/test_retrieval_candidate.py::test_candidate_recovers_unseen_technical_formulations_without_editing_question[\xbfPodr\xedas ayudarme? Windows ense\xf1a INACCESSIBLE_BOOT_DEVICE 0x0000007B; quiero saber qu\xe9 revisi\xf3n t\xe9cnica corresponde.-manual_servicio:002]
+PASSED tests/unit/rag/test_retrieval_candidate.py::test_candidate_recovers_unseen_technical_formulations_without_editing_question[Mi ordenador se apaga despu\xe9s de encender; \xbfpodr\xeda indicarme posibles causas?-manual_servicio:003]
+PASSED tests/unit/rag/test_retrieval_candidate.py::test_candidate_recovers_unseen_technical_formulations_without_editing_question[El logo de Windows se queda congelado durante el arranque, necesito saber qu\xe9 revisi\xf3n requiere.-manual_servicio:004]
+PASSED tests/unit/rag/test_retrieval_candidate.py::test_candidate_query_preserves_negation_timing_and_identifiers
+PASSED tests/unit/rag/test_retrieval_candidate.py::test_unknown_error_code_does_not_retrieve_a_different_error
+PASSED tests/unit/rag/test_retrieval_candidate.py::test_candidate_selects_explicit_faq_topic_before_secondary_context[\xbfCu\xe1nto dura la garant\xeda de un armado de PC?-Garant\xeda]
+PASSED tests/unit/rag/test_retrieval_candidate.py::test_candidate_selects_explicit_faq_topic_before_secondary_context[\xbfCu\xe1nto cuesta diagn\xf3stico y armado?-Tarifas y cotizaciones]
+PASSED tests/unit/rag/test_retrieval_candidate.py::test_candidate_selects_explicit_faq_topic_before_secondary_context[\xbfQu\xe9 medios de pago aceptan?-Pagos]
+PASSED tests/unit/rag/test_retrieval_candidate.py::test_candidate_covers_multiple_faq_topics_within_limit
+PASSED tests/unit/rag/test_retrieval_candidate.py::test_generic_help_does_not_turn_an_unrelated_question_into_services
+PASSED tests/unit/rag/test_retrieval_candidate.py::test_candidate_rejects_invalid_limit
+============================= 11 passed in 1.17s ==============================

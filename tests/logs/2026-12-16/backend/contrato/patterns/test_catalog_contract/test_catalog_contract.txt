@@ -1,0 +1,40 @@
+Archivo de pruebas : tests/contract/patterns/test_catalog_contract.py
+Tipo               : contrato
+Comando            : python -m pytest tests/contract/patterns/test_catalog_contract.py -v -rA --durations=0
+Código de salida   : 0 (todas aprobadas)
+Fecha de corrida   : 2026-12-16
+==============================================================================
+
+============================= test session starts =============================
+platform win32 -- Python 3.12.14, pytest-8.4.2, pluggy-1.6.0 -- <repo-backend>\.venv\Scripts\python.exe
+rootdir: <repo-backend>
+configfile: pytest.ini
+plugins: anyio-4.15.1, langsmith-0.14.1, platformdirs-4.14.3
+collecting ... collected 9 items
+
+tests/contract/patterns/test_catalog_contract.py::test_exact_catalog_match_uses_repository_price_and_live_stock[hierarchical] PASSED [ 11%]
+tests/contract/patterns/test_catalog_contract.py::test_exact_catalog_match_uses_repository_price_and_live_stock[orchestrator] PASSED [ 22%]
+tests/contract/patterns/test_catalog_contract.py::test_exact_catalog_match_uses_repository_price_and_live_stock[decentralized] PASSED [ 33%]
+tests/contract/patterns/test_catalog_contract.py::test_ambiguous_catalog_does_not_choose_or_report_available_item[hierarchical] PASSED [ 44%]
+tests/contract/patterns/test_catalog_contract.py::test_ambiguous_catalog_does_not_choose_or_report_available_item[orchestrator] PASSED [ 55%]
+tests/contract/patterns/test_catalog_contract.py::test_ambiguous_catalog_does_not_choose_or_report_available_item[decentralized] PASSED [ 66%]
+tests/contract/patterns/test_catalog_contract.py::test_insufficient_stock_is_not_reported_as_available[hierarchical] PASSED [ 77%]
+tests/contract/patterns/test_catalog_contract.py::test_insufficient_stock_is_not_reported_as_available[orchestrator] PASSED [ 88%]
+tests/contract/patterns/test_catalog_contract.py::test_insufficient_stock_is_not_reported_as_available[decentralized] PASSED [100%]
+
+=================================== PASSES ====================================
+============================== slowest durations ==============================
+0.01s call     tests/contract/patterns/test_catalog_contract.py::test_exact_catalog_match_uses_repository_price_and_live_stock[hierarchical]
+
+(26 durations < 0.005s hidden.  Use -vv to show these durations.)
+=========================== short test summary info ===========================
+PASSED tests/contract/patterns/test_catalog_contract.py::test_exact_catalog_match_uses_repository_price_and_live_stock[hierarchical]
+PASSED tests/contract/patterns/test_catalog_contract.py::test_exact_catalog_match_uses_repository_price_and_live_stock[orchestrator]
+PASSED tests/contract/patterns/test_catalog_contract.py::test_exact_catalog_match_uses_repository_price_and_live_stock[decentralized]
+PASSED tests/contract/patterns/test_catalog_contract.py::test_ambiguous_catalog_does_not_choose_or_report_available_item[hierarchical]
+PASSED tests/contract/patterns/test_catalog_contract.py::test_ambiguous_catalog_does_not_choose_or_report_available_item[orchestrator]
+PASSED tests/contract/patterns/test_catalog_contract.py::test_ambiguous_catalog_does_not_choose_or_report_available_item[decentralized]
+PASSED tests/contract/patterns/test_catalog_contract.py::test_insufficient_stock_is_not_reported_as_available[hierarchical]
+PASSED tests/contract/patterns/test_catalog_contract.py::test_insufficient_stock_is_not_reported_as_available[orchestrator]
+PASSED tests/contract/patterns/test_catalog_contract.py::test_insufficient_stock_is_not_reported_as_available[decentralized]
+============================== 9 passed in 2.36s ==============================

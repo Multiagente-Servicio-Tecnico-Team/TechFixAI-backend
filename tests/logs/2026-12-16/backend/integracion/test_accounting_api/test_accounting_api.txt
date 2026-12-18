@@ -1,0 +1,37 @@
+Archivo de pruebas : tests/integration/test_accounting_api.py
+Tipo               : integracion
+Comando            : python -m pytest tests/integration/test_accounting_api.py -v -rA --durations=0
+Código de salida   : 0 (todas aprobadas)
+Fecha de corrida   : 2026-12-16
+==============================================================================
+
+============================= test session starts =============================
+platform win32 -- Python 3.12.14, pytest-8.4.2, pluggy-1.6.0 -- <repo-backend>\.venv\Scripts\python.exe
+rootdir: <repo-backend>
+configfile: pytest.ini
+plugins: anyio-4.15.1, langsmith-0.14.1, platformdirs-4.14.3
+collecting ... collected 4 items
+
+tests/integration/test_accounting_api.py::test_create_replay_conflict_and_detail PASSED [ 25%]
+tests/integration/test_accounting_api.py::test_admin_only_and_input_balance_validation PASSED [ 50%]
+tests/integration/test_accounting_api.py::test_cors_allows_accounting_idempotency_header PASSED [ 75%]
+tests/integration/test_accounting_api.py::test_listing_reversal_and_not_found PASSED [100%]
+
+=================================== PASSES ====================================
+============================== slowest durations ==============================
+0.80s setup    tests/integration/test_accounting_api.py::test_listing_reversal_and_not_found
+0.52s setup    tests/integration/test_accounting_api.py::test_create_replay_conflict_and_detail
+0.41s setup    tests/integration/test_accounting_api.py::test_cors_allows_accounting_idempotency_header
+0.35s setup    tests/integration/test_accounting_api.py::test_admin_only_and_input_balance_validation
+0.09s call     tests/integration/test_accounting_api.py::test_listing_reversal_and_not_found
+0.09s call     tests/integration/test_accounting_api.py::test_admin_only_and_input_balance_validation
+0.05s call     tests/integration/test_accounting_api.py::test_create_replay_conflict_and_detail
+0.01s call     tests/integration/test_accounting_api.py::test_cors_allows_accounting_idempotency_header
+
+(4 durations < 0.005s hidden.  Use -vv to show these durations.)
+=========================== short test summary info ===========================
+PASSED tests/integration/test_accounting_api.py::test_create_replay_conflict_and_detail
+PASSED tests/integration/test_accounting_api.py::test_admin_only_and_input_balance_validation
+PASSED tests/integration/test_accounting_api.py::test_cors_allows_accounting_idempotency_header
+PASSED tests/integration/test_accounting_api.py::test_listing_reversal_and_not_found
+============================== 4 passed in 6.83s ==============================

@@ -1,0 +1,33 @@
+Archivo de pruebas : tests/unit/domain/test_commercial_inventory_policy.py
+Tipo               : unitarias
+Comando            : python -m pytest tests/unit/domain/test_commercial_inventory_policy.py -v -rA --durations=0
+Código de salida   : 0 (todas aprobadas)
+Fecha de corrida   : 2026-12-16
+==============================================================================
+
+============================= test session starts =============================
+platform win32 -- Python 3.12.14, pytest-8.4.2, pluggy-1.6.0 -- <repo-backend>\.venv\Scripts\python.exe
+rootdir: <repo-backend>
+configfile: pytest.ini
+plugins: anyio-4.15.1, langsmith-0.14.1, platformdirs-4.14.3
+collecting ... collected 6 items
+
+tests/unit/domain/test_commercial_inventory_policy.py::test_available_stock_subtracts_all_active_reservations PASSED [ 16%]
+tests/unit/domain/test_commercial_inventory_policy.py::test_available_stock_rejects_invalid_or_overreserved_balances[-1-0] PASSED [ 33%]
+tests/unit/domain/test_commercial_inventory_policy.py::test_available_stock_rejects_invalid_or_overreserved_balances[4--1] PASSED [ 50%]
+tests/unit/domain/test_commercial_inventory_policy.py::test_available_stock_rejects_invalid_or_overreserved_balances[3-4] PASSED [ 66%]
+tests/unit/domain/test_commercial_inventory_policy.py::test_available_stock_rejects_invalid_or_overreserved_balances[True-0] PASSED [ 83%]
+tests/unit/domain/test_commercial_inventory_policy.py::test_available_stock_rejects_invalid_or_overreserved_balances[4-False] PASSED [100%]
+
+=================================== PASSES ====================================
+============================== slowest durations ==============================
+
+(18 durations < 0.005s hidden.  Use -vv to show these durations.)
+=========================== short test summary info ===========================
+PASSED tests/unit/domain/test_commercial_inventory_policy.py::test_available_stock_subtracts_all_active_reservations
+PASSED tests/unit/domain/test_commercial_inventory_policy.py::test_available_stock_rejects_invalid_or_overreserved_balances[-1-0]
+PASSED tests/unit/domain/test_commercial_inventory_policy.py::test_available_stock_rejects_invalid_or_overreserved_balances[4--1]
+PASSED tests/unit/domain/test_commercial_inventory_policy.py::test_available_stock_rejects_invalid_or_overreserved_balances[3-4]
+PASSED tests/unit/domain/test_commercial_inventory_policy.py::test_available_stock_rejects_invalid_or_overreserved_balances[True-0]
+PASSED tests/unit/domain/test_commercial_inventory_policy.py::test_available_stock_rejects_invalid_or_overreserved_balances[4-False]
+============================== 6 passed in 0.04s ==============================

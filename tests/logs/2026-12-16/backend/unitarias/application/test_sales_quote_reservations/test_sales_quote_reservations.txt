@@ -1,0 +1,27 @@
+Archivo de pruebas : tests/unit/application/test_sales_quote_reservations.py
+Tipo               : unitarias
+Comando            : python -m pytest tests/unit/application/test_sales_quote_reservations.py -v -rA --durations=0
+Código de salida   : 0 (todas aprobadas)
+Fecha de corrida   : 2026-12-16
+==============================================================================
+
+============================= test session starts =============================
+platform win32 -- Python 3.12.14, pytest-8.4.2, pluggy-1.6.0 -- <repo-backend>\.venv\Scripts\python.exe
+rootdir: <repo-backend>
+configfile: pytest.ini
+plugins: anyio-4.15.1, langsmith-0.14.1, platformdirs-4.14.3
+collecting ... collected 3 items
+
+tests/unit/application/test_sales_quote_reservations.py::test_acceptance_requires_pending_quote_and_future_timezone_aware_expiry PASSED [ 33%]
+tests/unit/application/test_sales_quote_reservations.py::test_acceptance_refuses_service_quote_and_invalid_identity PASSED [ 66%]
+tests/unit/application/test_sales_quote_reservations.py::test_acceptance_use_case_passes_identity_and_idempotency_key_to_writer PASSED [100%]
+
+=================================== PASSES ====================================
+============================== slowest durations ==============================
+
+(9 durations < 0.005s hidden.  Use -vv to show these durations.)
+=========================== short test summary info ===========================
+PASSED tests/unit/application/test_sales_quote_reservations.py::test_acceptance_requires_pending_quote_and_future_timezone_aware_expiry
+PASSED tests/unit/application/test_sales_quote_reservations.py::test_acceptance_refuses_service_quote_and_invalid_identity
+PASSED tests/unit/application/test_sales_quote_reservations.py::test_acceptance_use_case_passes_identity_and_idempotency_key_to_writer
+============================== 3 passed in 0.08s ==============================

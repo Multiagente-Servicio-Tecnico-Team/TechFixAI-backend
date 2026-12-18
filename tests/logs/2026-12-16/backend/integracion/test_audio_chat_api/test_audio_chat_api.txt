@@ -1,0 +1,42 @@
+Archivo de pruebas : tests/integration/test_audio_chat_api.py
+Tipo               : integracion
+Comando            : python -m pytest tests/integration/test_audio_chat_api.py -v -rA --durations=0
+Código de salida   : 0 (todas aprobadas)
+Fecha de corrida   : 2026-12-16
+==============================================================================
+
+============================= test session starts =============================
+platform win32 -- Python 3.12.14, pytest-8.4.2, pluggy-1.6.0 -- <repo-backend>\.venv\Scripts\python.exe
+rootdir: <repo-backend>
+configfile: pytest.ini
+plugins: anyio-4.15.1, langsmith-0.14.1, platformdirs-4.14.3
+collecting ... collected 7 items
+
+tests/integration/test_audio_chat_api.py::test_audio_route_requires_session_and_transcribes_into_selected_pattern PASSED [ 14%]
+tests/integration/test_audio_chat_api.py::test_audio_then_text_continue_same_conversation_and_idempotent_retry PASSED [ 28%]
+tests/integration/test_audio_chat_api.py::test_audio_disabled_is_recoverable_and_does_not_run_provider_or_pattern PASSED [ 42%]
+tests/integration/test_audio_chat_api.py::test_audio_invalid_type_empty_transcript_and_provider_errors_do_not_start_a_turn PASSED [ 57%]
+tests/integration/test_audio_chat_api.py::test_audio_size_and_duration_limits_fail_before_provider PASSED [ 71%]
+tests/integration/test_audio_chat_api.py::test_incremental_body_cap_rejects_excess_multipart_payload PASSED [ 85%]
+tests/integration/test_audio_chat_api.py::test_audio_quota_is_checked_before_the_sixth_transcription PASSED [100%]
+
+=================================== PASSES ====================================
+============================== slowest durations ==============================
+0.41s call     tests/integration/test_audio_chat_api.py::test_audio_invalid_type_empty_transcript_and_provider_errors_do_not_start_a_turn
+0.16s call     tests/integration/test_audio_chat_api.py::test_audio_size_and_duration_limits_fail_before_provider
+0.14s call     tests/integration/test_audio_chat_api.py::test_audio_route_requires_session_and_transcribes_into_selected_pattern
+0.11s call     tests/integration/test_audio_chat_api.py::test_audio_quota_is_checked_before_the_sixth_transcription
+0.10s call     tests/integration/test_audio_chat_api.py::test_audio_then_text_continue_same_conversation_and_idempotent_retry
+0.08s call     tests/integration/test_audio_chat_api.py::test_audio_disabled_is_recoverable_and_does_not_run_provider_or_pattern
+0.07s call     tests/integration/test_audio_chat_api.py::test_incremental_body_cap_rejects_excess_multipart_payload
+
+(14 durations < 0.005s hidden.  Use -vv to show these durations.)
+=========================== short test summary info ===========================
+PASSED tests/integration/test_audio_chat_api.py::test_audio_route_requires_session_and_transcribes_into_selected_pattern
+PASSED tests/integration/test_audio_chat_api.py::test_audio_then_text_continue_same_conversation_and_idempotent_retry
+PASSED tests/integration/test_audio_chat_api.py::test_audio_disabled_is_recoverable_and_does_not_run_provider_or_pattern
+PASSED tests/integration/test_audio_chat_api.py::test_audio_invalid_type_empty_transcript_and_provider_errors_do_not_start_a_turn
+PASSED tests/integration/test_audio_chat_api.py::test_audio_size_and_duration_limits_fail_before_provider
+PASSED tests/integration/test_audio_chat_api.py::test_incremental_body_cap_rejects_excess_multipart_payload
+PASSED tests/integration/test_audio_chat_api.py::test_audio_quota_is_checked_before_the_sixth_transcription
+============================== 7 passed in 2.21s ==============================

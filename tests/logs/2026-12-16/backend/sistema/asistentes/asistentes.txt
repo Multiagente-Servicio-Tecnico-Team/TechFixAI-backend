@@ -1,0 +1,13 @@
+Prueba contra el sistema en marcha : asistentes
+Tipo                              : sistema
+Fecha de corrida                  : 2026-12-16
+==============================================================================
+
+OK    cliente       hierarchical   200   3243 ms  'Con la información disponible todavía no es posible identificar la causa exacta. El ticket TCK-C2755871AF0E ya'
+OK    cliente       orchestrator   200   1557 ms  'Con la información disponible todavía no es posible identificar la causa exacta. El ticket TCK-7AEA49AB564F ya'
+OK    cliente       decentralized  200   8682 ms  'Con la información disponible todavía no es posible identificar la causa exacta. El ticket TCK-6D7AB008E62B ya'
+OK    administrador hierarchical   200    918 ms  'La consulta de inventario devolvió 1 resultado.'
+OK    administrador orchestrator   200  16199 ms  'La consulta de inventario devolvió 1 resultado.'
+OK    administrador decentralized  200  17088 ms  'La consulta de inventario devolvió 1 resultado.'
+
+6 de 6 respuestas correctas

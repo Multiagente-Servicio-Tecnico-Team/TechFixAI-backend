@@ -1,0 +1,36 @@
+Archivo de pruebas : tests/integration/test_inventory_api.py
+Tipo               : integracion
+Comando            : python -m pytest tests/integration/test_inventory_api.py -v -rA --durations=0
+Código de salida   : 0 (todas aprobadas)
+Fecha de corrida   : 2026-12-16
+==============================================================================
+
+============================= test session starts =============================
+platform win32 -- Python 3.12.14, pytest-8.4.2, pluggy-1.6.0 -- <repo-backend>\.venv\Scripts\python.exe
+rootdir: <repo-backend>
+configfile: pytest.ini
+plugins: anyio-4.15.1, langsmith-0.14.1, platformdirs-4.14.3
+collecting ... collected 4 items
+
+tests/integration/test_inventory_api.py::test_list_categories_and_staff_authorization PASSED [ 25%]
+tests/integration/test_inventory_api.py::test_create_duplicate_invalid_and_list_round_trip PASSED [ 50%]
+tests/integration/test_inventory_api.py::test_update_preserves_code_and_delete_respects_quote_fk PASSED [ 75%]
+tests/integration/test_inventory_api.py::test_inventory_put_cors_preflight_allows_frontend_origin PASSED [100%]
+
+=================================== PASSES ====================================
+============================== slowest durations ==============================
+0.15s setup    tests/integration/test_inventory_api.py::test_list_categories_and_staff_authorization
+0.11s call     tests/integration/test_inventory_api.py::test_update_preserves_code_and_delete_respects_quote_fk
+0.09s setup    tests/integration/test_inventory_api.py::test_update_preserves_code_and_delete_respects_quote_fk
+0.09s call     tests/integration/test_inventory_api.py::test_list_categories_and_staff_authorization
+0.09s setup    tests/integration/test_inventory_api.py::test_inventory_put_cors_preflight_allows_frontend_origin
+0.08s call     tests/integration/test_inventory_api.py::test_create_duplicate_invalid_and_list_round_trip
+0.08s setup    tests/integration/test_inventory_api.py::test_create_duplicate_invalid_and_list_round_trip
+
+(5 durations < 0.005s hidden.  Use -vv to show these durations.)
+=========================== short test summary info ===========================
+PASSED tests/integration/test_inventory_api.py::test_list_categories_and_staff_authorization
+PASSED tests/integration/test_inventory_api.py::test_create_duplicate_invalid_and_list_round_trip
+PASSED tests/integration/test_inventory_api.py::test_update_preserves_code_and_delete_respects_quote_fk
+PASSED tests/integration/test_inventory_api.py::test_inventory_put_cors_preflight_allows_frontend_origin
+============================== 4 passed in 1.82s ==============================

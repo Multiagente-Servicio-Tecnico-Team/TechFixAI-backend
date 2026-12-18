@@ -1,0 +1,39 @@
+Archivo de pruebas : tests/unit/application/test_warranty_logistics.py
+Tipo               : unitarias
+Comando            : python -m pytest tests/unit/application/test_warranty_logistics.py -v -rA --durations=0
+Código de salida   : 0 (todas aprobadas)
+Fecha de corrida   : 2026-12-16
+==============================================================================
+
+============================= test session starts =============================
+platform win32 -- Python 3.12.14, pytest-8.4.2, pluggy-1.6.0 -- <repo-backend>\.venv\Scripts\python.exe
+rootdir: <repo-backend>
+configfile: pytest.ini
+plugins: anyio-4.15.1, langsmith-0.14.1, platformdirs-4.14.3
+collecting ... collected 9 items
+
+tests/unit/application/test_warranty_logistics.py::test_warranty_lookup_hides_other_customers PASSED [ 11%]
+tests/unit/application/test_warranty_logistics.py::test_warranty_claim_requires_owned_active_policy_and_records_once PASSED [ 22%]
+tests/unit/application/test_warranty_logistics.py::test_ineligible_warranty_claim_performs_zero_writes[mutation0] PASSED [ 33%]
+tests/unit/application/test_warranty_logistics.py::test_ineligible_warranty_claim_performs_zero_writes[mutation1] PASSED [ 44%]
+tests/unit/application/test_warranty_logistics.py::test_ineligible_warranty_claim_performs_zero_writes[mutation2] PASSED [ 55%]
+tests/unit/application/test_warranty_logistics.py::test_logistics_requires_customer_owned_ticket_context_and_courier_details PASSED [ 66%]
+tests/unit/application/test_warranty_logistics.py::test_invalid_logistics_input_performs_zero_writes[0-31-PHYSICAL_STORE] PASSED [ 77%]
+tests/unit/application/test_warranty_logistics.py::test_invalid_logistics_input_performs_zero_writes[41-0-PHYSICAL_STORE] PASSED [ 88%]
+tests/unit/application/test_warranty_logistics.py::test_invalid_logistics_input_performs_zero_writes[41-31-UNKNOWN] PASSED [100%]
+
+=================================== PASSES ====================================
+============================== slowest durations ==============================
+
+(27 durations < 0.005s hidden.  Use -vv to show these durations.)
+=========================== short test summary info ===========================
+PASSED tests/unit/application/test_warranty_logistics.py::test_warranty_lookup_hides_other_customers
+PASSED tests/unit/application/test_warranty_logistics.py::test_warranty_claim_requires_owned_active_policy_and_records_once
+PASSED tests/unit/application/test_warranty_logistics.py::test_ineligible_warranty_claim_performs_zero_writes[mutation0]
+PASSED tests/unit/application/test_warranty_logistics.py::test_ineligible_warranty_claim_performs_zero_writes[mutation1]
+PASSED tests/unit/application/test_warranty_logistics.py::test_ineligible_warranty_claim_performs_zero_writes[mutation2]
+PASSED tests/unit/application/test_warranty_logistics.py::test_logistics_requires_customer_owned_ticket_context_and_courier_details
+PASSED tests/unit/application/test_warranty_logistics.py::test_invalid_logistics_input_performs_zero_writes[0-31-PHYSICAL_STORE]
+PASSED tests/unit/application/test_warranty_logistics.py::test_invalid_logistics_input_performs_zero_writes[41-0-PHYSICAL_STORE]
+PASSED tests/unit/application/test_warranty_logistics.py::test_invalid_logistics_input_performs_zero_writes[41-31-UNKNOWN]
+============================== 9 passed in 0.04s ==============================

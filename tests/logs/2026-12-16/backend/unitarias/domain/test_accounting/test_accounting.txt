@@ -1,0 +1,47 @@
+Archivo de pruebas : tests/unit/domain/test_accounting.py
+Tipo               : unitarias
+Comando            : python -m pytest tests/unit/domain/test_accounting.py -v -rA --durations=0
+Código de salida   : 0 (todas aprobadas)
+Fecha de corrida   : 2026-12-16
+==============================================================================
+
+============================= test session starts =============================
+platform win32 -- Python 3.12.14, pytest-8.4.2, pluggy-1.6.0 -- <repo-backend>\.venv\Scripts\python.exe
+rootdir: <repo-backend>
+configfile: pytest.ini
+plugins: anyio-4.15.1, langsmith-0.14.1, platformdirs-4.14.3
+collecting ... collected 13 items
+
+tests/unit/domain/test_accounting.py::test_balanced_decimal_entry_is_accepted PASSED [  7%]
+tests/unit/domain/test_accounting.py::test_invalid_entries_are_rejected[draft0] PASSED [ 15%]
+tests/unit/domain/test_accounting.py::test_invalid_entries_are_rejected[draft1] PASSED [ 23%]
+tests/unit/domain/test_accounting.py::test_invalid_entries_are_rejected[draft2] PASSED [ 30%]
+tests/unit/domain/test_accounting.py::test_invalid_entries_are_rejected[draft3] PASSED [ 38%]
+tests/unit/domain/test_accounting.py::test_unbalanced_entry_is_rejected PASSED [ 46%]
+tests/unit/domain/test_accounting.py::test_field_limits_and_numeric_precision_are_enforced[draft0] PASSED [ 53%]
+tests/unit/domain/test_accounting.py::test_field_limits_and_numeric_precision_are_enforced[draft1] PASSED [ 61%]
+tests/unit/domain/test_accounting.py::test_field_limits_and_numeric_precision_are_enforced[draft2] PASSED [ 69%]
+tests/unit/domain/test_accounting.py::test_field_limits_and_numeric_precision_are_enforced[draft3] PASSED [ 76%]
+tests/unit/domain/test_accounting.py::test_field_limits_and_numeric_precision_are_enforced[draft4] PASSED [ 84%]
+tests/unit/domain/test_accounting.py::test_field_limits_and_numeric_precision_are_enforced[draft5] PASSED [ 92%]
+tests/unit/domain/test_accounting.py::test_reverse_lines_swaps_debit_and_credit PASSED [100%]
+
+=================================== PASSES ====================================
+============================== slowest durations ==============================
+
+(39 durations < 0.005s hidden.  Use -vv to show these durations.)
+=========================== short test summary info ===========================
+PASSED tests/unit/domain/test_accounting.py::test_balanced_decimal_entry_is_accepted
+PASSED tests/unit/domain/test_accounting.py::test_invalid_entries_are_rejected[draft0]
+PASSED tests/unit/domain/test_accounting.py::test_invalid_entries_are_rejected[draft1]
+PASSED tests/unit/domain/test_accounting.py::test_invalid_entries_are_rejected[draft2]
+PASSED tests/unit/domain/test_accounting.py::test_invalid_entries_are_rejected[draft3]
+PASSED tests/unit/domain/test_accounting.py::test_unbalanced_entry_is_rejected
+PASSED tests/unit/domain/test_accounting.py::test_field_limits_and_numeric_precision_are_enforced[draft0]
+PASSED tests/unit/domain/test_accounting.py::test_field_limits_and_numeric_precision_are_enforced[draft1]
+PASSED tests/unit/domain/test_accounting.py::test_field_limits_and_numeric_precision_are_enforced[draft2]
+PASSED tests/unit/domain/test_accounting.py::test_field_limits_and_numeric_precision_are_enforced[draft3]
+PASSED tests/unit/domain/test_accounting.py::test_field_limits_and_numeric_precision_are_enforced[draft4]
+PASSED tests/unit/domain/test_accounting.py::test_field_limits_and_numeric_precision_are_enforced[draft5]
+PASSED tests/unit/domain/test_accounting.py::test_reverse_lines_swaps_debit_and_credit
+============================= 13 passed in 0.05s ==============================

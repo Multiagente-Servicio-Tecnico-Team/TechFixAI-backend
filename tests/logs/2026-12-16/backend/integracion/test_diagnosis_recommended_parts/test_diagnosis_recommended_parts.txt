@@ -1,0 +1,45 @@
+Archivo de pruebas : tests/integration/test_diagnosis_recommended_parts.py
+Tipo               : integracion
+Comando            : python -m pytest tests/integration/test_diagnosis_recommended_parts.py -v -rA --durations=0
+Código de salida   : 0 (todas aprobadas)
+Fecha de corrida   : 2026-12-16
+==============================================================================
+
+============================= test session starts =============================
+platform win32 -- Python 3.12.14, pytest-8.4.2, pluggy-1.6.0 -- <repo-backend>\.venv\Scripts\python.exe
+rootdir: <repo-backend>
+configfile: pytest.ini
+plugins: anyio-4.15.1, langsmith-0.14.1, platformdirs-4.14.3
+collecting ... collected 9 items
+
+tests/integration/test_diagnosis_recommended_parts.py::test_without_recommended_parts_only_the_diagnosis_is_saved PASSED [ 11%]
+tests/integration/test_diagnosis_recommended_parts.py::test_recommended_parts_are_listed_after_the_diagnosis PASSED [ 22%]
+tests/integration/test_diagnosis_recommended_parts.py::test_persist_diagnosis_writes_combined_text_to_the_ticket PASSED [ 33%]
+tests/integration/test_diagnosis_recommended_parts.py::test_every_pattern_stores_recommended_parts_on_the_ticket[with-parts-hierarchical] PASSED [ 44%]
+tests/integration/test_diagnosis_recommended_parts.py::test_every_pattern_stores_recommended_parts_on_the_ticket[with-parts-orchestrator] PASSED [ 55%]
+tests/integration/test_diagnosis_recommended_parts.py::test_every_pattern_stores_recommended_parts_on_the_ticket[with-parts-decentralized] PASSED [ 66%]
+tests/integration/test_diagnosis_recommended_parts.py::test_every_pattern_stores_recommended_parts_on_the_ticket[ticket-only-hierarchical] PASSED [ 77%]
+tests/integration/test_diagnosis_recommended_parts.py::test_every_pattern_stores_recommended_parts_on_the_ticket[ticket-only-orchestrator] PASSED [ 88%]
+tests/integration/test_diagnosis_recommended_parts.py::test_every_pattern_stores_recommended_parts_on_the_ticket[ticket-only-decentralized] PASSED [100%]
+
+=================================== PASSES ====================================
+============================== slowest durations ==============================
+0.08s call     tests/integration/test_diagnosis_recommended_parts.py::test_every_pattern_stores_recommended_parts_on_the_ticket[with-parts-hierarchical]
+0.05s call     tests/integration/test_diagnosis_recommended_parts.py::test_every_pattern_stores_recommended_parts_on_the_ticket[ticket-only-hierarchical]
+0.04s call     tests/integration/test_diagnosis_recommended_parts.py::test_every_pattern_stores_recommended_parts_on_the_ticket[ticket-only-decentralized]
+0.04s call     tests/integration/test_diagnosis_recommended_parts.py::test_every_pattern_stores_recommended_parts_on_the_ticket[ticket-only-orchestrator]
+0.04s call     tests/integration/test_diagnosis_recommended_parts.py::test_every_pattern_stores_recommended_parts_on_the_ticket[with-parts-orchestrator]
+0.04s call     tests/integration/test_diagnosis_recommended_parts.py::test_every_pattern_stores_recommended_parts_on_the_ticket[with-parts-decentralized]
+
+(21 durations < 0.005s hidden.  Use -vv to show these durations.)
+=========================== short test summary info ===========================
+PASSED tests/integration/test_diagnosis_recommended_parts.py::test_without_recommended_parts_only_the_diagnosis_is_saved
+PASSED tests/integration/test_diagnosis_recommended_parts.py::test_recommended_parts_are_listed_after_the_diagnosis
+PASSED tests/integration/test_diagnosis_recommended_parts.py::test_persist_diagnosis_writes_combined_text_to_the_ticket
+PASSED tests/integration/test_diagnosis_recommended_parts.py::test_every_pattern_stores_recommended_parts_on_the_ticket[with-parts-hierarchical]
+PASSED tests/integration/test_diagnosis_recommended_parts.py::test_every_pattern_stores_recommended_parts_on_the_ticket[with-parts-orchestrator]
+PASSED tests/integration/test_diagnosis_recommended_parts.py::test_every_pattern_stores_recommended_parts_on_the_ticket[with-parts-decentralized]
+PASSED tests/integration/test_diagnosis_recommended_parts.py::test_every_pattern_stores_recommended_parts_on_the_ticket[ticket-only-hierarchical]
+PASSED tests/integration/test_diagnosis_recommended_parts.py::test_every_pattern_stores_recommended_parts_on_the_ticket[ticket-only-orchestrator]
+PASSED tests/integration/test_diagnosis_recommended_parts.py::test_every_pattern_stores_recommended_parts_on_the_ticket[ticket-only-decentralized]
+============================== 9 passed in 1.68s ==============================

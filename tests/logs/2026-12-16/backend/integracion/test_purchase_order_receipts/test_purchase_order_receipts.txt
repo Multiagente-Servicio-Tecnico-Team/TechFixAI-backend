@@ -1,0 +1,38 @@
+Archivo de pruebas : tests/integration/test_purchase_order_receipts.py
+Tipo               : integracion
+Comando            : python -m pytest tests/integration/test_purchase_order_receipts.py -v -rA --durations=0
+Código de salida   : 0 (todas aprobadas)
+Fecha de corrida   : 2026-12-16
+==============================================================================
+
+============================= test session starts =============================
+platform win32 -- Python 3.12.14, pytest-8.4.2, pluggy-1.6.0 -- <repo-backend>\.venv\Scripts\python.exe
+rootdir: <repo-backend>
+configfile: pytest.ini
+plugins: anyio-4.15.1, langsmith-0.14.1, platformdirs-4.14.3
+collecting ... collected 6 items
+
+tests/integration/test_purchase_order_receipts.py::test_receipt_requires_idempotency_key_and_positive_integer_lines PASSED [ 16%]
+tests/integration/test_purchase_order_receipts.py::test_order_receipt_returns_created_then_idempotent_replay PASSED [ 33%]
+tests/integration/test_purchase_order_receipts.py::test_free_text_receipt_has_no_stock_movement_and_changed_key_payload_conflicts PASSED [ 50%]
+tests/integration/test_purchase_order_receipts.py::test_draft_order_cannot_be_received PASSED [ 66%]
+tests/integration/test_purchase_order_receipts.py::test_order_receipt_history_is_available PASSED [ 83%]
+tests/integration/test_purchase_order_receipts.py::test_purchase_order_migration_schema_is_present SKIPPED [100%]
+
+=================================== PASSES ====================================
+============================== slowest durations ==============================
+0.07s call     tests/integration/test_purchase_order_receipts.py::test_receipt_requires_idempotency_key_and_positive_integer_lines
+0.04s call     tests/integration/test_purchase_order_receipts.py::test_order_receipt_returns_created_then_idempotent_replay
+0.02s call     tests/integration/test_purchase_order_receipts.py::test_free_text_receipt_has_no_stock_movement_and_changed_key_payload_conflicts
+0.02s call     tests/integration/test_purchase_order_receipts.py::test_order_receipt_history_is_available
+0.02s call     tests/integration/test_purchase_order_receipts.py::test_draft_order_cannot_be_received
+
+(12 durations < 0.005s hidden.  Use -vv to show these durations.)
+=========================== short test summary info ===========================
+PASSED tests/integration/test_purchase_order_receipts.py::test_receipt_requires_idempotency_key_and_positive_integer_lines
+PASSED tests/integration/test_purchase_order_receipts.py::test_order_receipt_returns_created_then_idempotent_replay
+PASSED tests/integration/test_purchase_order_receipts.py::test_free_text_receipt_has_no_stock_movement_and_changed_key_payload_conflicts
+PASSED tests/integration/test_purchase_order_receipts.py::test_draft_order_cannot_be_received
+PASSED tests/integration/test_purchase_order_receipts.py::test_order_receipt_history_is_available
+SKIPPED [1] tests\integration\test_purchase_order_receipts.py:137: Define PURCHASE_ORDER_TEST_DATABASE_URL para las pruebas de órdenes.
+======================== 5 passed, 1 skipped in 0.59s =========================

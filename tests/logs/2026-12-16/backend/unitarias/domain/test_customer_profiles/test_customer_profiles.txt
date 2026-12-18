@@ -1,0 +1,49 @@
+Archivo de pruebas : tests/unit/domain/test_customer_profiles.py
+Tipo               : unitarias
+Comando            : python -m pytest tests/unit/domain/test_customer_profiles.py -v -rA --durations=0
+Código de salida   : 0 (todas aprobadas)
+Fecha de corrida   : 2026-12-16
+==============================================================================
+
+============================= test session starts =============================
+platform win32 -- Python 3.12.14, pytest-8.4.2, pluggy-1.6.0 -- <repo-backend>\.venv\Scripts\python.exe
+rootdir: <repo-backend>
+configfile: pytest.ini
+plugins: anyio-4.15.1, langsmith-0.14.1, platformdirs-4.14.3
+collecting ... collected 14 items
+
+tests/unit/domain/test_customer_profiles.py::test_manual_profile_has_no_access_account_and_email_is_optional PASSED [  7%]
+tests/unit/domain/test_customer_profiles.py::test_portal_profile_requires_verified_account_reference PASSED [ 14%]
+tests/unit/domain/test_customer_profiles.py::test_profile_requires_nonempty_name_and_valid_phone[values0] PASSED [ 21%]
+tests/unit/domain/test_customer_profiles.py::test_profile_requires_nonempty_name_and_valid_phone[values1] PASSED [ 28%]
+tests/unit/domain/test_customer_profiles.py::test_duplicate_contact_values_are_not_rejected_or_merged PASSED [ 35%]
+tests/unit/domain/test_customer_profiles.py::test_profile_accepts_optional_identity_document[DNI-46027897] PASSED [ 42%]
+tests/unit/domain/test_customer_profiles.py::test_profile_accepts_optional_identity_document[RUC-20601030013] PASSED [ 50%]
+tests/unit/domain/test_customer_profiles.py::test_profile_accepts_optional_identity_document[None-None] PASSED [ 57%]
+tests/unit/domain/test_customer_profiles.py::test_profile_rejects_invalid_identity_documents[DNI-1234567] PASSED [ 64%]
+tests/unit/domain/test_customer_profiles.py::test_profile_rejects_invalid_identity_documents[DNI-1234567A] PASSED [ 71%]
+tests/unit/domain/test_customer_profiles.py::test_profile_rejects_invalid_identity_documents[RUC-12345678] PASSED [ 78%]
+tests/unit/domain/test_customer_profiles.py::test_profile_rejects_invalid_identity_documents[RUC-2060103001A] PASSED [ 85%]
+tests/unit/domain/test_customer_profiles.py::test_profile_rejects_invalid_identity_documents[PASSPORT-A1234567] PASSED [ 92%]
+tests/unit/domain/test_customer_profiles.py::test_profile_rejects_invalid_identity_documents[DNI-None] PASSED [100%]
+
+=================================== PASSES ====================================
+============================== slowest durations ==============================
+
+(42 durations < 0.005s hidden.  Use -vv to show these durations.)
+=========================== short test summary info ===========================
+PASSED tests/unit/domain/test_customer_profiles.py::test_manual_profile_has_no_access_account_and_email_is_optional
+PASSED tests/unit/domain/test_customer_profiles.py::test_portal_profile_requires_verified_account_reference
+PASSED tests/unit/domain/test_customer_profiles.py::test_profile_requires_nonempty_name_and_valid_phone[values0]
+PASSED tests/unit/domain/test_customer_profiles.py::test_profile_requires_nonempty_name_and_valid_phone[values1]
+PASSED tests/unit/domain/test_customer_profiles.py::test_duplicate_contact_values_are_not_rejected_or_merged
+PASSED tests/unit/domain/test_customer_profiles.py::test_profile_accepts_optional_identity_document[DNI-46027897]
+PASSED tests/unit/domain/test_customer_profiles.py::test_profile_accepts_optional_identity_document[RUC-20601030013]
+PASSED tests/unit/domain/test_customer_profiles.py::test_profile_accepts_optional_identity_document[None-None]
+PASSED tests/unit/domain/test_customer_profiles.py::test_profile_rejects_invalid_identity_documents[DNI-1234567]
+PASSED tests/unit/domain/test_customer_profiles.py::test_profile_rejects_invalid_identity_documents[DNI-1234567A]
+PASSED tests/unit/domain/test_customer_profiles.py::test_profile_rejects_invalid_identity_documents[RUC-12345678]
+PASSED tests/unit/domain/test_customer_profiles.py::test_profile_rejects_invalid_identity_documents[RUC-2060103001A]
+PASSED tests/unit/domain/test_customer_profiles.py::test_profile_rejects_invalid_identity_documents[PASSPORT-A1234567]
+PASSED tests/unit/domain/test_customer_profiles.py::test_profile_rejects_invalid_identity_documents[DNI-None]
+============================= 14 passed in 0.09s ==============================

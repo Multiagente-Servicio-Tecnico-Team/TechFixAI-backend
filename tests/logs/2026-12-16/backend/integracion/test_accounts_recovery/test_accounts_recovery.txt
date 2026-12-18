@@ -1,0 +1,89 @@
+Archivo de pruebas : tests/integration/test_accounts_recovery.py
+Tipo               : integracion
+Comando            : python -m pytest tests/integration/test_accounts_recovery.py -v -rA --durations=0
+Código de salida   : 0 (todas aprobadas)
+Fecha de corrida   : 2026-12-16
+==============================================================================
+
+============================= test session starts =============================
+platform win32 -- Python 3.12.14, pytest-8.4.2, pluggy-1.6.0 -- <repo-backend>\.venv\Scripts\python.exe
+rootdir: <repo-backend>
+configfile: pytest.ini
+plugins: anyio-4.15.1, langsmith-0.14.1, platformdirs-4.14.3
+collecting ... collected 17 items
+
+tests/integration/test_accounts_recovery.py::test_same_response_whether_or_not_account_exists PASSED [  5%]
+tests/integration/test_accounts_recovery.py::test_stores_only_token_hash_and_sends_link PASSED [ 11%]
+tests/integration/test_accounts_recovery.py::test_invalid_email_returns_422 PASSED [ 17%]
+tests/integration/test_accounts_recovery.py::test_inactive_account_gets_no_email PASSED [ 23%]
+tests/integration/test_accounts_recovery.py::test_request_limit_per_email PASSED [ 29%]
+tests/integration/test_accounts_recovery.py::test_email_failure_does_not_change_response PASSED [ 35%]
+tests/integration/test_accounts_recovery.py::test_reset_makes_only_new_password_valid PASSED [ 41%]
+tests/integration/test_accounts_recovery.py::test_link_can_be_used_only_once PASSED [ 47%]
+tests/integration/test_accounts_recovery.py::test_only_latest_requested_link_is_valid PASSED [ 52%]
+tests/integration/test_accounts_recovery.py::test_expired_link PASSED    [ 58%]
+tests/integration/test_accounts_recovery.py::test_unknown_token PASSED   [ 64%]
+tests/integration/test_accounts_recovery.py::test_weak_password_does_not_consume_link PASSED [ 70%]
+tests/integration/test_accounts_recovery.py::test_account_deactivated_after_requesting_link PASSED [ 76%]
+tests/integration/test_accounts_recovery.py::test_reset_closes_open_sessions PASSED [ 82%]
+tests/integration/test_accounts_recovery.py::test_reset_clears_failed_attempts PASSED [ 88%]
+tests/integration/test_accounts_recovery.py::test_outbox_saves_email_to_file PASSED [ 94%]
+tests/integration/test_accounts_recovery.py::test_template_escapes_name PASSED [100%]
+
+=================================== PASSES ====================================
+_________________ test_email_failure_does_not_change_response _________________
+------------------------------ Captured log call ------------------------------
+ERROR    app.accounts.mailer:mailer.py:51 Could not send the password reset email.
+============================== slowest durations ==============================
+0.11s setup    tests/integration/test_accounts_recovery.py::test_same_response_whether_or_not_account_exists
+0.07s call     tests/integration/test_accounts_recovery.py::test_reset_clears_failed_attempts
+0.05s call     tests/integration/test_accounts_recovery.py::test_reset_closes_open_sessions
+0.04s call     tests/integration/test_accounts_recovery.py::test_request_limit_per_email
+0.04s call     tests/integration/test_accounts_recovery.py::test_reset_makes_only_new_password_valid
+0.03s call     tests/integration/test_accounts_recovery.py::test_only_latest_requested_link_is_valid
+0.03s call     tests/integration/test_accounts_recovery.py::test_weak_password_does_not_consume_link
+0.03s call     tests/integration/test_accounts_recovery.py::test_link_can_be_used_only_once
+0.03s call     tests/integration/test_accounts_recovery.py::test_expired_link
+0.02s setup    tests/integration/test_accounts_recovery.py::test_expired_link
+0.02s setup    tests/integration/test_accounts_recovery.py::test_reset_clears_failed_attempts
+0.02s setup    tests/integration/test_accounts_recovery.py::test_invalid_email_returns_422
+0.02s setup    tests/integration/test_accounts_recovery.py::test_inactive_account_gets_no_email
+0.02s setup    tests/integration/test_accounts_recovery.py::test_account_deactivated_after_requesting_link
+0.02s setup    tests/integration/test_accounts_recovery.py::test_stores_only_token_hash_and_sends_link
+0.02s setup    tests/integration/test_accounts_recovery.py::test_email_failure_does_not_change_response
+0.02s setup    tests/integration/test_accounts_recovery.py::test_reset_closes_open_sessions
+0.02s setup    tests/integration/test_accounts_recovery.py::test_only_latest_requested_link_is_valid
+0.02s setup    tests/integration/test_accounts_recovery.py::test_unknown_token
+0.02s setup    tests/integration/test_accounts_recovery.py::test_reset_makes_only_new_password_valid
+0.02s setup    tests/integration/test_accounts_recovery.py::test_weak_password_does_not_consume_link
+0.02s setup    tests/integration/test_accounts_recovery.py::test_link_can_be_used_only_once
+0.02s setup    tests/integration/test_accounts_recovery.py::test_request_limit_per_email
+0.02s call     tests/integration/test_accounts_recovery.py::test_same_response_whether_or_not_account_exists
+0.02s call     tests/integration/test_accounts_recovery.py::test_account_deactivated_after_requesting_link
+0.01s call     tests/integration/test_accounts_recovery.py::test_outbox_saves_email_to_file
+0.01s call     tests/integration/test_accounts_recovery.py::test_email_failure_does_not_change_response
+0.01s call     tests/integration/test_accounts_recovery.py::test_stores_only_token_hash_and_sends_link
+0.01s call     tests/integration/test_accounts_recovery.py::test_inactive_account_gets_no_email
+0.01s call     tests/integration/test_accounts_recovery.py::test_unknown_token
+0.01s call     tests/integration/test_accounts_recovery.py::test_invalid_email_returns_422
+
+(20 durations < 0.005s hidden.  Use -vv to show these durations.)
+=========================== short test summary info ===========================
+PASSED tests/integration/test_accounts_recovery.py::test_same_response_whether_or_not_account_exists
+PASSED tests/integration/test_accounts_recovery.py::test_stores_only_token_hash_and_sends_link
+PASSED tests/integration/test_accounts_recovery.py::test_invalid_email_returns_422
+PASSED tests/integration/test_accounts_recovery.py::test_inactive_account_gets_no_email
+PASSED tests/integration/test_accounts_recovery.py::test_request_limit_per_email
+PASSED tests/integration/test_accounts_recovery.py::test_email_failure_does_not_change_response
+PASSED tests/integration/test_accounts_recovery.py::test_reset_makes_only_new_password_valid
+PASSED tests/integration/test_accounts_recovery.py::test_link_can_be_used_only_once
+PASSED tests/integration/test_accounts_recovery.py::test_only_latest_requested_link_is_valid
+PASSED tests/integration/test_accounts_recovery.py::test_expired_link
+PASSED tests/integration/test_accounts_recovery.py::test_unknown_token
+PASSED tests/integration/test_accounts_recovery.py::test_weak_password_does_not_consume_link
+PASSED tests/integration/test_accounts_recovery.py::test_account_deactivated_after_requesting_link
+PASSED tests/integration/test_accounts_recovery.py::test_reset_closes_open_sessions
+PASSED tests/integration/test_accounts_recovery.py::test_reset_clears_failed_attempts
+PASSED tests/integration/test_accounts_recovery.py::test_outbox_saves_email_to_file
+PASSED tests/integration/test_accounts_recovery.py::test_template_escapes_name
+============================= 17 passed in 1.32s ==============================

@@ -1,0 +1,30 @@
+Archivo de pruebas : tests/integration/test_tracing.py
+Tipo               : integracion
+Comando            : python -m pytest tests/integration/test_tracing.py -v -rA --durations=0
+Código de salida   : 0 (todas aprobadas)
+Fecha de corrida   : 2026-12-16
+==============================================================================
+
+============================= test session starts =============================
+platform win32 -- Python 3.12.14, pytest-8.4.2, pluggy-1.6.0 -- <repo-backend>\.venv\Scripts\python.exe
+rootdir: <repo-backend>
+configfile: pytest.ini
+plugins: anyio-4.15.1, langsmith-0.14.1, platformdirs-4.14.3
+collecting ... collected 3 items
+
+tests/integration/test_tracing.py::test_correlated_agents_and_tools PASSED [ 33%]
+tests/integration/test_tracing.py::test_failure_excludes_exception_secret PASSED [ 66%]
+tests/integration/test_tracing.py::test_concurrent_execution_isolation PASSED [100%]
+
+=================================== PASSES ====================================
+============================== slowest durations ==============================
+0.04s call     tests/integration/test_tracing.py::test_concurrent_execution_isolation
+0.03s call     tests/integration/test_tracing.py::test_correlated_agents_and_tools
+0.02s call     tests/integration/test_tracing.py::test_failure_excludes_exception_secret
+
+(6 durations < 0.005s hidden.  Use -vv to show these durations.)
+=========================== short test summary info ===========================
+PASSED tests/integration/test_tracing.py::test_correlated_agents_and_tools
+PASSED tests/integration/test_tracing.py::test_failure_excludes_exception_secret
+PASSED tests/integration/test_tracing.py::test_concurrent_execution_isolation
+============================== 3 passed in 0.70s ==============================

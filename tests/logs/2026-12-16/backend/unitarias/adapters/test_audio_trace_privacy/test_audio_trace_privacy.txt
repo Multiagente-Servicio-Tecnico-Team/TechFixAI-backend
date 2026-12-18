@@ -1,0 +1,31 @@
+Archivo de pruebas : tests/unit/adapters/test_audio_trace_privacy.py
+Tipo               : unitarias
+Comando            : python -m pytest tests/unit/adapters/test_audio_trace_privacy.py -v -rA --durations=0
+Código de salida   : 0 (todas aprobadas)
+Fecha de corrida   : 2026-12-16
+==============================================================================
+
+============================= test session starts =============================
+platform win32 -- Python 3.12.14, pytest-8.4.2, pluggy-1.6.0 -- <repo-backend>\.venv\Scripts\python.exe
+rootdir: <repo-backend>
+configfile: pytest.ini
+plugins: anyio-4.15.1, langsmith-0.14.1, platformdirs-4.14.3
+collecting ... collected 5 items
+
+tests/unit/adapters/test_audio_trace_privacy.py::test_audio_respects_configured_langsmith_visibility[False-False] PASSED [ 20%]
+tests/unit/adapters/test_audio_trace_privacy.py::test_audio_respects_configured_langsmith_visibility[False-True] PASSED [ 40%]
+tests/unit/adapters/test_audio_trace_privacy.py::test_audio_respects_configured_langsmith_visibility[True-False] PASSED [ 60%]
+tests/unit/adapters/test_audio_trace_privacy.py::test_audio_respects_configured_langsmith_visibility[True-True] PASSED [ 80%]
+tests/unit/adapters/test_audio_trace_privacy.py::test_trace_error_redaction_drops_provider_text PASSED [100%]
+
+=================================== PASSES ====================================
+============================== slowest durations ==============================
+
+(15 durations < 0.005s hidden.  Use -vv to show these durations.)
+=========================== short test summary info ===========================
+PASSED tests/unit/adapters/test_audio_trace_privacy.py::test_audio_respects_configured_langsmith_visibility[False-False]
+PASSED tests/unit/adapters/test_audio_trace_privacy.py::test_audio_respects_configured_langsmith_visibility[False-True]
+PASSED tests/unit/adapters/test_audio_trace_privacy.py::test_audio_respects_configured_langsmith_visibility[True-False]
+PASSED tests/unit/adapters/test_audio_trace_privacy.py::test_audio_respects_configured_langsmith_visibility[True-True]
+PASSED tests/unit/adapters/test_audio_trace_privacy.py::test_trace_error_redaction_drops_provider_text
+============================== 5 passed in 0.04s ==============================

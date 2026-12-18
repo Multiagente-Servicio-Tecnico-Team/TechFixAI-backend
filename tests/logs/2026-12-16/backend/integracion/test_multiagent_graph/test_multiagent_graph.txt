@@ -1,0 +1,108 @@
+Archivo de pruebas : tests/integration/test_multiagent_graph.py
+Tipo               : integracion
+Comando            : python -m pytest tests/integration/test_multiagent_graph.py -v -rA --durations=0
+Código de salida   : 0 (todas aprobadas)
+Fecha de corrida   : 2026-12-16
+==============================================================================
+
+============================= test session starts =============================
+platform win32 -- Python 3.12.14, pytest-8.4.2, pluggy-1.6.0 -- <repo-backend>\.venv\Scripts\python.exe
+rootdir: <repo-backend>
+configfile: pytest.ini
+plugins: anyio-4.15.1, langsmith-0.14.1, platformdirs-4.14.3
+collecting ... collected 32 items
+
+tests/integration/test_multiagent_graph.py::MultiagentGraphTests::test_calculates_totals_without_floating_point_arithmetic PASSED [  3%]
+tests/integration/test_multiagent_graph.py::MultiagentGraphTests::test_clarification_does_not_create_ticket PASSED [  6%]
+tests/integration/test_multiagent_graph.py::MultiagentGraphTests::test_confirmation_accepts_quote_for_existing_service_ticket PASSED [  9%]
+tests/integration/test_multiagent_graph.py::MultiagentGraphTests::test_declined_diagnostic_quote_does_not_persist PASSED [ 12%]
+tests/integration/test_multiagent_graph.py::MultiagentGraphTests::test_declining_suggestion_does_not_persist_data PASSED [ 15%]
+tests/integration/test_multiagent_graph.py::MultiagentGraphTests::test_diagnosis_quote_allows_fixed_labor_without_parts PASSED [ 18%]
+tests/integration/test_multiagent_graph.py::MultiagentGraphTests::test_explicit_quote_decision_overrides_model_classification PASSED [ 21%]
+tests/integration/test_multiagent_graph.py::MultiagentGraphTests::test_fixed_maintenance_price_change_requires_a_new_confirmation PASSED [ 25%]
+tests/integration/test_multiagent_graph.py::MultiagentGraphTests::test_hierarchical_package_exports_public_graph_api PASSED [ 28%]
+tests/integration/test_multiagent_graph.py::MultiagentGraphTests::test_intake_and_diagnosis_normalize_null_parts_to_empty_lists PASSED [ 31%]
+tests/integration/test_multiagent_graph.py::MultiagentGraphTests::test_intake_schema_accepts_provider_response_above_previous_limit PASSED [ 34%]
+tests/integration/test_multiagent_graph.py::MultiagentGraphTests::test_lists_multiple_available_options_and_continues_after_code_selection PASSED [ 37%]
+tests/integration/test_multiagent_graph.py::MultiagentGraphTests::test_quote_rejects_zero_price_parts PASSED [ 40%]
+tests/integration/test_multiagent_graph.py::MultiagentGraphTests::test_ram_manual_candidate_lists_only_ram_variants_and_waits_for_selection PASSED [ 43%]
+tests/integration/test_multiagent_graph.py::MultiagentGraphTests::test_reports_explicitly_when_requested_part_and_alternatives_are_out_of_stock PASSED [ 46%]
+tests/integration/test_multiagent_graph.py::MultiagentGraphTests::test_requires_customer_record_before_creating_ticket PASSED [ 50%]
+tests/integration/test_multiagent_graph.py::MultiagentGraphTests::test_selected_manual_alternative_is_the_only_catalog_item_quoted PASSED [ 53%]
+tests/integration/test_multiagent_graph.py::MultiagentGraphTests::test_service_intake_falls_back_to_original_message_when_summary_is_missing PASSED [ 56%]
+tests/integration/test_multiagent_graph.py::MultiagentGraphTests::test_service_intake_requests_details_without_message_fallback PASSED [ 59%]
+tests/integration/test_multiagent_graph.py::MultiagentGraphTests::test_settings_reject_unknown_labor_task_type PASSED [ 62%]
+tests/integration/test_multiagent_graph.py::MultiagentGraphTests::test_slow_applications_with_unconfirmed_cause_checks_manual_ssd_candidate PASSED [ 65%]
+tests/integration/test_multiagent_graph.py::MultiagentGraphTests::test_software_support_persists_software_diagnosis_on_intake_ticket PASSED [ 68%]
+tests/integration/test_multiagent_graph.py::MultiagentGraphTests::test_stock_change_requires_a_new_confirmation PASSED [ 71%]
+tests/integration/test_multiagent_graph.py::MultiagentGraphTests::test_stock_shortage_keeps_intake_ticket_without_quote PASSED [ 75%]
+tests/integration/test_multiagent_graph.py::MultiagentGraphTests::test_suggests_rag_diagnosis_after_intake_ticket_is_created PASSED [ 78%]
+tests/integration/test_multiagent_graph.py::MultiagentGraphTests::test_suggests_single_in_stock_ssd_capacity_alternative PASSED [ 81%]
+tests/integration/test_multiagent_graph.py::MultiagentGraphTests::test_unclear_confirmation_keeps_pending_suggestion PASSED [ 84%]
+tests/integration/test_multiagent_graph.py::MultiagentGraphTests::test_unique_fuzzy_fan_match_still_offers_other_family_variants PASSED [ 87%]
+tests/integration/test_multiagent_graph.py::MultiagentGraphTests::test_unknown_case_does_not_use_model_generated_parts PASSED [ 90%]
+tests/integration/test_multiagent_graph.py::MultiagentGraphTests::test_unknown_manual_case_quotes_diagnostic_fee_without_parts PASSED [ 93%]
+tests/integration/test_multiagent_graph.py::MultiagentGraphTests::test_unresolved_manual_alternatives_do_not_create_a_quote PASSED [ 96%]
+tests/integration/test_multiagent_graph.py::MultiagentGraphTests::test_zero_catalog_price_does_not_produce_or_persist_a_quote PASSED [100%]
+
+=================================== PASSES ====================================
+============================== slowest durations ==============================
+0.10s call     tests/integration/test_multiagent_graph.py::MultiagentGraphTests::test_stock_change_requires_a_new_confirmation
+0.06s call     tests/integration/test_multiagent_graph.py::MultiagentGraphTests::test_lists_multiple_available_options_and_continues_after_code_selection
+0.06s call     tests/integration/test_multiagent_graph.py::MultiagentGraphTests::test_confirmation_accepts_quote_for_existing_service_ticket
+0.06s call     tests/integration/test_multiagent_graph.py::MultiagentGraphTests::test_explicit_quote_decision_overrides_model_classification
+0.06s call     tests/integration/test_multiagent_graph.py::MultiagentGraphTests::test_fixed_maintenance_price_change_requires_a_new_confirmation
+0.06s call     tests/integration/test_multiagent_graph.py::MultiagentGraphTests::test_clarification_does_not_create_ticket
+0.05s call     tests/integration/test_multiagent_graph.py::MultiagentGraphTests::test_unknown_manual_case_quotes_diagnostic_fee_without_parts
+0.05s call     tests/integration/test_multiagent_graph.py::MultiagentGraphTests::test_slow_applications_with_unconfirmed_cause_checks_manual_ssd_candidate
+0.05s call     tests/integration/test_multiagent_graph.py::MultiagentGraphTests::test_ram_manual_candidate_lists_only_ram_variants_and_waits_for_selection
+0.05s call     tests/integration/test_multiagent_graph.py::MultiagentGraphTests::test_intake_and_diagnosis_normalize_null_parts_to_empty_lists
+0.05s call     tests/integration/test_multiagent_graph.py::MultiagentGraphTests::test_declining_suggestion_does_not_persist_data
+0.05s call     tests/integration/test_multiagent_graph.py::MultiagentGraphTests::test_unclear_confirmation_keeps_pending_suggestion
+0.05s call     tests/integration/test_multiagent_graph.py::MultiagentGraphTests::test_declined_diagnostic_quote_does_not_persist
+0.05s call     tests/integration/test_multiagent_graph.py::MultiagentGraphTests::test_software_support_persists_software_diagnosis_on_intake_ticket
+0.05s call     tests/integration/test_multiagent_graph.py::MultiagentGraphTests::test_selected_manual_alternative_is_the_only_catalog_item_quoted
+0.04s call     tests/integration/test_multiagent_graph.py::MultiagentGraphTests::test_suggests_single_in_stock_ssd_capacity_alternative
+0.04s call     tests/integration/test_multiagent_graph.py::MultiagentGraphTests::test_suggests_rag_diagnosis_after_intake_ticket_is_created
+0.04s call     tests/integration/test_multiagent_graph.py::MultiagentGraphTests::test_unresolved_manual_alternatives_do_not_create_a_quote
+0.04s call     tests/integration/test_multiagent_graph.py::MultiagentGraphTests::test_reports_explicitly_when_requested_part_and_alternatives_are_out_of_stock
+0.04s call     tests/integration/test_multiagent_graph.py::MultiagentGraphTests::test_unknown_case_does_not_use_model_generated_parts
+0.04s call     tests/integration/test_multiagent_graph.py::MultiagentGraphTests::test_zero_catalog_price_does_not_produce_or_persist_a_quote
+0.04s call     tests/integration/test_multiagent_graph.py::MultiagentGraphTests::test_stock_shortage_keeps_intake_ticket_without_quote
+0.03s call     tests/integration/test_multiagent_graph.py::MultiagentGraphTests::test_requires_customer_record_before_creating_ticket
+
+(73 durations < 0.005s hidden.  Use -vv to show these durations.)
+=========================== short test summary info ===========================
+PASSED tests/integration/test_multiagent_graph.py::MultiagentGraphTests::test_calculates_totals_without_floating_point_arithmetic
+PASSED tests/integration/test_multiagent_graph.py::MultiagentGraphTests::test_clarification_does_not_create_ticket
+PASSED tests/integration/test_multiagent_graph.py::MultiagentGraphTests::test_confirmation_accepts_quote_for_existing_service_ticket
+PASSED tests/integration/test_multiagent_graph.py::MultiagentGraphTests::test_declined_diagnostic_quote_does_not_persist
+PASSED tests/integration/test_multiagent_graph.py::MultiagentGraphTests::test_declining_suggestion_does_not_persist_data
+PASSED tests/integration/test_multiagent_graph.py::MultiagentGraphTests::test_diagnosis_quote_allows_fixed_labor_without_parts
+PASSED tests/integration/test_multiagent_graph.py::MultiagentGraphTests::test_explicit_quote_decision_overrides_model_classification
+PASSED tests/integration/test_multiagent_graph.py::MultiagentGraphTests::test_fixed_maintenance_price_change_requires_a_new_confirmation
+PASSED tests/integration/test_multiagent_graph.py::MultiagentGraphTests::test_hierarchical_package_exports_public_graph_api
+PASSED tests/integration/test_multiagent_graph.py::MultiagentGraphTests::test_intake_and_diagnosis_normalize_null_parts_to_empty_lists
+PASSED tests/integration/test_multiagent_graph.py::MultiagentGraphTests::test_intake_schema_accepts_provider_response_above_previous_limit
+PASSED tests/integration/test_multiagent_graph.py::MultiagentGraphTests::test_lists_multiple_available_options_and_continues_after_code_selection
+PASSED tests/integration/test_multiagent_graph.py::MultiagentGraphTests::test_quote_rejects_zero_price_parts
+PASSED tests/integration/test_multiagent_graph.py::MultiagentGraphTests::test_ram_manual_candidate_lists_only_ram_variants_and_waits_for_selection
+PASSED tests/integration/test_multiagent_graph.py::MultiagentGraphTests::test_reports_explicitly_when_requested_part_and_alternatives_are_out_of_stock
+PASSED tests/integration/test_multiagent_graph.py::MultiagentGraphTests::test_requires_customer_record_before_creating_ticket
+PASSED tests/integration/test_multiagent_graph.py::MultiagentGraphTests::test_selected_manual_alternative_is_the_only_catalog_item_quoted
+PASSED tests/integration/test_multiagent_graph.py::MultiagentGraphTests::test_service_intake_falls_back_to_original_message_when_summary_is_missing
+PASSED tests/integration/test_multiagent_graph.py::MultiagentGraphTests::test_service_intake_requests_details_without_message_fallback
+PASSED tests/integration/test_multiagent_graph.py::MultiagentGraphTests::test_settings_reject_unknown_labor_task_type
+PASSED tests/integration/test_multiagent_graph.py::MultiagentGraphTests::test_slow_applications_with_unconfirmed_cause_checks_manual_ssd_candidate
+PASSED tests/integration/test_multiagent_graph.py::MultiagentGraphTests::test_software_support_persists_software_diagnosis_on_intake_ticket
+PASSED tests/integration/test_multiagent_graph.py::MultiagentGraphTests::test_stock_change_requires_a_new_confirmation
+PASSED tests/integration/test_multiagent_graph.py::MultiagentGraphTests::test_stock_shortage_keeps_intake_ticket_without_quote
+PASSED tests/integration/test_multiagent_graph.py::MultiagentGraphTests::test_suggests_rag_diagnosis_after_intake_ticket_is_created
+PASSED tests/integration/test_multiagent_graph.py::MultiagentGraphTests::test_suggests_single_in_stock_ssd_capacity_alternative
+PASSED tests/integration/test_multiagent_graph.py::MultiagentGraphTests::test_unclear_confirmation_keeps_pending_suggestion
+PASSED tests/integration/test_multiagent_graph.py::MultiagentGraphTests::test_unique_fuzzy_fan_match_still_offers_other_family_variants
+PASSED tests/integration/test_multiagent_graph.py::MultiagentGraphTests::test_unknown_case_does_not_use_model_generated_parts
+PASSED tests/integration/test_multiagent_graph.py::MultiagentGraphTests::test_unknown_manual_case_quotes_diagnostic_fee_without_parts
+PASSED tests/integration/test_multiagent_graph.py::MultiagentGraphTests::test_unresolved_manual_alternatives_do_not_create_a_quote
+PASSED tests/integration/test_multiagent_graph.py::MultiagentGraphTests::test_zero_catalog_price_does_not_produce_or_persist_a_quote
+============================= 32 passed in 2.12s ==============================

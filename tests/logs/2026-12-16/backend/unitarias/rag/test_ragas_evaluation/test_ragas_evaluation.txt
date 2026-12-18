@@ -1,0 +1,17 @@
+Archivo de pruebas : tests/unit/rag/test_ragas_evaluation.py
+Tipo               : unitarias
+Comando            : python -m pytest tests/unit/rag/test_ragas_evaluation.py -v -rA --durations=0
+Código de salida   : 5 (sin pruebas o error de ejecución)
+Fecha de corrida   : 2026-12-16
+==============================================================================
+
+============================= test session starts =============================
+platform win32 -- Python 3.12.14, pytest-8.4.2, pluggy-1.6.0 -- <repo-backend>\.venv\Scripts\python.exe
+rootdir: <repo-backend>
+configfile: pytest.ini
+plugins: anyio-4.15.1, langsmith-0.14.1, platformdirs-4.14.3
+collecting ... collected 0 items / 1 skipped
+
+=========================== short test summary info ===========================
+SKIPPED [1] tests\unit\rag\test_ragas_evaluation.py:15: could not import 'ragas': No module named 'ragas'
+============================= 1 skipped in 0.16s ==============================

@@ -1,0 +1,53 @@
+Archivo de pruebas : tests/unit/rag/test_rag_baseline.py
+Tipo               : unitarias
+Comando            : python -m pytest tests/unit/rag/test_rag_baseline.py -v -rA --durations=0
+Código de salida   : 0 (todas aprobadas)
+Fecha de corrida   : 2026-12-16
+==============================================================================
+
+============================= test session starts =============================
+platform win32 -- Python 3.12.14, pytest-8.4.2, pluggy-1.6.0 -- <repo-backend>\.venv\Scripts\python.exe
+rootdir: <repo-backend>
+configfile: pytest.ini
+plugins: anyio-4.15.1, langsmith-0.14.1, platformdirs-4.14.3
+collecting ... collected 15 items
+
+tests/unit/rag/test_rag_baseline.py::test_retrieval_can_be_scored_even_if_generation_failed PASSED [  6%]
+tests/unit/rag/test_rag_baseline.py::test_response_without_context_keeps_reference_metrics_applicable PASSED [ 13%]
+tests/unit/rag/test_rag_baseline.py::test_controls_do_not_receive_invented_reference_scores PASSED [ 20%]
+tests/unit/rag/test_rag_baseline.py::test_component_without_output_is_not_mislabeled_as_pending_generation PASSED [ 26%]
+tests/unit/rag/test_rag_baseline.py::test_selection_preserves_dataset_order_and_rejects_unknown_ids PASSED [ 33%]
+tests/unit/rag/test_rag_baseline.py::test_spanish_tokenizer_preserves_diacritics_codes_and_decomposed_unicode PASSED [ 40%]
+tests/unit/rag/test_rag_baseline.py::test_rouge_keeps_negation_and_exact_text_matches SKIPPED [ 46%]
+tests/unit/rag/test_rag_baseline.py::test_bleu_uses_corpus_statistics_instead_of_sentence_average SKIPPED [ 53%]
+tests/unit/rag/test_rag_baseline.py::test_historical_120b_is_rejected_for_20b_generation SKIPPED [ 60%]
+tests/unit/rag/test_rag_baseline.py::test_generation_configuration_changes_are_rejected PASSED [ 66%]
+tests/unit/rag/test_rag_baseline.py::test_context_recorder_forwards_original_messages_and_method PASSED [ 73%]
+tests/unit/rag/test_rag_baseline.py::test_resume_does_not_generate_completed_cases SKIPPED [ 80%]
+tests/unit/rag/test_rag_baseline.py::test_extended_metrics_api_uses_reference_precision_and_f1 SKIPPED [ 86%]
+tests/unit/rag/test_rag_baseline.py::test_relevance_uses_three_cache_slots_and_reuses_them_on_resume SKIPPED [ 93%]
+tests/unit/rag/test_rag_baseline.py::test_summary_exposes_missing_scores_and_does_not_hide_retrieval_failure PASSED [100%]
+
+=================================== PASSES ====================================
+============================== slowest durations ==============================
+0.01s call     tests/unit/rag/test_rag_baseline.py::test_summary_exposes_missing_scores_and_does_not_hide_retrieval_failure
+0.01s call     tests/unit/rag/test_rag_baseline.py::test_context_recorder_forwards_original_messages_and_method
+
+(43 durations < 0.005s hidden.  Use -vv to show these durations.)
+=========================== short test summary info ===========================
+PASSED tests/unit/rag/test_rag_baseline.py::test_retrieval_can_be_scored_even_if_generation_failed
+PASSED tests/unit/rag/test_rag_baseline.py::test_response_without_context_keeps_reference_metrics_applicable
+PASSED tests/unit/rag/test_rag_baseline.py::test_controls_do_not_receive_invented_reference_scores
+PASSED tests/unit/rag/test_rag_baseline.py::test_component_without_output_is_not_mislabeled_as_pending_generation
+PASSED tests/unit/rag/test_rag_baseline.py::test_selection_preserves_dataset_order_and_rejects_unknown_ids
+PASSED tests/unit/rag/test_rag_baseline.py::test_spanish_tokenizer_preserves_diacritics_codes_and_decomposed_unicode
+PASSED tests/unit/rag/test_rag_baseline.py::test_generation_configuration_changes_are_rejected
+PASSED tests/unit/rag/test_rag_baseline.py::test_context_recorder_forwards_original_messages_and_method
+PASSED tests/unit/rag/test_rag_baseline.py::test_summary_exposes_missing_scores_and_does_not_hide_retrieval_failure
+SKIPPED [1] tests\unit\rag\test_rag_baseline.py:60: could not import 'rouge_score': No module named 'rouge_score'
+SKIPPED [1] tests\unit\rag\test_rag_baseline.py:68: could not import 'sacrebleu': No module named 'sacrebleu'
+SKIPPED [1] tests\unit\rag\test_rag_baseline.py:80: could not import 'ragas': No module named 'ragas'
+SKIPPED [1] tests\unit\rag\test_rag_baseline.py:121: could not import 'ragas': No module named 'ragas'
+SKIPPED [1] tests\unit\rag\test_rag_baseline.py:147: could not import 'ragas': No module named 'ragas'
+SKIPPED [1] tests\unit\rag\test_rag_baseline.py:160: could not import 'ragas': No module named 'ragas'
+======================== 9 passed, 6 skipped in 0.09s =========================

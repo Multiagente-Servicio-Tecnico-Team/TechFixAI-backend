@@ -1,0 +1,30 @@
+Archivo de pruebas : tests/unit/rag/test_shared_retriever.py
+Tipo               : unitarias
+Comando            : python -m pytest tests/unit/rag/test_shared_retriever.py -v -rA --durations=0
+Código de salida   : 0 (todas aprobadas)
+Fecha de corrida   : 2026-12-16
+==============================================================================
+
+============================= test session starts =============================
+platform win32 -- Python 3.12.14, pytest-8.4.2, pluggy-1.6.0 -- <repo-backend>\.venv\Scripts\python.exe
+rootdir: <repo-backend>
+configfile: pytest.ini
+plugins: anyio-4.15.1, langsmith-0.14.1, platformdirs-4.14.3
+collecting ... collected 4 items
+
+tests/unit/rag/test_shared_retriever.py::test_retrieval_returns_source_provenance_and_filters_demo_content PASSED [ 25%]
+tests/unit/rag/test_shared_retriever.py::test_lexical_codes_match_exactly_and_irrelevant_queries_abstain PASSED [ 50%]
+tests/unit/rag/test_shared_retriever.py::test_markdown_sources_come_from_the_single_reviewed_corpus PASSED [ 75%]
+tests/unit/rag/test_shared_retriever.py::test_vector_relevance_is_preserved_and_low_relevance_abstains PASSED [100%]
+
+=================================== PASSES ====================================
+============================== slowest durations ==============================
+0.15s call     tests/unit/rag/test_shared_retriever.py::test_vector_relevance_is_preserved_and_low_relevance_abstains
+
+(11 durations < 0.005s hidden.  Use -vv to show these durations.)
+=========================== short test summary info ===========================
+PASSED tests/unit/rag/test_shared_retriever.py::test_retrieval_returns_source_provenance_and_filters_demo_content
+PASSED tests/unit/rag/test_shared_retriever.py::test_lexical_codes_match_exactly_and_irrelevant_queries_abstain
+PASSED tests/unit/rag/test_shared_retriever.py::test_markdown_sources_come_from_the_single_reviewed_corpus
+PASSED tests/unit/rag/test_shared_retriever.py::test_vector_relevance_is_preserved_and_low_relevance_abstains
+============================== 4 passed in 0.23s ==============================

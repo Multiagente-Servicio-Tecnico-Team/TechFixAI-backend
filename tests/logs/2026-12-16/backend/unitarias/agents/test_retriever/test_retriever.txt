@@ -1,0 +1,37 @@
+Archivo de pruebas : tests/unit/agents/test_retriever.py
+Tipo               : unitarias
+Comando            : python -m pytest tests/unit/agents/test_retriever.py -v -rA --durations=0
+Código de salida   : 0 (todas aprobadas)
+Fecha de corrida   : 2026-12-16
+==============================================================================
+
+============================= test session starts =============================
+platform win32 -- Python 3.12.14, pytest-8.4.2, pluggy-1.6.0 -- <repo-backend>\.venv\Scripts\python.exe
+rootdir: <repo-backend>
+configfile: pytest.ini
+plugins: anyio-4.15.1, langsmith-0.14.1, platformdirs-4.14.3
+collecting ... collected 7 items
+
+tests/unit/agents/test_retriever.py::MarkdownKnowledgeRetrieverTests::test_alternatives_require_choosing_one_catalog_identifier PASSED [ 14%]
+tests/unit/agents/test_retriever.py::MarkdownKnowledgeRetrieverTests::test_context_contains_manual_guidance_but_no_prices PASSED [ 28%]
+tests/unit/agents/test_retriever.py::MarkdownKnowledgeRetrieverTests::test_limit_must_be_positive PASSED [ 42%]
+tests/unit/agents/test_retriever.py::MarkdownKnowledgeRetrieverTests::test_no_unrelated_documents_are_returned PASSED [ 57%]
+tests/unit/agents/test_retriever.py::MarkdownKnowledgeRetrieverTests::test_recovers_battery_case_across_accents_and_synonyms PASSED [ 71%]
+tests/unit/agents/test_retriever.py::MarkdownKnowledgeRetrieverTests::test_recovers_ssd_case_for_laptop_slow_to_open_applications PASSED [ 85%]
+tests/unit/agents/test_retriever.py::MarkdownKnowledgeRetrieverTests::test_recovers_storage_case_from_spanish_symptoms PASSED [100%]
+
+=================================== PASSES ====================================
+============================== slowest durations ==============================
+0.01s call     tests/unit/agents/test_retriever.py::MarkdownKnowledgeRetrieverTests::test_recovers_storage_case_from_spanish_symptoms
+0.01s call     tests/unit/agents/test_retriever.py::MarkdownKnowledgeRetrieverTests::test_alternatives_require_choosing_one_catalog_identifier
+
+(19 durations < 0.005s hidden.  Use -vv to show these durations.)
+=========================== short test summary info ===========================
+PASSED tests/unit/agents/test_retriever.py::MarkdownKnowledgeRetrieverTests::test_alternatives_require_choosing_one_catalog_identifier
+PASSED tests/unit/agents/test_retriever.py::MarkdownKnowledgeRetrieverTests::test_context_contains_manual_guidance_but_no_prices
+PASSED tests/unit/agents/test_retriever.py::MarkdownKnowledgeRetrieverTests::test_limit_must_be_positive
+PASSED tests/unit/agents/test_retriever.py::MarkdownKnowledgeRetrieverTests::test_no_unrelated_documents_are_returned
+PASSED tests/unit/agents/test_retriever.py::MarkdownKnowledgeRetrieverTests::test_recovers_battery_case_across_accents_and_synonyms
+PASSED tests/unit/agents/test_retriever.py::MarkdownKnowledgeRetrieverTests::test_recovers_ssd_case_for_laptop_slow_to_open_applications
+PASSED tests/unit/agents/test_retriever.py::MarkdownKnowledgeRetrieverTests::test_recovers_storage_case_from_spanish_symptoms
+============================== 7 passed in 1.25s ==============================

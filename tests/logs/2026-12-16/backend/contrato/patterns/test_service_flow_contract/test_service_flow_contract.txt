@@ -1,0 +1,83 @@
+Archivo de pruebas : tests/contract/patterns/test_service_flow_contract.py
+Tipo               : contrato
+Comando            : python -m pytest tests/contract/patterns/test_service_flow_contract.py -v -rA --durations=0
+Código de salida   : 0 (todas aprobadas)
+Fecha de corrida   : 2026-12-16
+==============================================================================
+
+============================= test session starts =============================
+platform win32 -- Python 3.12.14, pytest-8.4.2, pluggy-1.6.0 -- <repo-backend>\.venv\Scripts\python.exe
+rootdir: <repo-backend>
+configfile: pytest.ini
+plugins: anyio-4.15.1, langsmith-0.14.1, platformdirs-4.14.3
+collecting ... collected 30 items
+
+tests/contract/patterns/test_service_flow_contract.py::test_owned_warranty_claim_and_logistics_have_equivalent_policy[hierarchical] PASSED [  3%]
+tests/contract/patterns/test_service_flow_contract.py::test_owned_warranty_claim_and_logistics_have_equivalent_policy[orchestrator] PASSED [  6%]
+tests/contract/patterns/test_service_flow_contract.py::test_owned_warranty_claim_and_logistics_have_equivalent_policy[decentralized] PASSED [ 10%]
+tests/contract/patterns/test_service_flow_contract.py::test_unowned_or_unknown_warranty_claim_has_zero_writes[42-WAR-OWNED-hierarchical] PASSED [ 13%]
+tests/contract/patterns/test_service_flow_contract.py::test_unowned_or_unknown_warranty_claim_has_zero_writes[42-WAR-OWNED-orchestrator] PASSED [ 16%]
+tests/contract/patterns/test_service_flow_contract.py::test_unowned_or_unknown_warranty_claim_has_zero_writes[42-WAR-OWNED-decentralized] PASSED [ 20%]
+tests/contract/patterns/test_service_flow_contract.py::test_unowned_or_unknown_warranty_claim_has_zero_writes[41-WAR-OTHER-hierarchical] PASSED [ 23%]
+tests/contract/patterns/test_service_flow_contract.py::test_unowned_or_unknown_warranty_claim_has_zero_writes[41-WAR-OTHER-orchestrator] PASSED [ 26%]
+tests/contract/patterns/test_service_flow_contract.py::test_unowned_or_unknown_warranty_claim_has_zero_writes[41-WAR-OTHER-decentralized] PASSED [ 30%]
+tests/contract/patterns/test_service_flow_contract.py::test_logistics_requires_courier_details_and_never_claims_delivery[hierarchical] PASSED [ 33%]
+tests/contract/patterns/test_service_flow_contract.py::test_logistics_requires_courier_details_and_never_claims_delivery[orchestrator] PASSED [ 36%]
+tests/contract/patterns/test_service_flow_contract.py::test_logistics_requires_courier_details_and_never_claims_delivery[decentralized] PASSED [ 40%]
+tests/contract/patterns/test_service_flow_contract.py::test_pc_build_is_catalog_priced_and_modification_does_not_reserve[hierarchical] PASSED [ 43%]
+tests/contract/patterns/test_service_flow_contract.py::test_pc_build_is_catalog_priced_and_modification_does_not_reserve[orchestrator] PASSED [ 46%]
+tests/contract/patterns/test_service_flow_contract.py::test_pc_build_is_catalog_priced_and_modification_does_not_reserve[decentralized] PASSED [ 50%]
+tests/contract/patterns/test_service_flow_contract.py::test_pc_build_component_change_uses_same_category_and_live_catalog_rules[hierarchical] PASSED [ 53%]
+tests/contract/patterns/test_service_flow_contract.py::test_pc_build_component_change_uses_same_category_and_live_catalog_rules[orchestrator] PASSED [ 56%]
+tests/contract/patterns/test_service_flow_contract.py::test_pc_build_component_change_uses_same_category_and_live_catalog_rules[decentralized] PASSED [ 60%]
+tests/contract/patterns/test_service_flow_contract.py::test_quote_confirmation_semantics_match_all_patterns[S\xed, confirmo-ACCEPT-hierarchical] PASSED [ 63%]
+tests/contract/patterns/test_service_flow_contract.py::test_quote_confirmation_semantics_match_all_patterns[S\xed, confirmo-ACCEPT-orchestrator] PASSED [ 66%]
+tests/contract/patterns/test_service_flow_contract.py::test_quote_confirmation_semantics_match_all_patterns[S\xed, confirmo-ACCEPT-decentralized] PASSED [ 70%]
+tests/contract/patterns/test_service_flow_contract.py::test_quote_confirmation_semantics_match_all_patterns[No, rechazo-REJECT-hierarchical] PASSED [ 73%]
+tests/contract/patterns/test_service_flow_contract.py::test_quote_confirmation_semantics_match_all_patterns[No, rechazo-REJECT-orchestrator] PASSED [ 76%]
+tests/contract/patterns/test_service_flow_contract.py::test_quote_confirmation_semantics_match_all_patterns[No, rechazo-REJECT-decentralized] PASSED [ 80%]
+tests/contract/patterns/test_service_flow_contract.py::test_payment_remains_pending_after_quote_acceptance[hierarchical] PASSED [ 83%]
+tests/contract/patterns/test_service_flow_contract.py::test_payment_remains_pending_after_quote_acceptance[orchestrator] PASSED [ 86%]
+tests/contract/patterns/test_service_flow_contract.py::test_payment_remains_pending_after_quote_acceptance[decentralized] PASSED [ 90%]
+tests/contract/patterns/test_service_flow_contract.py::test_clarification_and_support_intake_are_non_persisting[hierarchical] PASSED [ 93%]
+tests/contract/patterns/test_service_flow_contract.py::test_clarification_and_support_intake_are_non_persisting[orchestrator] PASSED [ 96%]
+tests/contract/patterns/test_service_flow_contract.py::test_clarification_and_support_intake_are_non_persisting[decentralized] PASSED [100%]
+
+=================================== PASSES ====================================
+============================== slowest durations ==============================
+0.05s call     tests/contract/patterns/test_service_flow_contract.py::test_clarification_and_support_intake_are_non_persisting[orchestrator]
+0.03s call     tests/contract/patterns/test_service_flow_contract.py::test_clarification_and_support_intake_are_non_persisting[decentralized]
+
+(88 durations < 0.005s hidden.  Use -vv to show these durations.)
+=========================== short test summary info ===========================
+PASSED tests/contract/patterns/test_service_flow_contract.py::test_owned_warranty_claim_and_logistics_have_equivalent_policy[hierarchical]
+PASSED tests/contract/patterns/test_service_flow_contract.py::test_owned_warranty_claim_and_logistics_have_equivalent_policy[orchestrator]
+PASSED tests/contract/patterns/test_service_flow_contract.py::test_owned_warranty_claim_and_logistics_have_equivalent_policy[decentralized]
+PASSED tests/contract/patterns/test_service_flow_contract.py::test_unowned_or_unknown_warranty_claim_has_zero_writes[42-WAR-OWNED-hierarchical]
+PASSED tests/contract/patterns/test_service_flow_contract.py::test_unowned_or_unknown_warranty_claim_has_zero_writes[42-WAR-OWNED-orchestrator]
+PASSED tests/contract/patterns/test_service_flow_contract.py::test_unowned_or_unknown_warranty_claim_has_zero_writes[42-WAR-OWNED-decentralized]
+PASSED tests/contract/patterns/test_service_flow_contract.py::test_unowned_or_unknown_warranty_claim_has_zero_writes[41-WAR-OTHER-hierarchical]
+PASSED tests/contract/patterns/test_service_flow_contract.py::test_unowned_or_unknown_warranty_claim_has_zero_writes[41-WAR-OTHER-orchestrator]
+PASSED tests/contract/patterns/test_service_flow_contract.py::test_unowned_or_unknown_warranty_claim_has_zero_writes[41-WAR-OTHER-decentralized]
+PASSED tests/contract/patterns/test_service_flow_contract.py::test_logistics_requires_courier_details_and_never_claims_delivery[hierarchical]
+PASSED tests/contract/patterns/test_service_flow_contract.py::test_logistics_requires_courier_details_and_never_claims_delivery[orchestrator]
+PASSED tests/contract/patterns/test_service_flow_contract.py::test_logistics_requires_courier_details_and_never_claims_delivery[decentralized]
+PASSED tests/contract/patterns/test_service_flow_contract.py::test_pc_build_is_catalog_priced_and_modification_does_not_reserve[hierarchical]
+PASSED tests/contract/patterns/test_service_flow_contract.py::test_pc_build_is_catalog_priced_and_modification_does_not_reserve[orchestrator]
+PASSED tests/contract/patterns/test_service_flow_contract.py::test_pc_build_is_catalog_priced_and_modification_does_not_reserve[decentralized]
+PASSED tests/contract/patterns/test_service_flow_contract.py::test_pc_build_component_change_uses_same_category_and_live_catalog_rules[hierarchical]
+PASSED tests/contract/patterns/test_service_flow_contract.py::test_pc_build_component_change_uses_same_category_and_live_catalog_rules[orchestrator]
+PASSED tests/contract/patterns/test_service_flow_contract.py::test_pc_build_component_change_uses_same_category_and_live_catalog_rules[decentralized]
+PASSED tests/contract/patterns/test_service_flow_contract.py::test_quote_confirmation_semantics_match_all_patterns[S\xed, confirmo-ACCEPT-hierarchical]
+PASSED tests/contract/patterns/test_service_flow_contract.py::test_quote_confirmation_semantics_match_all_patterns[S\xed, confirmo-ACCEPT-orchestrator]
+PASSED tests/contract/patterns/test_service_flow_contract.py::test_quote_confirmation_semantics_match_all_patterns[S\xed, confirmo-ACCEPT-decentralized]
+PASSED tests/contract/patterns/test_service_flow_contract.py::test_quote_confirmation_semantics_match_all_patterns[No, rechazo-REJECT-hierarchical]
+PASSED tests/contract/patterns/test_service_flow_contract.py::test_quote_confirmation_semantics_match_all_patterns[No, rechazo-REJECT-orchestrator]
+PASSED tests/contract/patterns/test_service_flow_contract.py::test_quote_confirmation_semantics_match_all_patterns[No, rechazo-REJECT-decentralized]
+PASSED tests/contract/patterns/test_service_flow_contract.py::test_payment_remains_pending_after_quote_acceptance[hierarchical]
+PASSED tests/contract/patterns/test_service_flow_contract.py::test_payment_remains_pending_after_quote_acceptance[orchestrator]
+PASSED tests/contract/patterns/test_service_flow_contract.py::test_payment_remains_pending_after_quote_acceptance[decentralized]
+PASSED tests/contract/patterns/test_service_flow_contract.py::test_clarification_and_support_intake_are_non_persisting[hierarchical]
+PASSED tests/contract/patterns/test_service_flow_contract.py::test_clarification_and_support_intake_are_non_persisting[orchestrator]
+PASSED tests/contract/patterns/test_service_flow_contract.py::test_clarification_and_support_intake_are_non_persisting[decentralized]
+============================= 30 passed in 0.98s ==============================

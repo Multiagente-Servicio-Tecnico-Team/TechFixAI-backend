@@ -16,4 +16,4 @@ Puertos y repositorios simulados; incluye capacidades del chat ADMIN y validacio
 
 ## Salidas
 
-Incluidas en el resultado unitario del 2026-12-10: **332 aprobadas y 8 omitidas** en toda `tests/unit`. No se registró una corrida aislada de esta subcarpeta.
+Corrida del 2026-12-16 (suite completa, conteo de esta subcarpeta): **93 aprobadas**.

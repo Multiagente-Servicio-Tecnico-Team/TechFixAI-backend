@@ -1,0 +1,36 @@
+Archivo de pruebas : tests/contract/test_customer_api_contract.py
+Tipo               : contrato
+Comando            : python -m pytest tests/contract/test_customer_api_contract.py -v -rA --durations=0
+Código de salida   : 0 (todas aprobadas)
+Fecha de corrida   : 2026-12-16
+==============================================================================
+
+============================= test session starts =============================
+platform win32 -- Python 3.12.14, pytest-8.4.2, pluggy-1.6.0 -- <repo-backend>\.venv\Scripts\python.exe
+rootdir: <repo-backend>
+configfile: pytest.ini
+plugins: anyio-4.15.1, langsmith-0.14.1, platformdirs-4.14.3
+collecting ... collected 5 items
+
+tests/contract/test_customer_api_contract.py::test_admin_can_create_manual_customer_without_creating_user PASSED [ 20%]
+tests/contract/test_customer_api_contract.py::test_customer_admin_routes_require_admin_role PASSED [ 40%]
+tests/contract/test_customer_api_contract.py::test_admin_identity_lookup_returns_normalized_customer_data PASSED [ 60%]
+tests/contract/test_customer_api_contract.py::test_identity_lookup_rejects_wrong_document_length_before_provider_call PASSED [ 80%]
+tests/contract/test_customer_api_contract.py::test_customer_create_rejects_extra_identity_fields PASSED [100%]
+
+=================================== PASSES ====================================
+============================== slowest durations ==============================
+0.06s call     tests/contract/test_customer_api_contract.py::test_admin_can_create_manual_customer_without_creating_user
+0.03s call     tests/contract/test_customer_api_contract.py::test_customer_create_rejects_extra_identity_fields
+0.02s call     tests/contract/test_customer_api_contract.py::test_admin_identity_lookup_returns_normalized_customer_data
+0.02s call     tests/contract/test_customer_api_contract.py::test_customer_admin_routes_require_admin_role
+0.01s call     tests/contract/test_customer_api_contract.py::test_identity_lookup_rejects_wrong_document_length_before_provider_call
+
+(10 durations < 0.005s hidden.  Use -vv to show these durations.)
+=========================== short test summary info ===========================
+PASSED tests/contract/test_customer_api_contract.py::test_admin_can_create_manual_customer_without_creating_user
+PASSED tests/contract/test_customer_api_contract.py::test_customer_admin_routes_require_admin_role
+PASSED tests/contract/test_customer_api_contract.py::test_admin_identity_lookup_returns_normalized_customer_data
+PASSED tests/contract/test_customer_api_contract.py::test_identity_lookup_rejects_wrong_document_length_before_provider_call
+PASSED tests/contract/test_customer_api_contract.py::test_customer_create_rejects_extra_identity_fields
+============================== 5 passed in 1.32s ==============================

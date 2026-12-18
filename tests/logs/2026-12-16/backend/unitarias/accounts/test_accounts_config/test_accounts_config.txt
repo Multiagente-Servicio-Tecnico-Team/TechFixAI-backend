@@ -1,0 +1,29 @@
+Archivo de pruebas : tests/unit/accounts/test_accounts_config.py
+Tipo               : unitarias
+Comando            : python -m pytest tests/unit/accounts/test_accounts_config.py -v -rA --durations=0
+Código de salida   : 0 (todas aprobadas)
+Fecha de corrida   : 2026-12-16
+==============================================================================
+
+============================= test session starts =============================
+platform win32 -- Python 3.12.14, pytest-8.4.2, pluggy-1.6.0 -- <repo-backend>\.venv\Scripts\python.exe
+rootdir: <repo-backend>
+configfile: pytest.ini
+plugins: anyio-4.15.1, langsmith-0.14.1, platformdirs-4.14.3
+collecting ... collected 4 items
+
+tests/unit/accounts/test_accounts_config.py::test_database_url_uses_declared_postgresql_driver[postgresql://user:password@localhost:5432/techfix-postgresql+pg8000] PASSED [ 25%]
+tests/unit/accounts/test_accounts_config.py::test_database_url_uses_declared_postgresql_driver[postgres://user:password@localhost:5432/techfix-postgresql+pg8000] PASSED [ 50%]
+tests/unit/accounts/test_accounts_config.py::test_database_url_uses_declared_postgresql_driver[postgresql+pg8000://user:password@localhost:5432/techfix-postgresql+pg8000] PASSED [ 75%]
+tests/unit/accounts/test_accounts_config.py::test_database_url_is_optional PASSED [100%]
+
+=================================== PASSES ====================================
+============================== slowest durations ==============================
+
+(12 durations < 0.005s hidden.  Use -vv to show these durations.)
+=========================== short test summary info ===========================
+PASSED tests/unit/accounts/test_accounts_config.py::test_database_url_uses_declared_postgresql_driver[postgresql://user:password@localhost:5432/techfix-postgresql+pg8000]
+PASSED tests/unit/accounts/test_accounts_config.py::test_database_url_uses_declared_postgresql_driver[postgres://user:password@localhost:5432/techfix-postgresql+pg8000]
+PASSED tests/unit/accounts/test_accounts_config.py::test_database_url_uses_declared_postgresql_driver[postgresql+pg8000://user:password@localhost:5432/techfix-postgresql+pg8000]
+PASSED tests/unit/accounts/test_accounts_config.py::test_database_url_is_optional
+============================== 4 passed in 0.28s ==============================

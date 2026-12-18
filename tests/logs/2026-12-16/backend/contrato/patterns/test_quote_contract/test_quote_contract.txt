@@ -1,0 +1,42 @@
+Archivo de pruebas : tests/contract/patterns/test_quote_contract.py
+Tipo               : contrato
+Comando            : python -m pytest tests/contract/patterns/test_quote_contract.py -v -rA --durations=0
+Código de salida   : 0 (todas aprobadas)
+Fecha de corrida   : 2026-12-16
+==============================================================================
+
+============================= test session starts =============================
+platform win32 -- Python 3.12.14, pytest-8.4.2, pluggy-1.6.0 -- <repo-backend>\.venv\Scripts\python.exe
+rootdir: <repo-backend>
+configfile: pytest.ini
+plugins: anyio-4.15.1, langsmith-0.14.1, platformdirs-4.14.3
+collecting ... collected 10 items
+
+tests/contract/patterns/test_quote_contract.py::test_shared_quote_tool_detects_stale_price_before_customer_decision PASSED [ 10%]
+tests/contract/patterns/test_quote_contract.py::test_quote_fingerprint_detects_each_inventory_change[unit_price-value0] PASSED [ 20%]
+tests/contract/patterns/test_quote_contract.py::test_quote_fingerprint_detects_each_inventory_change[current_stock-4] PASSED [ 30%]
+tests/contract/patterns/test_quote_contract.py::test_quote_fingerprint_detects_each_inventory_change[subtotal-value2] PASSED [ 40%]
+tests/contract/patterns/test_quote_contract.py::test_identical_quote_is_not_marked_stale PASSED [ 50%]
+tests/contract/patterns/test_quote_contract.py::test_hierarchical_quote_mapping_detects_stock_and_price_changes PASSED [ 60%]
+tests/contract/patterns/test_quote_contract.py::test_all_pattern_adapters_advertise_quote_actions PASSED [ 70%]
+tests/contract/patterns/test_quote_contract.py::test_decentralized_adapter_maps_proposed_quote_to_shared_reply PASSED [ 80%]
+tests/contract/patterns/test_quote_contract.py::test_quote_actions_have_the_same_chat_contract_for_every_pattern[accept_quote-confirmed] PASSED [ 90%]
+tests/contract/patterns/test_quote_contract.py::test_quote_actions_have_the_same_chat_contract_for_every_pattern[reject_quote-rejected] PASSED [100%]
+
+=================================== PASSES ====================================
+============================== slowest durations ==============================
+0.03s call     tests/contract/patterns/test_quote_contract.py::test_shared_quote_tool_detects_stale_price_before_customer_decision
+
+(29 durations < 0.005s hidden.  Use -vv to show these durations.)
+=========================== short test summary info ===========================
+PASSED tests/contract/patterns/test_quote_contract.py::test_shared_quote_tool_detects_stale_price_before_customer_decision
+PASSED tests/contract/patterns/test_quote_contract.py::test_quote_fingerprint_detects_each_inventory_change[unit_price-value0]
+PASSED tests/contract/patterns/test_quote_contract.py::test_quote_fingerprint_detects_each_inventory_change[current_stock-4]
+PASSED tests/contract/patterns/test_quote_contract.py::test_quote_fingerprint_detects_each_inventory_change[subtotal-value2]
+PASSED tests/contract/patterns/test_quote_contract.py::test_identical_quote_is_not_marked_stale
+PASSED tests/contract/patterns/test_quote_contract.py::test_hierarchical_quote_mapping_detects_stock_and_price_changes
+PASSED tests/contract/patterns/test_quote_contract.py::test_all_pattern_adapters_advertise_quote_actions
+PASSED tests/contract/patterns/test_quote_contract.py::test_decentralized_adapter_maps_proposed_quote_to_shared_reply
+PASSED tests/contract/patterns/test_quote_contract.py::test_quote_actions_have_the_same_chat_contract_for_every_pattern[accept_quote-confirmed]
+PASSED tests/contract/patterns/test_quote_contract.py::test_quote_actions_have_the_same_chat_contract_for_every_pattern[reject_quote-rejected]
+============================= 10 passed in 0.23s ==============================

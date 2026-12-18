@@ -1,0 +1,33 @@
+Archivo de pruebas : tests/unit/adapters/test_refund_repository.py
+Tipo               : unitarias
+Comando            : python -m pytest tests/unit/adapters/test_refund_repository.py -v -rA --durations=0
+Código de salida   : 0 (todas aprobadas)
+Fecha de corrida   : 2026-12-16
+==============================================================================
+
+============================= test session starts =============================
+platform win32 -- Python 3.12.14, pytest-8.4.2, pluggy-1.6.0 -- <repo-backend>\.venv\Scripts\python.exe
+rootdir: <repo-backend>
+configfile: pytest.ini
+plugins: anyio-4.15.1, langsmith-0.14.1, platformdirs-4.14.3
+collecting ... collected 6 items
+
+tests/unit/adapters/test_refund_repository.py::test_repository_registers_only_requested_status_under_payment_lock PASSED [ 16%]
+tests/unit/adapters/test_refund_repository.py::test_repository_rejects_ineligible_or_duplicate_refund[None-None-No se encontr\xf3] PASSED [ 33%]
+tests/unit/adapters/test_refund_repository.py::test_repository_rejects_ineligible_or_duplicate_refund[payment1-None-completado] PASSED [ 50%]
+tests/unit/adapters/test_refund_repository.py::test_repository_rejects_ineligible_or_duplicate_refund[payment2-duplicate2-pendiente] PASSED [ 66%]
+tests/unit/adapters/test_refund_repository.py::test_repository_rejects_amount_above_remaining_processed_balance PASSED [ 83%]
+tests/unit/adapters/test_refund_repository.py::test_payment_code_lookup_is_scoped_to_authenticated_customer PASSED [100%]
+
+=================================== PASSES ====================================
+============================== slowest durations ==============================
+
+(18 durations < 0.005s hidden.  Use -vv to show these durations.)
+=========================== short test summary info ===========================
+PASSED tests/unit/adapters/test_refund_repository.py::test_repository_registers_only_requested_status_under_payment_lock
+PASSED tests/unit/adapters/test_refund_repository.py::test_repository_rejects_ineligible_or_duplicate_refund[None-None-No se encontr\xf3]
+PASSED tests/unit/adapters/test_refund_repository.py::test_repository_rejects_ineligible_or_duplicate_refund[payment1-None-completado]
+PASSED tests/unit/adapters/test_refund_repository.py::test_repository_rejects_ineligible_or_duplicate_refund[payment2-duplicate2-pendiente]
+PASSED tests/unit/adapters/test_refund_repository.py::test_repository_rejects_amount_above_remaining_processed_balance
+PASSED tests/unit/adapters/test_refund_repository.py::test_payment_code_lookup_is_scoped_to_authenticated_customer
+============================== 6 passed in 0.55s ==============================

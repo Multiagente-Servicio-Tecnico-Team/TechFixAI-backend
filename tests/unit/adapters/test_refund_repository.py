@@ -56,7 +56,10 @@ def test_repository_registers_only_requested_status_under_payment_lock():
     )
 
     assert result["status"] == "REQUESTED"
-    assert "FOR UPDATE" in session.statements[0][0]
+    # PostgreSQL rechaza FOR UPDATE sobre el lado opcional de un LEFT JOIN: solo se bloquea el pago.
+    lock_sql = " ".join(session.statements[0][0].split())
+    assert "LEFT JOIN customers" in lock_sql
+    assert lock_sql.endswith("FOR UPDATE OF p")
     assert "UPDATE payments" not in " ".join(sql for sql, _ in session.statements)
     assert session.statements[-1][1]["ticket_id"] == 4
 

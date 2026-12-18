@@ -2202,7 +2202,7 @@ class ServiceRepository:
                     FROM payments p
                     LEFT JOIN customers c ON c.id=p.commercial_customer_id
                     WHERE p.id = :payment_id AND p.commercial_customer_id = :customer_id
-                    FOR UPDATE
+                    FOR UPDATE OF p
                     """
                 ),
                 {"payment_id": payment_id, "customer_id": customer_id},

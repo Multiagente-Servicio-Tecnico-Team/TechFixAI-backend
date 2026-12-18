@@ -18,4 +18,4 @@ Ejecutar una prueba que use esta fixture, por ejemplo:
 
 ## Salidas
 
-No aplica una salida aislada a esta carpeta. Sus fixtures quedan verificadas indirectamente por los tests que las importan; la suite predeterminada pasó **734 pruebas, omitió 13** el 2026-12-10.
+No aplica una salida aislada a esta carpeta. Sus fixtures quedan verificadas indirectamente por los tests que las importan; la suite predeterminada del 2026-12-16 ejecutó **761 pruebas: 744 aprobadas, 13 omitidas y 4 fallidas** (ver [`tests/README.md`](../README.md)).

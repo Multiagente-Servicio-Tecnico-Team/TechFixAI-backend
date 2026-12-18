@@ -18,4 +18,4 @@ Guías de subcategorías: [accounts](accounts/README.md), [adapters](adapters/RE
 
 ## Salidas
 
-Verificado el 2026-12-10: **332 aprobadas y 8 omitidas**. El detalle por subcarpeta no se ejecutó por separado; los READMEs hijos indican sus comandos de aislamiento.
+Verificado el 2026-12-16: **346 aprobadas y 6 omitidas** (352 pruebas), más 2 módulos omitidos por dependencias opcionales. Cada README hijo indica el conteo de su subcarpeta y su comando de aislamiento.

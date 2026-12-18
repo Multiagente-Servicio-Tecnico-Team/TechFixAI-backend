@@ -16,4 +16,4 @@ Pruebas de `test_accounts_config.py`; datos de configuración simulados, sin con
 
 ## Salidas
 
-Incluidas en el resultado unitario del 2026-12-10: **332 aprobadas y 8 omitidas** en toda `tests/unit`. No se registró una corrida aislada de esta subcarpeta.
+Corrida del 2026-12-16 (suite completa, conteo de esta subcarpeta): **4 aprobadas**.

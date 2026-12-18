@@ -1,0 +1,54 @@
+Archivo de pruebas : tests/integration/test_session_guard.py
+Tipo               : integracion
+Comando            : python -m pytest tests/integration/test_session_guard.py -v -rA --durations=0
+Código de salida   : 0 (todas aprobadas)
+Fecha de corrida   : 2026-12-16
+==============================================================================
+
+============================= test session starts =============================
+platform win32 -- Python 3.12.14, pytest-8.4.2, pluggy-1.6.0 -- <repo-backend>\.venv\Scripts\python.exe
+rootdir: <repo-backend>
+configfile: pytest.ini
+plugins: anyio-4.15.1, langsmith-0.14.1, platformdirs-4.14.3
+collecting ... collected 9 items
+
+tests/integration/test_session_guard.py::test_customer_with_session PASSED [ 11%]
+tests/integration/test_session_guard.py::test_missing_or_tampered_cookie PASSED [ 22%]
+tests/integration/test_session_guard.py::test_expired_cookie PASSED      [ 33%]
+tests/integration/test_session_guard.py::test_inactive_account PASSED    [ 44%]
+tests/integration/test_session_guard.py::test_changed_password_invalidates_session PASSED [ 55%]
+tests/integration/test_session_guard.py::test_technician_is_not_customer PASSED [ 66%]
+tests/integration/test_session_guard.py::test_admin_guard_allows_admin_and_rejects_other_roles PASSED [ 77%]
+tests/integration/test_session_guard.py::test_admin_guard_rejects_missing_session_and_inactive_account PASSED [ 88%]
+tests/integration/test_session_guard.py::test_from_env_requires_auth_secret PASSED [100%]
+
+=================================== PASSES ====================================
+============================== slowest durations ==============================
+0.09s setup    tests/integration/test_session_guard.py::test_customer_with_session
+0.04s call     tests/integration/test_session_guard.py::test_admin_guard_allows_admin_and_rejects_other_roles
+0.02s setup    tests/integration/test_session_guard.py::test_changed_password_invalidates_session
+0.02s setup    tests/integration/test_session_guard.py::test_missing_or_tampered_cookie
+0.02s setup    tests/integration/test_session_guard.py::test_expired_cookie
+0.02s setup    tests/integration/test_session_guard.py::test_inactive_account
+0.02s setup    tests/integration/test_session_guard.py::test_admin_guard_allows_admin_and_rejects_other_roles
+0.02s setup    tests/integration/test_session_guard.py::test_admin_guard_rejects_missing_session_and_inactive_account
+0.02s setup    tests/integration/test_session_guard.py::test_technician_is_not_customer
+0.02s call     tests/integration/test_session_guard.py::test_admin_guard_rejects_missing_session_and_inactive_account
+0.02s call     tests/integration/test_session_guard.py::test_technician_is_not_customer
+0.02s call     tests/integration/test_session_guard.py::test_changed_password_invalidates_session
+0.02s call     tests/integration/test_session_guard.py::test_customer_with_session
+0.02s call     tests/integration/test_session_guard.py::test_inactive_account
+0.01s call     tests/integration/test_session_guard.py::test_missing_or_tampered_cookie
+
+(12 durations < 0.005s hidden.  Use -vv to show these durations.)
+=========================== short test summary info ===========================
+PASSED tests/integration/test_session_guard.py::test_customer_with_session
+PASSED tests/integration/test_session_guard.py::test_missing_or_tampered_cookie
+PASSED tests/integration/test_session_guard.py::test_expired_cookie
+PASSED tests/integration/test_session_guard.py::test_inactive_account
+PASSED tests/integration/test_session_guard.py::test_changed_password_invalidates_session
+PASSED tests/integration/test_session_guard.py::test_technician_is_not_customer
+PASSED tests/integration/test_session_guard.py::test_admin_guard_allows_admin_and_rejects_other_roles
+PASSED tests/integration/test_session_guard.py::test_admin_guard_rejects_missing_session_and_inactive_account
+PASSED tests/integration/test_session_guard.py::test_from_env_requires_auth_secret
+============================== 9 passed in 0.85s ==============================

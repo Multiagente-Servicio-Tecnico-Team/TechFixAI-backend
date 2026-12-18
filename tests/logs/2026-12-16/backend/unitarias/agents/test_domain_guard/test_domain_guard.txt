@@ -1,0 +1,59 @@
+Archivo de pruebas : tests/unit/agents/test_domain_guard.py
+Tipo               : unitarias
+Comando            : python -m pytest tests/unit/agents/test_domain_guard.py -v -rA --durations=0
+Código de salida   : 0 (todas aprobadas)
+Fecha de corrida   : 2026-12-16
+==============================================================================
+
+============================= test session starts =============================
+platform win32 -- Python 3.12.14, pytest-8.4.2, pluggy-1.6.0 -- <repo-backend>\.venv\Scripts\python.exe
+rootdir: <repo-backend>
+configfile: pytest.ini
+plugins: anyio-4.15.1, langsmith-0.14.1, platformdirs-4.14.3
+collecting ... collected 19 items
+
+tests/unit/agents/test_domain_guard.py::test_business_messages_are_accepted_by_rules_without_model[Mi laptop no enciende] PASSED [  5%]
+tests/unit/agents/test_domain_guard.py::test_business_messages_are_accepted_by_rules_without_model[Quiero comprar una memoria RAM de 16GB] PASSED [ 10%]
+tests/unit/agents/test_domain_guard.py::test_business_messages_are_accepted_by_rules_without_model[\xbfCu\xe1l es su horario de atenci\xf3n?] PASSED [ 15%]
+tests/unit/agents/test_domain_guard.py::test_business_messages_are_accepted_by_rules_without_model[Estado de mi ticket TCK-AB12CD] PASSED [ 21%]
+tests/unit/agents/test_domain_guard.py::test_business_messages_are_accepted_by_rules_without_model[Quiero armar una PC gamer] PASSED [ 26%]
+tests/unit/agents/test_domain_guard.py::test_business_messages_are_accepted_by_rules_without_model[Necesito un reembolso] PASSED [ 31%]
+tests/unit/agents/test_domain_guard.py::test_business_messages_are_accepted_by_rules_without_model[Hola] PASSED [ 36%]
+tests/unit/agents/test_domain_guard.py::test_business_messages_are_accepted_by_rules_without_model[Gracias] PASSED [ 42%]
+tests/unit/agents/test_domain_guard.py::test_short_answer_to_assistant_question_is_follow_up PASSED [ 47%]
+tests/unit/agents/test_domain_guard.py::test_unknown_topics_are_decided_by_the_model[\xbfEn qu\xe9 a\xf1o fue la declaraci\xf3n de independencia?] PASSED [ 52%]
+tests/unit/agents/test_domain_guard.py::test_unknown_topics_are_decided_by_the_model[\xbfQu\xe9 equipo gan\xf3 el \xfaltimo mundial?] PASSED [ 57%]
+tests/unit/agents/test_domain_guard.py::test_unknown_topics_are_decided_by_the_model[\xbfCu\xe1nto es la ra\xedz cuadrada de 144?] PASSED [ 63%]
+tests/unit/agents/test_domain_guard.py::test_classifier_failure_fails_open PASSED [ 68%]
+tests/unit/agents/test_domain_guard.py::test_invalid_verdict_fails_open PASSED [ 73%]
+tests/unit/agents/test_domain_guard.py::test_reply_is_drafted_by_model PASSED [ 78%]
+tests/unit/agents/test_domain_guard.py::test_reply_falls_back_when_model_leaks_or_fails[Fue en 1776, pero solo atiendo temas de TechFix.] PASSED [ 84%]
+tests/unit/agents/test_domain_guard.py::test_reply_falls_back_when_model_leaks_or_fails[] PASSED [ 89%]
+tests/unit/agents/test_domain_guard.py::test_reply_falls_back_when_model_leaks_or_fails[xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx] PASSED [ 94%]
+tests/unit/agents/test_domain_guard.py::test_reply_falls_back_when_model_leaks_or_fails[bad_reply3] PASSED [100%]
+
+=================================== PASSES ====================================
+============================== slowest durations ==============================
+
+(57 durations < 0.005s hidden.  Use -vv to show these durations.)
+=========================== short test summary info ===========================
+PASSED tests/unit/agents/test_domain_guard.py::test_business_messages_are_accepted_by_rules_without_model[Mi laptop no enciende]
+PASSED tests/unit/agents/test_domain_guard.py::test_business_messages_are_accepted_by_rules_without_model[Quiero comprar una memoria RAM de 16GB]
+PASSED tests/unit/agents/test_domain_guard.py::test_business_messages_are_accepted_by_rules_without_model[\xbfCu\xe1l es su horario de atenci\xf3n?]
+PASSED tests/unit/agents/test_domain_guard.py::test_business_messages_are_accepted_by_rules_without_model[Estado de mi ticket TCK-AB12CD]
+PASSED tests/unit/agents/test_domain_guard.py::test_business_messages_are_accepted_by_rules_without_model[Quiero armar una PC gamer]
+PASSED tests/unit/agents/test_domain_guard.py::test_business_messages_are_accepted_by_rules_without_model[Necesito un reembolso]
+PASSED tests/unit/agents/test_domain_guard.py::test_business_messages_are_accepted_by_rules_without_model[Hola]
+PASSED tests/unit/agents/test_domain_guard.py::test_business_messages_are_accepted_by_rules_without_model[Gracias]
+PASSED tests/unit/agents/test_domain_guard.py::test_short_answer_to_assistant_question_is_follow_up
+PASSED tests/unit/agents/test_domain_guard.py::test_unknown_topics_are_decided_by_the_model[\xbfEn qu\xe9 a\xf1o fue la declaraci\xf3n de independencia?]
+PASSED tests/unit/agents/test_domain_guard.py::test_unknown_topics_are_decided_by_the_model[\xbfQu\xe9 equipo gan\xf3 el \xfaltimo mundial?]
+PASSED tests/unit/agents/test_domain_guard.py::test_unknown_topics_are_decided_by_the_model[\xbfCu\xe1nto es la ra\xedz cuadrada de 144?]
+PASSED tests/unit/agents/test_domain_guard.py::test_classifier_failure_fails_open
+PASSED tests/unit/agents/test_domain_guard.py::test_invalid_verdict_fails_open
+PASSED tests/unit/agents/test_domain_guard.py::test_reply_is_drafted_by_model
+PASSED tests/unit/agents/test_domain_guard.py::test_reply_falls_back_when_model_leaks_or_fails[Fue en 1776, pero solo atiendo temas de TechFix.]
+PASSED tests/unit/agents/test_domain_guard.py::test_reply_falls_back_when_model_leaks_or_fails[]
+PASSED tests/unit/agents/test_domain_guard.py::test_reply_falls_back_when_model_leaks_or_fails[xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx]
+PASSED tests/unit/agents/test_domain_guard.py::test_reply_falls_back_when_model_leaks_or_fails[bad_reply3]
+============================= 19 passed in 0.15s ==============================

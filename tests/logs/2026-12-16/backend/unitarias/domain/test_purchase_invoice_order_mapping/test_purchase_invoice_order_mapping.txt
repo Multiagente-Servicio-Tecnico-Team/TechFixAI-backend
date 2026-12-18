@@ -1,0 +1,31 @@
+Archivo de pruebas : tests/unit/domain/test_purchase_invoice_order_mapping.py
+Tipo               : unitarias
+Comando            : python -m pytest tests/unit/domain/test_purchase_invoice_order_mapping.py -v -rA --durations=0
+Código de salida   : 0 (todas aprobadas)
+Fecha de corrida   : 2026-12-16
+==============================================================================
+
+============================= test session starts =============================
+platform win32 -- Python 3.12.14, pytest-8.4.2, pluggy-1.6.0 -- <repo-backend>\.venv\Scripts\python.exe
+rootdir: <repo-backend>
+configfile: pytest.ini
+plugins: anyio-4.15.1, langsmith-0.14.1, platformdirs-4.14.3
+collecting ... collected 5 items
+
+tests/unit/domain/test_purchase_invoice_order_mapping.py::test_invoice_order_line_mapping_requires_order_header PASSED [ 20%]
+tests/unit/domain/test_purchase_invoice_order_mapping.py::test_invoice_can_explicitly_map_line_to_linked_order PASSED [ 40%]
+tests/unit/domain/test_purchase_invoice_order_mapping.py::test_invoice_order_supplier_must_match PASSED [ 60%]
+tests/unit/domain/test_purchase_invoice_order_mapping.py::test_invoice_order_line_must_belong_to_header_order_and_match_part PASSED [ 80%]
+tests/unit/domain/test_purchase_invoice_order_mapping.py::test_invoice_linked_to_order_cannot_create_a_second_receipt PASSED [100%]
+
+=================================== PASSES ====================================
+============================== slowest durations ==============================
+
+(15 durations < 0.005s hidden.  Use -vv to show these durations.)
+=========================== short test summary info ===========================
+PASSED tests/unit/domain/test_purchase_invoice_order_mapping.py::test_invoice_order_line_mapping_requires_order_header
+PASSED tests/unit/domain/test_purchase_invoice_order_mapping.py::test_invoice_can_explicitly_map_line_to_linked_order
+PASSED tests/unit/domain/test_purchase_invoice_order_mapping.py::test_invoice_order_supplier_must_match
+PASSED tests/unit/domain/test_purchase_invoice_order_mapping.py::test_invoice_order_line_must_belong_to_header_order_and_match_part
+PASSED tests/unit/domain/test_purchase_invoice_order_mapping.py::test_invoice_linked_to_order_cannot_create_a_second_receipt
+============================== 5 passed in 0.04s ==============================

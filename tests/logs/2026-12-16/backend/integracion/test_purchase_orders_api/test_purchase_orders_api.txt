@@ -1,0 +1,54 @@
+Archivo de pruebas : tests/integration/test_purchase_orders_api.py
+Tipo               : integracion
+Comando            : python -m pytest tests/integration/test_purchase_orders_api.py -v -rA --durations=0
+Código de salida   : 0 (todas aprobadas)
+Fecha de corrida   : 2026-12-16
+==============================================================================
+
+============================= test session starts =============================
+platform win32 -- Python 3.12.14, pytest-8.4.2, pluggy-1.6.0 -- <repo-backend>\.venv\Scripts\python.exe
+rootdir: <repo-backend>
+configfile: pytest.ini
+plugins: anyio-4.15.1, langsmith-0.14.1, platformdirs-4.14.3
+collecting ... collected 11 items
+
+tests/integration/test_purchase_orders_api.py::test_create_and_read_draft_without_stock_change PASSED [  9%]
+tests/integration/test_purchase_orders_api.py::test_order_routes_require_admin PASSED [ 18%]
+tests/integration/test_purchase_orders_api.py::test_admin_can_issue_and_cancel_orders_with_audit_actor PASSED [ 27%]
+tests/integration/test_purchase_orders_api.py::test_issued_order_cannot_be_issued_twice_or_edited PASSED [ 36%]
+tests/integration/test_purchase_orders_api.py::test_cancel_requires_reason_and_repository_state_conflicts_return_409 PASSED [ 45%]
+tests/integration/test_purchase_orders_api.py::test_admin_can_edit_a_draft_order PASSED [ 54%]
+tests/integration/test_purchase_orders_api.py::test_empty_patch_is_rejected_before_repository PASSED [ 63%]
+tests/integration/test_purchase_orders_api.py::test_invalid_order_line_is_rejected_before_repository PASSED [ 72%]
+tests/integration/test_purchase_orders_api.py::test_inactive_or_missing_supplier_returns_not_found PASSED [ 81%]
+tests/integration/test_purchase_orders_api.py::test_list_orders_accepts_filters_and_returns_page_metadata PASSED [ 90%]
+tests/integration/test_purchase_orders_api.py::test_list_orders_rejects_invalid_status_and_inverted_dates PASSED [100%]
+
+=================================== PASSES ====================================
+============================== slowest durations ==============================
+0.06s call     tests/integration/test_purchase_orders_api.py::test_create_and_read_draft_without_stock_change
+0.04s call     tests/integration/test_purchase_orders_api.py::test_cancel_requires_reason_and_repository_state_conflicts_return_409
+0.03s call     tests/integration/test_purchase_orders_api.py::test_issued_order_cannot_be_issued_twice_or_edited
+0.02s call     tests/integration/test_purchase_orders_api.py::test_admin_can_issue_and_cancel_orders_with_audit_actor
+0.02s call     tests/integration/test_purchase_orders_api.py::test_list_orders_rejects_invalid_status_and_inverted_dates
+0.02s call     tests/integration/test_purchase_orders_api.py::test_inactive_or_missing_supplier_returns_not_found
+0.02s call     tests/integration/test_purchase_orders_api.py::test_list_orders_accepts_filters_and_returns_page_metadata
+0.02s call     tests/integration/test_purchase_orders_api.py::test_order_routes_require_admin
+0.02s call     tests/integration/test_purchase_orders_api.py::test_invalid_order_line_is_rejected_before_repository
+0.02s call     tests/integration/test_purchase_orders_api.py::test_admin_can_edit_a_draft_order
+0.02s call     tests/integration/test_purchase_orders_api.py::test_empty_patch_is_rejected_before_repository
+
+(22 durations < 0.005s hidden.  Use -vv to show these durations.)
+=========================== short test summary info ===========================
+PASSED tests/integration/test_purchase_orders_api.py::test_create_and_read_draft_without_stock_change
+PASSED tests/integration/test_purchase_orders_api.py::test_order_routes_require_admin
+PASSED tests/integration/test_purchase_orders_api.py::test_admin_can_issue_and_cancel_orders_with_audit_actor
+PASSED tests/integration/test_purchase_orders_api.py::test_issued_order_cannot_be_issued_twice_or_edited
+PASSED tests/integration/test_purchase_orders_api.py::test_cancel_requires_reason_and_repository_state_conflicts_return_409
+PASSED tests/integration/test_purchase_orders_api.py::test_admin_can_edit_a_draft_order
+PASSED tests/integration/test_purchase_orders_api.py::test_empty_patch_is_rejected_before_repository
+PASSED tests/integration/test_purchase_orders_api.py::test_invalid_order_line_is_rejected_before_repository
+PASSED tests/integration/test_purchase_orders_api.py::test_inactive_or_missing_supplier_returns_not_found
+PASSED tests/integration/test_purchase_orders_api.py::test_list_orders_accepts_filters_and_returns_page_metadata
+PASSED tests/integration/test_purchase_orders_api.py::test_list_orders_rejects_invalid_status_and_inverted_dates
+============================= 11 passed in 0.72s ==============================

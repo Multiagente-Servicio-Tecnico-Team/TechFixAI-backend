@@ -16,4 +16,4 @@ Pruebas aisladas de dominio; importes y cantidades se validan sin acceso a infra
 
 ## Salidas
 
-Incluidas en el resultado unitario del 2026-12-10: **332 aprobadas y 8 omitidas** en toda `tests/unit`. No se registró una corrida aislada de esta subcarpeta.
+Corrida del 2026-12-16 (suite completa, conteo de esta subcarpeta): **73 aprobadas**.

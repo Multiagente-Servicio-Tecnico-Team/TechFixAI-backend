@@ -37,18 +37,30 @@ La prueba de interfaz heredada `tests/decentralized_quote_frontend.test.jsx` req
 
 ## Salidas verificadas
 
-Última ejecución local: **2026-12-10**.
+Última ejecución local: **2026-12-16** (develop `cf67bd1`, con la comparación de arquitecturas del PR #53).
 
 | Comando | Resultado |
 | --- | --- |
-| `python -m pytest tests/unit -q` | 332 aprobadas, 8 omitidas. |
-| `python -m pytest tests/integration -q` | 277 aprobadas, 5 omitidas. |
-| `python -m pytest tests/contract -q` | 125 aprobadas. |
-| `python -m pytest -q` (suite predeterminada) | 734 aprobadas, 13 omitidas, 1 warning en 62.93 s. |
+| `tests/unit` | 352 pruebas: 346 aprobadas, 6 omitidas (más 2 módulos omitidos por dependencias opcionales). |
+| `tests/integration` | 282 pruebas: 273 aprobadas, 5 omitidas, **4 fallidas** (ver abajo). |
+| `tests/contract` | 125 aprobadas. |
+| `python -m pytest -q` (suite predeterminada) | 761 pruebas: 744 aprobadas, 13 omitidas, 4 fallidas, 1 warning en 26 s. |
+
+**Las 4 fallidas no están aisladas.** Son de `tests/integration/test_pattern_api.py`
+(`test_selector_lists_patterns_and_chat_runs_selected_graph`, `test_decentralized_api_reuses_conversation_thread_for_followup`,
+`test_hierarchical_quote_save_and_pattern_lock` y `test_orchestrator_quote_preview_maps_to_frontend_contract`) y resuelven el
+perfil del cliente contra el PostgreSQL real del `.env`:
+
+- con PostgreSQL apagado fallan por conexión rechazada (`localhost:5432`);
+- con PostgreSQL encendido fallan con «La sesión no corresponde a una cuenta CUSTOMER activa», porque la cuenta se
+  crea en la base SQLite de la prueba y no existe en PostgreSQL.
+
+Pasan solo si la base local tiene esa misma cuenta, así que su resultado depende del equipo. Se corrigen
+inyectando el repositorio de perfiles de cliente en la fixture, no en la aplicación.
 | Regresión raíz seleccionada (locks, owners, PLE, software) | 33 aprobadas y 81 errores de setup: el test heredado de software referencia `app/agents/decentralized/software.py`, que ya no existe. |
 | Regresión raíz ampliada (incluía durable ownership, contexto financiero y checkpoint de pago) | Detenida durante colección: faltan imports de fixture `test_checkpoint_api_lifespan` y `test_software_e2e` en el `pythonpath` de esta configuración. |
 
-Las integraciones focalizadas que se corrigieron durante esta revisión (`test_accounts_api.py`, `test_supplier_detail_api.py` y `test_pattern_api.py`) también pasan: 38 pruebas. Los tests de raíz con setup roto son legado fuera de `testpaths`; no deben confundirse con el resultado verde de `unit`, `integration` y `contract`. Los tests que precisan servicios reales y la prueba de interfaz heredada no se ejecutaron; por eso no se reporta una salida de éxito para esos grupos.
+En la revisión del 2026-12-10 se corrigieron `test_accounts_api.py` y `test_supplier_detail_api.py`, que pasan; de `test_pattern_api.py` siguen dependiendo de PostgreSQL las 4 pruebas indicadas arriba. Los tests de raíz con setup roto son legado fuera de `testpaths`; no deben confundirse con el resultado verde de `unit`, `integration` y `contract`. Los tests que precisan servicios reales y la prueba de interfaz heredada no se ejecutaron; por eso no se reporta una salida de éxito para esos grupos.
 
 ## Convenciones y alcance
 

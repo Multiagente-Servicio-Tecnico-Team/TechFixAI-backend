@@ -1,0 +1,61 @@
+Archivo de pruebas : tests/unit/adapters/test_repository.py
+Tipo               : unitarias
+Comando            : python -m pytest tests/unit/adapters/test_repository.py -v -rA --durations=0
+Código de salida   : 0 (todas aprobadas)
+Fecha de corrida   : 2026-12-16
+==============================================================================
+
+============================= test session starts =============================
+platform win32 -- Python 3.12.14, pytest-8.4.2, pluggy-1.6.0 -- <repo-backend>\.venv\Scripts\python.exe
+rootdir: <repo-backend>
+configfile: pytest.ini
+plugins: anyio-4.15.1, langsmith-0.14.1, platformdirs-4.14.3
+collecting ... collected 20 items
+
+tests/unit/adapters/test_repository.py::RepositoryTests::test_accepted_repair_quote_creates_pending_payment_atomically PASSED [  5%]
+tests/unit/adapters/test_repository.py::RepositoryTests::test_accepted_ticket_quote_and_pending_payment_are_atomic PASSED [ 10%]
+tests/unit/adapters/test_repository.py::RepositoryTests::test_accepted_ticket_quote_rejects_mismatched_request_type_before_writes PASSED [ 15%]
+tests/unit/adapters/test_repository.py::RepositoryTests::test_battery_alternatives_exclude_cmos_and_rtc_cells PASSED [ 20%]
+tests/unit/adapters/test_repository.py::RepositoryTests::test_customer_lookup_uses_email_bind_parameter_and_customer_role PASSED [ 25%]
+tests/unit/adapters/test_repository.py::RepositoryTests::test_diagnostic_quote_can_be_saved_without_spare_part_details PASSED [ 30%]
+tests/unit/adapters/test_repository.py::RepositoryTests::test_logistics_preference_cannot_change_after_receipt PASSED [ 35%]
+tests/unit/adapters/test_repository.py::RepositoryTests::test_logistics_preference_is_updated_while_receipt_is_pending PASSED [ 40%]
+tests/unit/adapters/test_repository.py::RepositoryTests::test_quote_and_ticket_update_share_one_transaction PASSED [ 45%]
+tests/unit/adapters/test_repository.py::RepositoryTests::test_quote_transaction_rolls_back_when_ticket_is_missing PASSED [ 50%]
+tests/unit/adapters/test_repository.py::RepositoryTests::test_ram_alternatives_are_scoped_to_memory_categories PASSED [ 55%]
+tests/unit/adapters/test_repository.py::RepositoryTests::test_service_diagnosis_updates_existing_ticket_columns PASSED [ 60%]
+tests/unit/adapters/test_repository.py::RepositoryTests::test_service_intake_ticket_starts_new PASSED [ 65%]
+tests/unit/adapters/test_repository.py::RepositoryTests::test_software_diagnosis_uses_software_ticket_column PASSED [ 70%]
+tests/unit/adapters/test_repository.py::RepositoryTests::test_software_service_diagnosis_uses_software_column PASSED [ 75%]
+tests/unit/adapters/test_repository.py::RepositoryTests::test_spare_part_alternatives_lookup_uses_family_token PASSED [ 80%]
+tests/unit/adapters/test_repository.py::RepositoryTests::test_spare_part_lookup_matches_catalog_names_with_underscore_identifiers PASSED [ 85%]
+tests/unit/adapters/test_repository.py::RepositoryTests::test_ticket_and_quote_are_created_in_one_transaction PASSED [ 90%]
+tests/unit/adapters/test_repository.py::RepositoryTests::test_ticket_insert_uses_parameters_and_starts_in_diagnosis PASSED [ 95%]
+tests/unit/adapters/test_repository.py::RepositoryTests::test_ticket_is_rolled_back_if_quote_insert_fails PASSED [100%]
+
+=================================== PASSES ====================================
+============================== slowest durations ==============================
+
+(60 durations < 0.005s hidden.  Use -vv to show these durations.)
+=========================== short test summary info ===========================
+PASSED tests/unit/adapters/test_repository.py::RepositoryTests::test_accepted_repair_quote_creates_pending_payment_atomically
+PASSED tests/unit/adapters/test_repository.py::RepositoryTests::test_accepted_ticket_quote_and_pending_payment_are_atomic
+PASSED tests/unit/adapters/test_repository.py::RepositoryTests::test_accepted_ticket_quote_rejects_mismatched_request_type_before_writes
+PASSED tests/unit/adapters/test_repository.py::RepositoryTests::test_battery_alternatives_exclude_cmos_and_rtc_cells
+PASSED tests/unit/adapters/test_repository.py::RepositoryTests::test_customer_lookup_uses_email_bind_parameter_and_customer_role
+PASSED tests/unit/adapters/test_repository.py::RepositoryTests::test_diagnostic_quote_can_be_saved_without_spare_part_details
+PASSED tests/unit/adapters/test_repository.py::RepositoryTests::test_logistics_preference_cannot_change_after_receipt
+PASSED tests/unit/adapters/test_repository.py::RepositoryTests::test_logistics_preference_is_updated_while_receipt_is_pending
+PASSED tests/unit/adapters/test_repository.py::RepositoryTests::test_quote_and_ticket_update_share_one_transaction
+PASSED tests/unit/adapters/test_repository.py::RepositoryTests::test_quote_transaction_rolls_back_when_ticket_is_missing
+PASSED tests/unit/adapters/test_repository.py::RepositoryTests::test_ram_alternatives_are_scoped_to_memory_categories
+PASSED tests/unit/adapters/test_repository.py::RepositoryTests::test_service_diagnosis_updates_existing_ticket_columns
+PASSED tests/unit/adapters/test_repository.py::RepositoryTests::test_service_intake_ticket_starts_new
+PASSED tests/unit/adapters/test_repository.py::RepositoryTests::test_software_diagnosis_uses_software_ticket_column
+PASSED tests/unit/adapters/test_repository.py::RepositoryTests::test_software_service_diagnosis_uses_software_column
+PASSED tests/unit/adapters/test_repository.py::RepositoryTests::test_spare_part_alternatives_lookup_uses_family_token
+PASSED tests/unit/adapters/test_repository.py::RepositoryTests::test_spare_part_lookup_matches_catalog_names_with_underscore_identifiers
+PASSED tests/unit/adapters/test_repository.py::RepositoryTests::test_ticket_and_quote_are_created_in_one_transaction
+PASSED tests/unit/adapters/test_repository.py::RepositoryTests::test_ticket_insert_uses_parameters_and_starts_in_diagnosis
+PASSED tests/unit/adapters/test_repository.py::RepositoryTests::test_ticket_is_rolled_back_if_quote_insert_fails
+============================= 20 passed in 0.59s ==============================

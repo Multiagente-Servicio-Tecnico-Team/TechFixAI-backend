@@ -1,0 +1,30 @@
+Archivo de pruebas : tests/contract/test_inventory_contract.py
+Tipo               : contrato
+Comando            : python -m pytest tests/contract/test_inventory_contract.py -v -rA --durations=0
+Código de salida   : 0 (todas aprobadas)
+Fecha de corrida   : 2026-12-16
+==============================================================================
+
+============================= test session starts =============================
+platform win32 -- Python 3.12.14, pytest-8.4.2, pluggy-1.6.0 -- <repo-backend>\.venv\Scripts\python.exe
+rootdir: <repo-backend>
+configfile: pytest.ini
+plugins: anyio-4.15.1, langsmith-0.14.1, platformdirs-4.14.3
+collecting ... collected 3 items
+
+tests/contract/test_inventory_contract.py::test_inventory_contract_exposes_frontend_routes_and_methods PASSED [ 33%]
+tests/contract/test_inventory_contract.py::test_inventory_contract_preserves_money_string_and_resource_fields PASSED [ 66%]
+tests/contract/test_inventory_contract.py::test_inventory_contract_documents_staff_session_and_errors PASSED [100%]
+
+=================================== PASSES ====================================
+============================== slowest durations ==============================
+0.09s call     tests/contract/test_inventory_contract.py::test_inventory_contract_exposes_frontend_routes_and_methods
+0.02s call     tests/contract/test_inventory_contract.py::test_inventory_contract_documents_staff_session_and_errors
+0.02s call     tests/contract/test_inventory_contract.py::test_inventory_contract_preserves_money_string_and_resource_fields
+
+(6 durations < 0.005s hidden.  Use -vv to show these durations.)
+=========================== short test summary info ===========================
+PASSED tests/contract/test_inventory_contract.py::test_inventory_contract_exposes_frontend_routes_and_methods
+PASSED tests/contract/test_inventory_contract.py::test_inventory_contract_preserves_money_string_and_resource_fields
+PASSED tests/contract/test_inventory_contract.py::test_inventory_contract_documents_staff_session_and_errors
+============================== 3 passed in 0.18s ==============================

@@ -1,0 +1,71 @@
+Archivo de pruebas : tests/unit/domain/test_purchase_orders.py
+Tipo               : unitarias
+Comando            : python -m pytest tests/unit/domain/test_purchase_orders.py -v -rA --durations=0
+Código de salida   : 0 (todas aprobadas)
+Fecha de corrida   : 2026-12-16
+==============================================================================
+
+============================= test session starts =============================
+platform win32 -- Python 3.12.14, pytest-8.4.2, pluggy-1.6.0 -- <repo-backend>\.venv\Scripts\python.exe
+rootdir: <repo-backend>
+configfile: pytest.ini
+plugins: anyio-4.15.1, langsmith-0.14.1, platformdirs-4.14.3
+collecting ... collected 25 items
+
+tests/unit/domain/test_purchase_orders.py::test_order_calculates_exact_totals_from_lines PASSED [  4%]
+tests/unit/domain/test_purchase_orders.py::test_order_requires_positive_integer_supplier_id[0] PASSED [  8%]
+tests/unit/domain/test_purchase_orders.py::test_order_requires_positive_integer_supplier_id[-1] PASSED [ 12%]
+tests/unit/domain/test_purchase_orders.py::test_order_requires_positive_integer_supplier_id[True] PASSED [ 16%]
+tests/unit/domain/test_purchase_orders.py::test_order_requires_positive_integer_supplier_id[7] PASSED [ 20%]
+tests/unit/domain/test_purchase_orders.py::test_order_quantity_must_be_positive_integer[0] PASSED [ 24%]
+tests/unit/domain/test_purchase_orders.py::test_order_quantity_must_be_positive_integer[-1] PASSED [ 28%]
+tests/unit/domain/test_purchase_orders.py::test_order_quantity_must_be_positive_integer[True] PASSED [ 32%]
+tests/unit/domain/test_purchase_orders.py::test_order_quantity_must_be_positive_integer[1.5] PASSED [ 36%]
+tests/unit/domain/test_purchase_orders.py::test_order_quantity_must_be_positive_integer[2] PASSED [ 40%]
+tests/unit/domain/test_purchase_orders.py::test_order_cost_must_be_exact_non_negative_money[-1.00] PASSED [ 44%]
+tests/unit/domain/test_purchase_orders.py::test_order_cost_must_be_exact_non_negative_money[1.001] PASSED [ 48%]
+tests/unit/domain/test_purchase_orders.py::test_order_cost_must_be_exact_non_negative_money[nan] PASSED [ 52%]
+tests/unit/domain/test_purchase_orders.py::test_order_cost_must_be_exact_non_negative_money[1000000000000.00] PASSED [ 56%]
+tests/unit/domain/test_purchase_orders.py::test_order_requires_at_least_one_line_and_description PASSED [ 60%]
+tests/unit/domain/test_purchase_orders.py::test_issue_transitions_only_a_draft_to_issued PASSED [ 64%]
+tests/unit/domain/test_purchase_orders.py::test_cancel_preserves_received_history_from_allowed_states[DRAFT] PASSED [ 68%]
+tests/unit/domain/test_purchase_orders.py::test_cancel_preserves_received_history_from_allowed_states[ISSUED] PASSED [ 72%]
+tests/unit/domain/test_purchase_orders.py::test_cancel_preserves_received_history_from_allowed_states[PARTIALLY_RECEIVED] PASSED [ 76%]
+tests/unit/domain/test_purchase_orders.py::test_cancel_rejects_terminal_states[RECEIVED] PASSED [ 80%]
+tests/unit/domain/test_purchase_orders.py::test_cancel_rejects_terminal_states[CANCELLED] PASSED [ 84%]
+tests/unit/domain/test_purchase_orders.py::test_cancel_requires_a_bounded_reason PASSED [ 88%]
+tests/unit/domain/test_purchase_orders.py::test_receipt_requires_positive_integer_quantities_and_unique_lines PASSED [ 92%]
+tests/unit/domain/test_purchase_orders.py::test_receipt_hash_is_normalized_for_item_order_and_notes_whitespace PASSED [ 96%]
+tests/unit/domain/test_purchase_orders.py::test_receipt_rejects_over_receipt_and_calculates_partial_then_received_status PASSED [100%]
+
+=================================== PASSES ====================================
+============================== slowest durations ==============================
+
+(75 durations < 0.005s hidden.  Use -vv to show these durations.)
+=========================== short test summary info ===========================
+PASSED tests/unit/domain/test_purchase_orders.py::test_order_calculates_exact_totals_from_lines
+PASSED tests/unit/domain/test_purchase_orders.py::test_order_requires_positive_integer_supplier_id[0]
+PASSED tests/unit/domain/test_purchase_orders.py::test_order_requires_positive_integer_supplier_id[-1]
+PASSED tests/unit/domain/test_purchase_orders.py::test_order_requires_positive_integer_supplier_id[True]
+PASSED tests/unit/domain/test_purchase_orders.py::test_order_requires_positive_integer_supplier_id[7]
+PASSED tests/unit/domain/test_purchase_orders.py::test_order_quantity_must_be_positive_integer[0]
+PASSED tests/unit/domain/test_purchase_orders.py::test_order_quantity_must_be_positive_integer[-1]
+PASSED tests/unit/domain/test_purchase_orders.py::test_order_quantity_must_be_positive_integer[True]
+PASSED tests/unit/domain/test_purchase_orders.py::test_order_quantity_must_be_positive_integer[1.5]
+PASSED tests/unit/domain/test_purchase_orders.py::test_order_quantity_must_be_positive_integer[2]
+PASSED tests/unit/domain/test_purchase_orders.py::test_order_cost_must_be_exact_non_negative_money[-1.00]
+PASSED tests/unit/domain/test_purchase_orders.py::test_order_cost_must_be_exact_non_negative_money[1.001]
+PASSED tests/unit/domain/test_purchase_orders.py::test_order_cost_must_be_exact_non_negative_money[nan]
+PASSED tests/unit/domain/test_purchase_orders.py::test_order_cost_must_be_exact_non_negative_money[1000000000000.00]
+PASSED tests/unit/domain/test_purchase_orders.py::test_order_requires_at_least_one_line_and_description
+PASSED tests/unit/domain/test_purchase_orders.py::test_issue_transitions_only_a_draft_to_issued
+PASSED tests/unit/domain/test_purchase_orders.py::test_cancel_preserves_received_history_from_allowed_states[DRAFT]
+PASSED tests/unit/domain/test_purchase_orders.py::test_cancel_preserves_received_history_from_allowed_states[ISSUED]
+PASSED tests/unit/domain/test_purchase_orders.py::test_cancel_preserves_received_history_from_allowed_states[PARTIALLY_RECEIVED]
+PASSED tests/unit/domain/test_purchase_orders.py::test_cancel_rejects_terminal_states[RECEIVED]
+PASSED tests/unit/domain/test_purchase_orders.py::test_cancel_rejects_terminal_states[CANCELLED]
+PASSED tests/unit/domain/test_purchase_orders.py::test_cancel_requires_a_bounded_reason
+PASSED tests/unit/domain/test_purchase_orders.py::test_receipt_requires_positive_integer_quantities_and_unique_lines
+PASSED tests/unit/domain/test_purchase_orders.py::test_receipt_hash_is_normalized_for_item_order_and_notes_whitespace
+PASSED tests/unit/domain/test_purchase_orders.py::test_receipt_rejects_over_receipt_and_calculates_partial_then_received_status
+============================= 25 passed in 0.07s ==============================

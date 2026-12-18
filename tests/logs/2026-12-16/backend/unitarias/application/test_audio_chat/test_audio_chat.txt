@@ -1,0 +1,25 @@
+Archivo de pruebas : tests/unit/application/test_audio_chat.py
+Tipo               : unitarias
+Comando            : python -m pytest tests/unit/application/test_audio_chat.py -v -rA --durations=0
+Código de salida   : 0 (todas aprobadas)
+Fecha de corrida   : 2026-12-16
+==============================================================================
+
+============================= test session starts =============================
+platform win32 -- Python 3.12.14, pytest-8.4.2, pluggy-1.6.0 -- <repo-backend>\.venv\Scripts\python.exe
+rootdir: <repo-backend>
+configfile: pytest.ini
+plugins: anyio-4.15.1, langsmith-0.14.1, platformdirs-4.14.3
+collecting ... collected 2 items
+
+tests/unit/application/test_audio_chat.py::test_audio_transcription_is_shared_by_all_patterns_and_idempotent PASSED [ 50%]
+tests/unit/application/test_audio_chat.py::test_transcript_over_chat_limit_is_rejected_before_pattern_invocation PASSED [100%]
+
+=================================== PASSES ====================================
+============================== slowest durations ==============================
+
+(6 durations < 0.005s hidden.  Use -vv to show these durations.)
+=========================== short test summary info ===========================
+PASSED tests/unit/application/test_audio_chat.py::test_audio_transcription_is_shared_by_all_patterns_and_idempotent
+PASSED tests/unit/application/test_audio_chat.py::test_transcript_over_chat_limit_is_rejected_before_pattern_invocation
+============================== 2 passed in 0.10s ==============================

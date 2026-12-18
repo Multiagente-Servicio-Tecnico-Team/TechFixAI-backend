@@ -1,0 +1,37 @@
+Archivo de pruebas : tests/unit/application/test_send_chat_message.py
+Tipo               : unitarias
+Comando            : python -m pytest tests/unit/application/test_send_chat_message.py -v -rA --durations=0
+Código de salida   : 0 (todas aprobadas)
+Fecha de corrida   : 2026-12-16
+==============================================================================
+
+============================= test session starts =============================
+platform win32 -- Python 3.12.14, pytest-8.4.2, pluggy-1.6.0 -- <repo-backend>\.venv\Scripts\python.exe
+rootdir: <repo-backend>
+configfile: pytest.ini
+plugins: anyio-4.15.1, langsmith-0.14.1, platformdirs-4.14.3
+collecting ... collected 8 items
+
+tests/unit/application/test_send_chat_message.py::test_fake_pattern_satisfies_the_port PASSED [ 12%]
+tests/unit/application/test_send_chat_message.py::test_first_message_opens_a_conversation_and_reuses_it PASSED [ 25%]
+tests/unit/application/test_send_chat_message.py::test_conversation_of_another_customer_is_not_found PASSED [ 37%]
+tests/unit/application/test_send_chat_message.py::test_pattern_cannot_change_inside_a_conversation PASSED [ 50%]
+tests/unit/application/test_send_chat_message.py::test_buttons_only_work_with_a_pending_quote PASSED [ 62%]
+tests/unit/application/test_send_chat_message.py::test_patterns_without_quotes_reject_buttons PASSED [ 75%]
+tests/unit/application/test_send_chat_message.py::test_rate_limit_counts_every_message_of_the_customer PASSED [ 87%]
+tests/unit/application/test_send_chat_message.py::test_list_tickets_asks_the_reader_for_the_session_customer PASSED [100%]
+
+=================================== PASSES ====================================
+============================== slowest durations ==============================
+
+(24 durations < 0.005s hidden.  Use -vv to show these durations.)
+=========================== short test summary info ===========================
+PASSED tests/unit/application/test_send_chat_message.py::test_fake_pattern_satisfies_the_port
+PASSED tests/unit/application/test_send_chat_message.py::test_first_message_opens_a_conversation_and_reuses_it
+PASSED tests/unit/application/test_send_chat_message.py::test_conversation_of_another_customer_is_not_found
+PASSED tests/unit/application/test_send_chat_message.py::test_pattern_cannot_change_inside_a_conversation
+PASSED tests/unit/application/test_send_chat_message.py::test_buttons_only_work_with_a_pending_quote
+PASSED tests/unit/application/test_send_chat_message.py::test_patterns_without_quotes_reject_buttons
+PASSED tests/unit/application/test_send_chat_message.py::test_rate_limit_counts_every_message_of_the_customer
+PASSED tests/unit/application/test_send_chat_message.py::test_list_tickets_asks_the_reader_for_the_session_customer
+============================== 8 passed in 0.07s ==============================

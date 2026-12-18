@@ -1,0 +1,41 @@
+Archivo de pruebas : tests/contract/patterns/test_customer_parity.py
+Tipo               : contrato
+Comando            : python -m pytest tests/contract/patterns/test_customer_parity.py -v -rA --durations=0
+Código de salida   : 0 (todas aprobadas)
+Fecha de corrida   : 2026-12-16
+==============================================================================
+
+============================= test session starts =============================
+platform win32 -- Python 3.12.14, pytest-8.4.2, pluggy-1.6.0 -- <repo-backend>\.venv\Scripts\python.exe
+rootdir: <repo-backend>
+configfile: pytest.ini
+plugins: anyio-4.15.1, langsmith-0.14.1, platformdirs-4.14.3
+collecting ... collected 10 items
+
+tests/contract/patterns/test_customer_parity.py::test_pc_build_quote_has_same_ticketless_customer_contract_across_patterns[proposed] PASSED [ 10%]
+tests/contract/patterns/test_customer_parity.py::test_pc_build_quote_has_same_ticketless_customer_contract_across_patterns[confirmed] PASSED [ 20%]
+tests/contract/patterns/test_customer_parity.py::test_service_quote_contract_keeps_ticket_and_payment_state[False-hierarchical] PASSED [ 30%]
+tests/contract/patterns/test_customer_parity.py::test_service_quote_contract_keeps_ticket_and_payment_state[False-orchestrator] PASSED [ 40%]
+tests/contract/patterns/test_customer_parity.py::test_service_quote_contract_keeps_ticket_and_payment_state[False-decentralized] PASSED [ 50%]
+tests/contract/patterns/test_customer_parity.py::test_service_quote_contract_keeps_ticket_and_payment_state[True-hierarchical] PASSED [ 60%]
+tests/contract/patterns/test_customer_parity.py::test_service_quote_contract_keeps_ticket_and_payment_state[True-orchestrator] PASSED [ 70%]
+tests/contract/patterns/test_customer_parity.py::test_service_quote_contract_keeps_ticket_and_payment_state[True-decentralized] PASSED [ 80%]
+tests/contract/patterns/test_customer_parity.py::test_all_patterns_use_authenticated_customer_identity_not_message_content PASSED [ 90%]
+tests/contract/patterns/test_customer_parity.py::test_hierarchical_pc_build_copy_does_not_claim_a_service_ticket PASSED [100%]
+
+=================================== PASSES ====================================
+============================== slowest durations ==============================
+
+(30 durations < 0.005s hidden.  Use -vv to show these durations.)
+=========================== short test summary info ===========================
+PASSED tests/contract/patterns/test_customer_parity.py::test_pc_build_quote_has_same_ticketless_customer_contract_across_patterns[proposed]
+PASSED tests/contract/patterns/test_customer_parity.py::test_pc_build_quote_has_same_ticketless_customer_contract_across_patterns[confirmed]
+PASSED tests/contract/patterns/test_customer_parity.py::test_service_quote_contract_keeps_ticket_and_payment_state[False-hierarchical]
+PASSED tests/contract/patterns/test_customer_parity.py::test_service_quote_contract_keeps_ticket_and_payment_state[False-orchestrator]
+PASSED tests/contract/patterns/test_customer_parity.py::test_service_quote_contract_keeps_ticket_and_payment_state[False-decentralized]
+PASSED tests/contract/patterns/test_customer_parity.py::test_service_quote_contract_keeps_ticket_and_payment_state[True-hierarchical]
+PASSED tests/contract/patterns/test_customer_parity.py::test_service_quote_contract_keeps_ticket_and_payment_state[True-orchestrator]
+PASSED tests/contract/patterns/test_customer_parity.py::test_service_quote_contract_keeps_ticket_and_payment_state[True-decentralized]
+PASSED tests/contract/patterns/test_customer_parity.py::test_all_patterns_use_authenticated_customer_identity_not_message_content
+PASSED tests/contract/patterns/test_customer_parity.py::test_hierarchical_pc_build_copy_does_not_claim_a_service_ticket
+============================= 10 passed in 0.68s ==============================

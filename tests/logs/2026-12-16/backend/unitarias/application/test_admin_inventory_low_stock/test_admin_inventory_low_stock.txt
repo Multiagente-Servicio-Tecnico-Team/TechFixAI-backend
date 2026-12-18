@@ -1,0 +1,41 @@
+Archivo de pruebas : tests/unit/application/test_admin_inventory_low_stock.py
+Tipo               : unitarias
+Comando            : python -m pytest tests/unit/application/test_admin_inventory_low_stock.py -v -rA --durations=0
+Código de salida   : 0 (todas aprobadas)
+Fecha de corrida   : 2026-12-16
+==============================================================================
+
+============================= test session starts =============================
+platform win32 -- Python 3.12.14, pytest-8.4.2, pluggy-1.6.0 -- <repo-backend>\.venv\Scripts\python.exe
+rootdir: <repo-backend>
+configfile: pytest.ini
+plugins: anyio-4.15.1, langsmith-0.14.1, platformdirs-4.14.3
+collecting ... collected 9 items
+
+tests/unit/application/test_admin_inventory_low_stock.py::test_low_stock_rule_includes_the_minimum[0-0-True] PASSED [ 11%]
+tests/unit/application/test_admin_inventory_low_stock.py::test_low_stock_rule_includes_the_minimum[2-3-True] PASSED [ 22%]
+tests/unit/application/test_admin_inventory_low_stock.py::test_low_stock_rule_includes_the_minimum[3-3-True] PASSED [ 33%]
+tests/unit/application/test_admin_inventory_low_stock.py::test_low_stock_rule_includes_the_minimum[4-3-False] PASSED [ 44%]
+tests/unit/application/test_admin_inventory_low_stock.py::test_inventory_list_returns_only_low_stock_parts_when_requested PASSED [ 55%]
+tests/unit/application/test_admin_inventory_low_stock.py::test_inventory_list_without_filter_keeps_every_part PASSED [ 66%]
+tests/unit/application/test_admin_inventory_low_stock.py::test_low_stock_combines_with_search PASSED [ 77%]
+tests/unit/application/test_admin_inventory_low_stock.py::test_low_stock_is_rejected_for_other_resources PASSED [ 88%]
+tests/unit/application/test_admin_inventory_low_stock.py::test_argument_hints_explain_the_low_stock_filter PASSED [100%]
+
+=================================== PASSES ====================================
+============================== slowest durations ==============================
+0.76s call     tests/unit/application/test_admin_inventory_low_stock.py::test_argument_hints_explain_the_low_stock_filter
+0.27s call     tests/unit/application/test_admin_inventory_low_stock.py::test_inventory_list_returns_only_low_stock_parts_when_requested
+
+(25 durations < 0.005s hidden.  Use -vv to show these durations.)
+=========================== short test summary info ===========================
+PASSED tests/unit/application/test_admin_inventory_low_stock.py::test_low_stock_rule_includes_the_minimum[0-0-True]
+PASSED tests/unit/application/test_admin_inventory_low_stock.py::test_low_stock_rule_includes_the_minimum[2-3-True]
+PASSED tests/unit/application/test_admin_inventory_low_stock.py::test_low_stock_rule_includes_the_minimum[3-3-True]
+PASSED tests/unit/application/test_admin_inventory_low_stock.py::test_low_stock_rule_includes_the_minimum[4-3-False]
+PASSED tests/unit/application/test_admin_inventory_low_stock.py::test_inventory_list_returns_only_low_stock_parts_when_requested
+PASSED tests/unit/application/test_admin_inventory_low_stock.py::test_inventory_list_without_filter_keeps_every_part
+PASSED tests/unit/application/test_admin_inventory_low_stock.py::test_low_stock_combines_with_search
+PASSED tests/unit/application/test_admin_inventory_low_stock.py::test_low_stock_is_rejected_for_other_resources
+PASSED tests/unit/application/test_admin_inventory_low_stock.py::test_argument_hints_explain_the_low_stock_filter
+============================== 9 passed in 1.26s ==============================

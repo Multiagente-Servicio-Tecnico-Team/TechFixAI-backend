@@ -1,0 +1,33 @@
+Archivo de pruebas : tests/unit/adapters/test_decolecta.py
+Tipo               : unitarias
+Comando            : python -m pytest tests/unit/adapters/test_decolecta.py -v -rA --durations=0
+Código de salida   : 0 (todas aprobadas)
+Fecha de corrida   : 2026-12-16
+==============================================================================
+
+============================= test session starts =============================
+platform win32 -- Python 3.12.14, pytest-8.4.2, pluggy-1.6.0 -- <repo-backend>\.venv\Scripts\python.exe
+rootdir: <repo-backend>
+configfile: pytest.ini
+plugins: anyio-4.15.1, langsmith-0.14.1, platformdirs-4.14.3
+collecting ... collected 6 items
+
+tests/unit/adapters/test_decolecta.py::test_lookup_dni_maps_reniec_fields PASSED [ 16%]
+tests/unit/adapters/test_decolecta.py::test_lookup_ruc_maps_legal_name_address_and_sunat_status PASSED [ 33%]
+tests/unit/adapters/test_decolecta.py::test_lookup_maps_invalid_document[400] PASSED [ 50%]
+tests/unit/adapters/test_decolecta.py::test_lookup_maps_invalid_document[404] PASSED [ 66%]
+tests/unit/adapters/test_decolecta.py::test_lookup_maps_invalid_document[422] PASSED [ 83%]
+tests/unit/adapters/test_decolecta.py::test_lookup_rejects_mismatched_provider_document PASSED [100%]
+
+=================================== PASSES ====================================
+============================== slowest durations ==============================
+
+(18 durations < 0.005s hidden.  Use -vv to show these durations.)
+=========================== short test summary info ===========================
+PASSED tests/unit/adapters/test_decolecta.py::test_lookup_dni_maps_reniec_fields
+PASSED tests/unit/adapters/test_decolecta.py::test_lookup_ruc_maps_legal_name_address_and_sunat_status
+PASSED tests/unit/adapters/test_decolecta.py::test_lookup_maps_invalid_document[400]
+PASSED tests/unit/adapters/test_decolecta.py::test_lookup_maps_invalid_document[404]
+PASSED tests/unit/adapters/test_decolecta.py::test_lookup_maps_invalid_document[422]
+PASSED tests/unit/adapters/test_decolecta.py::test_lookup_rejects_mismatched_provider_document
+============================== 6 passed in 0.20s ==============================

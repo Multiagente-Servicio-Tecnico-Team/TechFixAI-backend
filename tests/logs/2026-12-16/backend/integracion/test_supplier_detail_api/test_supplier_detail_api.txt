@@ -1,0 +1,44 @@
+Archivo de pruebas : tests/integration/test_supplier_detail_api.py
+Tipo               : integracion
+Comando            : python -m pytest tests/integration/test_supplier_detail_api.py -v -rA --durations=0
+Código de salida   : 0 (todas aprobadas)
+Fecha de corrida   : 2026-12-16
+==============================================================================
+
+============================= test session starts =============================
+platform win32 -- Python 3.12.14, pytest-8.4.2, pluggy-1.6.0 -- <repo-backend>\.venv\Scripts\python.exe
+rootdir: <repo-backend>
+configfile: pytest.ini
+plugins: anyio-4.15.1, langsmith-0.14.1, platformdirs-4.14.3
+collecting ... collected 7 items
+
+tests/integration/test_supplier_detail_api.py::test_returns_supplier_even_when_inactive PASSED [ 14%]
+tests/integration/test_supplier_detail_api.py::test_unknown_supplier_returns_404 PASSED [ 28%]
+tests/integration/test_supplier_detail_api.py::test_non_positive_id_is_rejected_without_querying PASSED [ 42%]
+tests/integration/test_supplier_detail_api.py::test_requires_admin PASSED [ 57%]
+tests/integration/test_supplier_detail_api.py::test_storage_failure_returns_503_without_details PASSED [ 71%]
+tests/integration/test_supplier_detail_api.py::test_service_raises_not_found PASSED [ 85%]
+tests/integration/test_supplier_detail_api.py::test_adapter_reads_supplier_by_id PASSED [100%]
+
+=================================== PASSES ====================================
+______________ test_storage_failure_returns_503_without_details _______________
+------------------------------ Captured log call ------------------------------
+ERROR    app.adapters.api.purchases:purchases.py:150 Purchase API persistence failed: OperationalError
+============================== slowest durations ==============================
+0.06s call     tests/integration/test_supplier_detail_api.py::test_returns_supplier_even_when_inactive
+0.03s call     tests/integration/test_supplier_detail_api.py::test_adapter_reads_supplier_by_id
+0.02s call     tests/integration/test_supplier_detail_api.py::test_non_positive_id_is_rejected_without_querying
+0.02s call     tests/integration/test_supplier_detail_api.py::test_unknown_supplier_returns_404
+0.02s call     tests/integration/test_supplier_detail_api.py::test_requires_admin
+0.02s call     tests/integration/test_supplier_detail_api.py::test_storage_failure_returns_503_without_details
+
+(15 durations < 0.005s hidden.  Use -vv to show these durations.)
+=========================== short test summary info ===========================
+PASSED tests/integration/test_supplier_detail_api.py::test_returns_supplier_even_when_inactive
+PASSED tests/integration/test_supplier_detail_api.py::test_unknown_supplier_returns_404
+PASSED tests/integration/test_supplier_detail_api.py::test_non_positive_id_is_rejected_without_querying
+PASSED tests/integration/test_supplier_detail_api.py::test_requires_admin
+PASSED tests/integration/test_supplier_detail_api.py::test_storage_failure_returns_503_without_details
+PASSED tests/integration/test_supplier_detail_api.py::test_service_raises_not_found
+PASSED tests/integration/test_supplier_detail_api.py::test_adapter_reads_supplier_by_id
+============================== 7 passed in 0.66s ==============================

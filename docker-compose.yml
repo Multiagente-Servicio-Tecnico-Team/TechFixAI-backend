@@ -1,0 +1,56 @@
+# Entorno reproducible de TechFix.AI: PostgreSQL + backend (+ suite de pruebas opcional).
+# Las claves se leen de las variables de TU terminal, nunca de este archivo ni del chat:
+#   PowerShell:  $env:GROQ_API_KEY = "..." ; $env:AUTH_SECRET = "..."   (mínimo 32 caracteres)
+#   bash:        export GROQ_API_KEY=... AUTH_SECRET=...
+# Uso y verificación: docs/42-docker-entorno-reproducible.md
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: multiagentedb
+      POSTGRES_USER: postgres
+      # Contraseña solo del contenedor local; no se usa en producción.
+      POSTGRES_PASSWORD: techfix-local
+    volumes:
+      # Crea el esquema completo (42 tablas) la primera vez que se inicia el volumen.
+      - ./sql/esquema-vacio-produccion.sql:/docker-entrypoint-initdb.d/01-esquema.sql:ro
+      - pgdata:/var/lib/postgresql/data
+    ports:
+      - "5433:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d multiagentedb"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  backend:
+    build: .
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql+pg8000://postgres:techfix-local@db:5432/multiagentedb
+      GROQ_API_KEY: ${GROQ_API_KEY:?Define GROQ_API_KEY en tu terminal antes de iniciar}
+      GROQ_MODEL: ${GROQ_MODEL:-openai/gpt-oss-20b}
+      AUTH_SECRET: ${AUTH_SECRET:?Define AUTH_SECRET (32 caracteres o más) en tu terminal}
+      AUTH_SECURE_COOKIE: "false"
+      FRONTEND_ORIGINS: ${FRONTEND_ORIGINS:-http://localhost:5173}
+      FRONTEND_URL: ${FRONTEND_URL:-http://localhost:5173}
+      MAIL_MODE: outbox
+      LANGSMITH_TRACING: "false"
+      DECOLECTA_API_TOKEN: ${DECOLECTA_API_TOKEN:-}
+    ports:
+      - "8000:8000"
+
+  # Suite aislada (unit, integration y contract) en el mismo entorno:
+  #   docker compose --profile tests run --rm tests
+  tests:
+    build: .
+    profiles: ["tests"]
+    environment:
+      AUTH_SECRET: ${AUTH_SECRET:-pruebas-aisladas-sin-valor-real-0000000000}
+      LANGSMITH_TRACING: "false"
+    command: ["python", "-m", "pytest", "-q"]
+
+volumes:
+  pgdata:

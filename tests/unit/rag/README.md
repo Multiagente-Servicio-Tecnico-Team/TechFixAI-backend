@@ -16,4 +16,4 @@ Los tests de unidad usan proveedores y almacenamiento simulados/locales; no ejec
 
 ## Salidas
 
-Incluidas en el resultado unitario del 2026-12-10: **332 aprobadas y 8 omitidas** en toda `tests/unit`. No se registró una corrida aislada de esta subcarpeta.
+Corrida del 2026-12-16 (suite completa, conteo de esta subcarpeta): **30 aprobadas y 6 omitidas**.

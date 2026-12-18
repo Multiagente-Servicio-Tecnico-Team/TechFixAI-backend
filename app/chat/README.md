@@ -1,6 +1,6 @@
 # Chat del portal — sesión del login y contrato común
 
-El chat del portal (`/portal/asistente` en [TechFixAI-frontend](https://github.com/SebasBazauri/TechFixAI-frontend)) habla con el patrón LangGraph del equipo mediante
+El chat del portal (`/portal/asistente` en [TechFixAI-frontend](https://github.com/Multiagente-Servicio-Tecnico-Team/TechFixAI-frontend)) habla con el patrón LangGraph del equipo mediante
 `POST /api/chat`. El cliente se identifica con la cookie de sesión de la API de cuentas, nunca con un correo
 escrito en el chat.
 
@@ -16,6 +16,8 @@ escrito en el chat.
 | `app/application/audio_chat.py` | Transcribe y delega en el mismo caso de uso del chat escrito |
 | `app/adapters/speech/groq.py` | Adaptador Groq Whisper con errores seguros |
 | `app/infrastructure/request_limits.py` | Limite incremental del cuerpo multipart |
+| `app/adapters/patterns/compare.py` | Comparación en vivo de los tres patrones (ver abajo) |
+| `app/adapters/api/chat_compare.py` | Ruta SSE `POST /api/admin/chat/compare/stream` |
 
 ## Contrato `POST /api/chat`
 
@@ -99,12 +101,33 @@ Las rutas de cuentas quedan bajo `/auth/*`; el chat conserva `/api/chat` y
 `/api/chat/patterns`. Este es el punto de entrada recomendado para el backend
 completo; para pruebas aisladas se inyectan fábricas y dependencias a `create_app`.
 
-El portal comparte el contrato, pero los motores no tienen la misma paridad de
-persistencia: Jerárquico y Orquestador conectan sus herramientas de negocio a
-PostgreSQL; Red Descentralizada sigue siendo un prototipo con herramientas
-simuladas, sin lectura de inventario ni persistencia de tickets/presupuestos.
-El selector se bloquea al iniciar una conversación; iniciar otra crea un nuevo
-`thread_id` y permite elegir otro patrón.
+Los tres motores comparten el contrato y los mismos repositorios: consultan
+inventario y guardan tickets y cotizaciones en PostgreSQL. El selector se bloquea
+al iniciar una conversación; iniciar otra crea un nuevo `thread_id` y permite
+elegir otro patrón.
+
+## Comparación en vivo `POST /api/admin/chat/compare/stream`
+
+Solo ADMIN. Recibe `{ "message": "..." }` y ejecuta en paralelo los tres patrones con ese
+mensaje. Responde `text/event-stream`; cada evento es `event: <tipo>` y `data: <json>` con
+`pattern`, `type`, `t_ms` y `seq`:
+
+| Tipo | Contenido |
+| --- | --- |
+| `start` | El patrón empezó |
+| `node` | Agente o nodo que actuó, su ruta (`path`) y la decisión (`decision`: `route`, `outcome`, `request_type`…) |
+| `llm` | Llamada al modelo con `duration_ms` y `tokens` (`input`, `output`) |
+| `tool_call` / `tool_result` | Consulta o escritura del repositorio; `simulated: true` en las escrituras |
+| `final` | Respuesta, cotización y ticket (`saved: false`) |
+| `error` | Solo la categoría: `llm`, `database`, `pattern` o `timeout` |
+| `metrics` | Tiempo total, primer paso, pasos, llamadas al modelo, herramientas, tokens y estado |
+| `done` | Fin de los tres, con `winners` (`fastest`, `fewest_steps`) |
+
+Es una ejecución real (grafos, Groq y lecturas de PostgreSQL), pero las escrituras se hacen en
+una transacción que se deshace al terminar (`RollbackSandbox`), así que la base no cambia. Los
+resúmenes no incluyen texto libre ni excepciones. Límite de 60 s por patrón; `429` si el ADMIN
+ya tiene una comparación en curso; las ejecuciones se cancelan si el navegador se desconecta.
+El contrato `POST /api/chat` no cambia.
 
 LangSmith es controlado por `LANGSMITH_TRACING`, `LANGSMITH_API_KEY` y
 `LANGSMITH_PROJECT`; inputs y outputs se ocultan mediante
@@ -120,11 +143,14 @@ contienen el patrón y UUID de conversación, no ID de cliente, correo ni mensaj
 La API de referencia es independiente y no es el punto de entrada usado por el
 selector de patrones.
 
-En el frontend, definir `VITE_API_URL=http://localhost:8000/auth` y
-`VITE_CHAT_URL=http://localhost:8000` en el `.env` del frontend.
+En el frontend, definir `VITE_API_URL=http://localhost:8000` en su `.env`; cada
+cliente agrega su prefijo (`/auth`, `/api/chat`…).
 
 ## Pruebas
 
 ```bash
-.venv/Scripts/python -m pytest tests/test_session_guard.py tests/test_chat_reference.py -q
+.venv/Scripts/python -m pytest tests/integration/test_session_guard.py tests/integration/test_chat_reference.py tests/unit/adapters/test_compare_patterns.py -q
 ```
+
+`tests/integration/test_pattern_api.py` también cubre el chat, pero hoy 4 de sus pruebas
+necesitan un PostgreSQL real (ver [`tests/README.md`](../../tests/README.md)).

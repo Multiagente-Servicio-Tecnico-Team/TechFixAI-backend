@@ -18,4 +18,4 @@ Ejecutar únicamente con BD descartable, credenciales de prueba y correo destina
 
 ## Salidas
 
-No ejecutadas en la revisión del 2026-12-10 porque pueden usar servicios reales. No hay resultado de aprobación registrado para esta carpeta.
+No ejecutadas en la corrida del 2026-12-16 porque pueden usar servicios reales. No hay resultado de aprobación registrado para esta carpeta.

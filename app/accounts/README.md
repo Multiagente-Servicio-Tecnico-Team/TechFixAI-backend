@@ -2,7 +2,7 @@
 
 Servicio Python que registra clientes en la tabla `users` de PostgreSQL con la contraseña protegida por hash
 bcrypt, abre sesión con una cookie firmada y permite restablecer la contraseña con un enlace temporal enviado
-por correo (tabla `recovery_tokens`). Lo usa el frontend ([TechFixAI-frontend](https://github.com/SebasBazauri/TechFixAI-frontend)) para las pantallas de registro, inicio de
+por correo (tabla `recovery_tokens`). Lo usa el frontend ([TechFixAI-frontend](https://github.com/Multiagente-Servicio-Tecnico-Team/TechFixAI-frontend)) para las pantallas de registro, inicio de
 sesión, recuperación y restablecimiento.
 
 ## Frameworks y librerías
@@ -31,8 +31,8 @@ app/accounts/
 ├── security.py   # bcrypt, firma de la cookie, tokens de restablecimiento y límite de intentos
 └── service.py    # Reglas de registro, autenticación y restablecimiento
 app/email/templates/password_reset.html        # Plantilla del correo de restablecimiento
-tests/test_accounts_api.py                     # Pruebas de registro e inicio de sesión
-tests/test_accounts_recovery.py                # Pruebas de recuperación y restablecimiento
+tests/integration/test_accounts_api.py         # Pruebas de registro e inicio de sesión
+tests/integration/test_accounts_recovery.py    # Pruebas de recuperación y restablecimiento
 postman/techfix-auth.postman_collection.json   # Pruebas de API con Postman
 ```
 
@@ -56,7 +56,10 @@ y los alias de Pydantic mantienen las claves JSON en español de esta tabla, as�
 
 ## Reglas principales
 
-- Correo en minúsculas y único sin distinguir mayúsculas; teléfono en formato E.164 (`+51987654321`).
+- Correo en minúsculas y único sin distinguir mayúsculas (hasta 50 caracteres).
+- Teléfono: acepta el número con código de país (`+51987654321`) o solo el número local con el prefijo
+  aparte (`phone_prefix`, por defecto `+51`). Se guarda separado en `phone_prefix` y `phone` desde la
+  migración 020. Prefijos admitidos: `+51` y `+56` (9 dígitos), `+57` y `+52` (10 dígitos).
 - Contraseña de 8 a 72 bytes con mayúscula, número y símbolo. Solo se guarda `password_hash`.
 - Si `apellido` no se envía, `nombre` se separa en la primera palabra (nombre) y el resto (apellido).
 - El inicio de sesión responde igual para correo inexistente, contraseña incorrecta o cuenta inactiva, y
@@ -135,7 +138,7 @@ el mismo sitio y envía la cookie de sesión.
 Automáticas, sin PostgreSQL:
 
 ```bash
-.venv/Scripts/python -m pytest tests/test_accounts_api.py tests/test_accounts_recovery.py -q
+.venv/Scripts/python -m pytest tests/integration/test_accounts_api.py tests/integration/test_accounts_recovery.py -q
 ```
 
 API con Postman: importar `postman/techfix-auth.postman_collection.json` y ejecutar la colección completa en

@@ -16,4 +16,4 @@ Fixtures y escenarios compartidos en `conftest.py` y `scenarios.py`; aserciones 
 
 ## Salidas
 
-Incluidas en la corrida de contratos del 2026-12-10: **125 aprobadas** en todo `tests/contract`. No se guardó un conteo aislado para esta carpeta.
+Incluidas en la corrida de contratos del 2026-12-16: **125 aprobadas** en todo `tests/contract`. No se guardó un conteo aislado para esta carpeta.
